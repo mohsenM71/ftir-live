@@ -141,7 +141,7 @@ footer{padding:26px max(4vw,16px);color:var(--mute);font-size:13.5px;border-top:
   </div>
   <div class="cursor" id="cursor" aria-live="polite">
    <h3>At the cursor <span class="num" id="cx">move over the plot</span></h3>
-   <div id="chits" class="note">Move the pointer over the spectrum (or tap it) to see which vibrations absorb at that wavenumber and which overlap.</div>
+   <div id="chits" class="note">Move the pointer over the spectrum (or tap it) to see the peak at that wavenumber and which vibrations could explain it. Click to freeze the readout, click again to release.</div>
   </div>
  </div>
 </div>
@@ -282,7 +282,7 @@ footer{padding:26px max(4vw,16px);color:var(--mute);font-size:13.5px;border-top:
 <p class="note">The spectrum CSV carries the settings and the mixture warning in comment lines at the top. The PNG is drawn with a light background.</p>
 </div></section>
 
-<footer><div class="wrap">FTIR Live v4 · a sibling of <a href="https://mohsenm71.github.io/speciation-live/">Speciation Live</a> · see <a href="CHANGELOG.md">CHANGELOG.md</a> and <a href="README.md">README.md</a>. Teaching and planning tool: verify against a measured spectrum before drawing conclusions.</div></footer>
+<footer><div class="wrap">FTIR Live v5.6 · a sibling of <a href="https://mohsenm71.github.io/speciation-live/">Speciation Live</a> · see <a href="CHANGELOG.md">CHANGELOG.md</a> and <a href="README.md">README.md</a>. Teaching and planning tool: verify against a measured spectrum before drawing conclusions.</div></footer>
 
 <script>
 "use strict";
@@ -452,7 +452,7 @@ if(U.ref){const wn=USGS.wavenumber,ys=U.ref.y,pts=[];let mn=Infinity,mx=-Infinit
 }
 function renderPlot(){
  const svg=$("#plot");svg.outerHTML=buildSVG(palette(false),false).replace("<svg ",'<svg id="plot" role="img" aria-label="Simulated infrared spectrum" ');
- const el=$("#plot");el.addEventListener("pointermove",ev=>{if(pinned)return;setCursor(ev,el)});el.addEventListener("click",ev=>{pinned=!pinned;if(pinned)setCursor(ev,el)});el.addEventListener("pointerleave",()=>{});
+ const el=$("#plot");el.addEventListener("pointermove",ev=>{if(pinned)return;setCursor(ev,el)});el.style.touchAction="pan-y";el.addEventListener("click",ev=>{pinned=!pinned;setCursor(ev,el);if(!pinned)updateCursor()});el.addEventListener("pointerleave",()=>{});
 }
 function setCursor(ev,el){const r=el.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*G.W;if(px<G.l||px>G.W-G.r)return;cur=xval(px);updateCursor();
  const lo=Math.min(S.xmin,S.xmax),hi=Math.max(S.xmin,S.xmax),ln=el.querySelector("line.cur");let l=ln;if(!l){l=document.createElementNS("http://www.w3.org/2000/svg","line");l.setAttribute("class","cur");l.setAttribute("stroke",cssColor("--acc"));l.setAttribute("stroke-width","1.5");l.setAttribute("stroke-dasharray","4 3");l.setAttribute("y1",G.t);l.setAttribute("y2",G.H-G.b);el.appendChild(l)}
@@ -500,7 +500,7 @@ function renderSources(){$("#stbl").innerHTML='<thead><tr><th>Key</th><th>Refere
 
 /* ---------- cursor ---------- */
 function updateCursor(){
- if(cur==null)return;$("#cx").textContent=cur.toFixed(1)+" cm⁻¹";
+ if(cur==null)return;$("#cx").textContent=cur.toFixed(1)+" cm⁻¹"+(pinned?" · frozen: click the plot again to release":"");
  const on=SPECIES.filter(s=>state[s.id].on&&available().includes(s));
  const hits=[],inact=[];
  on.forEach(s=>s.peaks.forEach(p=>{const d=distTo(p,cur),tol=Math.max(pwidth(p)/2,8);if(d==null||d>tol)return;(p.plot&&p.ir_active==="yes"?hits:inact).push({p,d})}));
@@ -698,7 +698,7 @@ function renderUser(){
  $("#upk").innerHTML=U.peaks.length?'<thead><tr><th class="r">cm⁻¹</th><th class="r">A</th><th>Possible assignments (species you switched on first, then nearest)</th></tr></thead><tbody>'+U.peaks.map(p=>{const m=matchPeak(p.x);if(m.length)nm++;return `<tr style="cursor:pointer" data-x="${p.x.toFixed(1)}"><td class="num r">${p.x.toFixed(1)}</td><td class="num r">${p.A.toFixed(3)}</td><td>${m.length?m.map(q=>`${esc(q.sp.name)}: ${esc((q.p.bond||"")+" "+(q.p.vibration||"").replace("_"," "))} at ${q.p.pos.center!=null?q.p.pos.center:q.p.pos.min+"–"+q.p.pos.max} <span class="note">(${esc(PHASE_NAME[q.p.phase]||q.p.phase)}, ${esc(q.p.label)}, ${q.d.toFixed(0)} away)</span>`).join("<br>"):'<span class="note">no entry within range</span>'}</td></tr>`}).join("")+`</tbody><tfoot><tr><td colspan="3" class="note">${nm} of ${U.peaks.length} peaks have a candidate. A candidate is not an identification: coordination, solvent and hydrogen bonding shift bands, and the database is small.</td></tr></tfoot>`:'<tbody><tr><td class="note">'+(U.raw?"No clear peaks found.":"Load a spectrum to see its peaks.")+"</td></tr></tbody>";
  $("#ucust").innerHTML='<thead><tr><th>Position cm⁻¹</th><th>Height (A)</th><th>Width (FWHM)</th><th>Label</th><th></th></tr></thead><tbody>'+(U.custom.length?U.custom.map((c,i)=>`<tr><td><input class="num" type="number" step="any" data-c="${i}" data-k="pos" value="${c.pos??""}" aria-label="Position"></td><td><input class="num" type="number" step="any" min="0" data-c="${i}" data-k="h" value="${c.h??""}" aria-label="Height"></td><td><input class="num" type="number" step="any" min="1" data-c="${i}" data-k="fwhm" value="${c.fwhm??""}" aria-label="Width" placeholder="plot width"></td><td><input type="text" data-c="${i}" data-k="label" value="${esc(c.label||"")}" aria-label="Label" placeholder="what is it?"></td><td><button class="btn sm" type="button" data-del="${i}" aria-label="Remove peak">×</button></td></tr>`).join(""):'<tr><td colspan="5" class="note">None yet.</td></tr>')+"</tbody>";
 }
-function userChanged(full){processUser();renderUser();renderPlot();renderPeakTable();updateCursor();if(typeof geoRender==="function"&&$("#gplot")&&OPT)geoRender()}
+function userChanged(full){pinned=false;processUser();renderUser();renderPlot();renderPeakTable();updateCursor();if(typeof geoRender==="function"&&$("#gplot")&&OPT)geoRender()}
 async function readFile(f,xu,yt){return parseTable(await f.text(),xu,yt)}
 function wireUser(){
  const msg=e=>{$("#ustat").textContent="Could not read the file: "+e.message};

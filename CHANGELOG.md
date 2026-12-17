@@ -80,3 +80,8 @@
 
 ## v5.5
 - "At the cursor" now works for your own spectrum: it shows the peak found near the cursor (position, height, prominence), the absorbance at the cursor, and the database candidates for that peak from all species (switched-on species first), even when no simulated species is switched on.
+
+## v5.6
+- The cursor readout can be frozen by clicking the plot; it now says so ("frozen: click the plot again to release") and a second click releases it and updates at once. Loading a new file releases it. Before, a single stray click silently stopped the readout following the pointer.
+- Touch screens: horizontal drags on the plot move the cursor.
+- The footer shows the version, so you can check which copy of the page you are running.
