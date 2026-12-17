@@ -223,6 +223,8 @@ footer{padding:26px max(4vw,16px);color:var(--mute);font-size:13.5px;border-top:
   <div id="uorderw" hidden><label for="uorder">Polynomial order: <span class="num" id="uorderv">3</span></label><input id="uorder" type="range" min="1" max="6" step="1" value="3"></div>
   <div id="ubgfw" hidden><label for="ubgf">Background file (same x and y units as above)</label><input id="ubgf" type="file" accept=".csv,.txt,.dat,.tsv"><label for="ubgs" style="margin-top:6px">Scale factor: <span class="num" id="ubgsv">1.00</span></label><input id="ubgs" type="range" min="0" max="2" step="0.01" value="1"></div>
   <label class="chk"><input id="ushow" type="checkbox" checked> Show my spectrum on the plot</label>
+  <label class="chk"><input id="uplbl" type="checkbox" checked> Label the peaks of my spectrum on the plot</label>
+  <label class="chk"><input id="upas" type="checkbox" checked> … with the nearest database match</label>
   <label class="chk"><input id="uscale" type="checkbox"> 3. Scale the simulation so its strongest band matches my data</label>
   <div class="tools" style="margin:0"><button class="btn sm" id="uclear" type="button">Clear my data</button></div>
   <div class="note" id="ustat">No file loaded.</div>
@@ -301,7 +303,7 @@ const ROWS=[
 let DB=null,SRC=null,LINKS=null,OPT=null,JARV=null,SPECIES=[],SP={},chosen=new Set(),state={},showAll=false,cur=null,pinned=false;
 const USERC="#7a3fb0";
 let USGS=null;
-const U={ref:null,raw:null,bg:null,proc:null,peaks:[],custom:[],opt:{sens:0.015,show:true,scale:false,method:"none",order:3,bgscale:1,xu:"cm",yt:"A"}};
+const U={ref:null,raw:null,bg:null,proc:null,peaks:[],custom:[],opt:{plbl:true,passign:true,sens:0.015,show:true,scale:false,method:"none",order:3,bgscale:1,xu:"cm",yt:"A"}};
 const S={y:"A",rng:"mid",xmax:4000,xmin:400,shape:"G",eta:.5,w:20,apk:.8,rev:true,lbl:true,bands:true,wb:150};
 
 /* ---------- load ---------- */
@@ -399,7 +401,7 @@ function buildSVG(P,forPNG){
  const md=U.proc?U.proc.A.map((a,i)=>[U.proc.x[i],a]).filter(p=>p[0]>=lo&&p[0]<=hi):[];
  const mxA=md.length?Math.max(...md.map(p=>p[1])):-1e9,mnA=md.length?Math.min(...md.map(p=>p[1])):1e9;
  let ymax,ymin=0;
- if(S.y==="A"){const simMax=Math.max(0,...tot);ymax=Math.max(simMax>0?simMax*1.2:0,md.length?mxA*1.12:0,.05);if(md.length&&mnA<0)ymin=mnA*1.12}
+ if(S.y==="A"){const simMax=Math.max(0,...tot);ymax=Math.max(simMax>0?simMax*1.2:0,md.length?mxA*(U.opt.plbl&&U.peaks.length&&U.opt.show?1.45:1.12):0,.05);if(md.length&&mnA<0)ymin=mnA*1.12}
  else{ymax=100;if(md.length){const tm=100*Math.pow(10,-mnA);if(tm>100)ymax=Math.ceil(tm*1.05)}}
  const ypix=v=>G.t+(1-(v-ymin)/(ymax-ymin))*ph;
  const FF='font-family="Instrument Sans,Arial,sans-serif"';
@@ -433,6 +435,12 @@ if(U.ref){const wn=USGS.wavenumber,ys=U.ref.y,pts=[];let mn=Infinity,mx=-Infinit
    o+=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="11" fill="${l.s.color}" stroke="${P.bg}" stroke-width="3" paint-order="stroke" ${FF}>${txt}</text>`;
    if(l.p.strength.cls==="unknown")o+=`<circle cx="${x}" cy="${l.y}" r="3" fill="${P.bg}" stroke="${l.s.color}" stroke-width="1.4"/>`})}
  else on.forEach(s=>drawn(s).forEach(p=>{if(p.strength.cls!=="unknown")return;const m=p.pos.center??((p.pos.min+p.pos.max)/2);if(m<lo||m>hi)return;const i=Math.round(m-lo);o+=`<circle cx="${xpix(m)}" cy="${ypix(toY(tot[i]))}" r="3" fill="${P.bg}" stroke="${s.color}" stroke-width="1.4"/>`}));
+ // peaks found in the user's spectrum
+ if(md.length&&U.opt.show&&U.opt.plbl&&U.peaks.length){U.peaks.forEach(pk=>{if(pk.x<lo||pk.x>hi)return;
+  const y=ypix(toY(Math.max(pk.A,-1e9))),x=xpix(pk.x),m=U.opt.passign?matchPeak(pk.x)[0]:null;
+  let txt=String(Math.round(pk.x));if(m)txt+=" · "+((m.sp.formula&&m.sp.formula.length<=10?m.sp.formula:m.sp.name.split(" (")[0])+" "+(m.p.vibration||"").replace("_"," ")).trim();
+  const room=Math.floor((y-12-G.t)/5.8);if(room<6)return;if(txt.length>room)txt=txt.slice(0,room-1)+"…";
+  o+=`<line x1="${x}" x2="${x}" y1="${y-3}" y2="${y-9}" stroke="${P.acc}" stroke-width="1.3"/><text transform="translate(${x+3.5} ${y-12}) rotate(-90)" font-size="10.5" fill="${P.acc}" stroke="${P.bg}" stroke-width="3" paint-order="stroke" ${FF}>${esc(txt)}</text>`})}
  // cursor
  if(!forPNG&&cur!=null&&cur>=lo&&cur<=hi){const x=xpix(cur);o+=`<line x1="${x}" x2="${x}" y1="${G.t}" y2="${G.t+ph}" stroke="${P.acc}" stroke-width="1.5" stroke-dasharray="4 3"/>`}
  if(forPNG){o+=`<text x="${G.l+6}" y="${G.t+14}" font-size="11" fill="${P.mute}" ${FF}>FTIR Live: ${md.length?"black line = your measured spectrum; coloured = simulated, heights illustrative.":"simulated, summed, illustrative heights. Not a measured spectrum."} ○ = strength unknown.</text>`}
@@ -672,14 +680,14 @@ function matchPeak(x){
   const c=p.pos.center,lo=p.pos.min,hi=p.pos.max;let d;
   if(lo!=null&&hi!=null)d=x>=lo&&x<=hi?0:Math.min(Math.abs(x-lo),Math.abs(x-hi));else if(c!=null)d=Math.abs(x-c);else return;
   const tol=Math.max(12,pwidth(p)/2);if(d<=tol)out.push({d,p,sp})}));
- return out.sort((a,b)=>a.d-b.d).slice(0,6)}
+ return out.sort((a,b)=>((state[a.sp.id]&&state[a.sp.id].on)?0:1)-((state[b.sp.id]&&state[b.sp.id].on)?0:1)||a.d-b.d).slice(0,6)}
 function renderUser(){
  const st=$("#ustat");
  if(!U.raw)st.textContent="No file loaded.";
  else st.textContent=`${U.raw.name}: ${U.raw.n} rows, ${Math.round(U.raw.x[0])}–${Math.round(U.raw.x[U.raw.x.length-1])} cm⁻¹ after conversion. Background: ${$("#ubg").selectedOptions[0].textContent}.${U.opt.method==="file"&&!U.bg?" Choose a background file.":""}`;
  $("#uhint").innerHTML=(U.hint||[]).map(t=>`<div class="limits" style="margin:6px 0">${esc(t)}</div>`).join("");
  let nm=0;
- $("#upk").innerHTML=U.peaks.length?'<thead><tr><th class="r">cm⁻¹</th><th class="r">A</th><th>Possible assignments in the database (nearest first)</th></tr></thead><tbody>'+U.peaks.map(p=>{const m=matchPeak(p.x);if(m.length)nm++;return `<tr style="cursor:pointer" data-x="${p.x.toFixed(1)}"><td class="num r">${p.x.toFixed(1)}</td><td class="num r">${p.A.toFixed(3)}</td><td>${m.length?m.map(q=>`${esc(q.sp.name)}: ${esc((q.p.bond||"")+" "+(q.p.vibration||"").replace("_"," "))} at ${q.p.pos.center!=null?q.p.pos.center:q.p.pos.min+"–"+q.p.pos.max} <span class="note">(${esc(PHASE_NAME[q.p.phase]||q.p.phase)}, ${esc(q.p.label)}, ${q.d.toFixed(0)} away)</span>`).join("<br>"):'<span class="note">no entry within range</span>'}</td></tr>`}).join("")+`</tbody><tfoot><tr><td colspan="3" class="note">${nm} of ${U.peaks.length} peaks have a candidate. A candidate is not an identification: coordination, solvent and hydrogen bonding shift bands, and the database is small.</td></tr></tfoot>`:'<tbody><tr><td class="note">'+(U.raw?"No clear peaks found.":"Load a spectrum to see its peaks.")+"</td></tr></tbody>";
+ $("#upk").innerHTML=U.peaks.length?'<thead><tr><th class="r">cm⁻¹</th><th class="r">A</th><th>Possible assignments (species you switched on first, then nearest)</th></tr></thead><tbody>'+U.peaks.map(p=>{const m=matchPeak(p.x);if(m.length)nm++;return `<tr style="cursor:pointer" data-x="${p.x.toFixed(1)}"><td class="num r">${p.x.toFixed(1)}</td><td class="num r">${p.A.toFixed(3)}</td><td>${m.length?m.map(q=>`${esc(q.sp.name)}: ${esc((q.p.bond||"")+" "+(q.p.vibration||"").replace("_"," "))} at ${q.p.pos.center!=null?q.p.pos.center:q.p.pos.min+"–"+q.p.pos.max} <span class="note">(${esc(PHASE_NAME[q.p.phase]||q.p.phase)}, ${esc(q.p.label)}, ${q.d.toFixed(0)} away)</span>`).join("<br>"):'<span class="note">no entry within range</span>'}</td></tr>`}).join("")+`</tbody><tfoot><tr><td colspan="3" class="note">${nm} of ${U.peaks.length} peaks have a candidate. A candidate is not an identification: coordination, solvent and hydrogen bonding shift bands, and the database is small.</td></tr></tfoot>`:'<tbody><tr><td class="note">'+(U.raw?"No clear peaks found.":"Load a spectrum to see its peaks.")+"</td></tr></tbody>";
  $("#ucust").innerHTML='<thead><tr><th>Position cm⁻¹</th><th>Height (A)</th><th>Width (FWHM)</th><th>Label</th><th></th></tr></thead><tbody>'+(U.custom.length?U.custom.map((c,i)=>`<tr><td><input class="num" type="number" step="any" data-c="${i}" data-k="pos" value="${c.pos??""}" aria-label="Position"></td><td><input class="num" type="number" step="any" min="0" data-c="${i}" data-k="h" value="${c.h??""}" aria-label="Height"></td><td><input class="num" type="number" step="any" min="1" data-c="${i}" data-k="fwhm" value="${c.fwhm??""}" aria-label="Width" placeholder="plot width"></td><td><input type="text" data-c="${i}" data-k="label" value="${esc(c.label||"")}" aria-label="Label" placeholder="what is it?"></td><td><button class="btn sm" type="button" data-del="${i}" aria-label="Remove peak">×</button></td></tr>`).join(""):'<tr><td colspan="5" class="note">None yet.</td></tr>')+"</tbody>";
 }
 function userChanged(full){processUser();renderUser();renderPlot();renderPeakTable();updateCursor();if(typeof geoRender==="function"&&$("#gplot")&&OPT)geoRender()}
@@ -694,6 +702,7 @@ function wireUser(){
  $("#uorder").oninput=e=>{U.opt.order=+e.target.value;$("#uorderv").textContent=e.target.value;userChanged()};
  $("#ubgs").oninput=e=>{U.opt.bgscale=+e.target.value;$("#ubgsv").textContent=(+e.target.value).toFixed(2);userChanged()};
  $("#ushow").onchange=e=>{U.opt.show=e.target.checked;renderPlot()};
+ $("#uplbl").onchange=e=>{U.opt.plbl=e.target.checked;renderPlot()};$("#upas").onchange=e=>{U.opt.passign=e.target.checked;renderPlot()};
  $("#uscale").onchange=e=>{U.opt.scale=e.target.checked;renderPlot();updateCursor()};
  $("#uclear").onclick=()=>{U.raw=null;U.bg=null;$("#ufile").value="";$("#ubgf").value="";userChanged()};
  $("#upk").addEventListener("click",e=>{const r=e.target.closest("tr[data-x]");if(!r)return;$("#fw").value=r.dataset.x;renderFinder();$("#finder").scrollIntoView()});

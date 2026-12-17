@@ -69,3 +69,7 @@
 - USGS Spectral Library v7 (CC0 on the USGS release page): `tools/convert_usgs.py` builds `db/usgs_ir.json` (mid-IR reflectance spectra, overlay only). The data file is not included because the build environment cannot reach the USGS server; the converter was tested only on a synthetic folder laid out as I expect the real files to be, so check it on your download.
 - ECOSTRESS (NASA/JPL) and SpectraBase are link-only (copyright notices, no redistribution licence); added to the sources table.
 - Peak matching shows up to 6 candidates per peak.
+
+## v5.3
+- The peaks found in your spectrum are now marked and labelled on the main plot (section 2), with the nearest database match. Switch off under Your data.
+- In the match list, species you switched on come first.
