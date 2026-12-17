@@ -225,6 +225,7 @@ footer{padding:26px max(4vw,16px);color:var(--mute);font-size:13.5px;border-top:
   <label class="chk"><input id="ushow" type="checkbox" checked> Show my spectrum on the plot</label>
   <label class="chk"><input id="uplbl" type="checkbox" checked> Label the peaks of my spectrum on the plot</label>
   <label class="chk"><input id="upas" type="checkbox" checked> … with the nearest database match</label>
+  <div><label for="umm">Match my peaks against</label><select id="umm"><option value="chosen" selected>only species made of the elements I picked in section 1 (all species if none picked)</option><option value="all">every species in the database</option></select></div>
   <div><label for="ulmin">Label only peaks stronger than</label><select id="ulmin"><option value="0.02">2 % of my strongest peak's height</option><option value="0.05" selected>5 %</option><option value="0.1">10 %</option><option value="0.2">20 %</option></select></div>
   <label class="chk"><input id="uonly" type="checkbox" checked> Label simulated peaks only where my spectrum has a peak</label>
   <label class="chk"><input id="uscale" type="checkbox"> 3. Scale the simulation so its strongest band matches my data</label>
@@ -305,7 +306,7 @@ const ROWS=[
 let DB=null,SRC=null,LINKS=null,OPT=null,JARV=null,SPECIES=[],SP={},chosen=new Set(),state={},showAll=false,cur=null,pinned=false;
 const USERC="#7a3fb0";
 let USGS=null;
-const U={ref:null,raw:null,bg:null,proc:null,peaks:[],custom:[],opt:{lblmin:0.05,onlypres:true,plbl:true,passign:true,sens:0.015,show:true,scale:false,method:"none",order:3,bgscale:1,xu:"cm",yt:"A"}};
+const U={ref:null,raw:null,bg:null,proc:null,peaks:[],custom:[],opt:{mmode:"chosen",lblmin:0.05,onlypres:true,plbl:true,passign:true,sens:0.015,show:true,scale:false,method:"none",order:3,bgscale:1,xu:"cm",yt:"A"}};
 const S={y:"A",rng:"mid",xmax:4000,xmin:400,shape:"G",eta:.5,w:20,apk:.8,rev:true,lbl:true,bands:true,wb:150};
 
 /* ---------- load ---------- */
@@ -441,10 +442,10 @@ if(U.ref){const wn=USGS.wavenumber,ys=U.ref.y,pts=[];let mn=Infinity,mx=-Infinit
  else on.forEach(s=>drawn(s).forEach(p=>{if(p.strength.cls!=="unknown")return;const m=p.pos.center??((p.pos.min+p.pos.max)/2);if(m<lo||m>hi)return;const i=Math.round(m-lo);o+=`<circle cx="${xpix(m)}" cy="${ypix(toY(tot[i]))}" r="3" fill="${P.bg}" stroke="${s.color}" stroke-width="1.4"/>`}));
  // peaks found in the user's spectrum
  if(md.length&&U.opt.show&&U.opt.plbl&&U.peaks.length){const pmax=Math.max(...U.peaks.map(q=>q.A));U.peaks.forEach(pk=>{if(pk.x<lo||pk.x>hi||pk.A<U.opt.lblmin*pmax)return;
-  const y=ypix(toY(Math.max(pk.A,-1e9))),x=xpix(pk.x),m=U.opt.passign?matchPeak(pk.x)[0]:null;
-  let txt=String(Math.round(pk.x));if(m)txt+=" · "+((m.sp.formula&&m.sp.formula.length<=10?m.sp.formula:m.sp.name.split(" (")[0])+" "+(m.p.vibration||"").replace("_"," ")).trim();
+  const y=ypix(toY(Math.max(pk.A,-1e9))),x=xpix(pk.x),m=U.opt.passign?matchPeak(pk.x)[0]:null,om=m?otherMetals(m.sp):[];
+  let txt=String(Math.round(pk.x));if(m)txt+=" · "+(om.length?"(?) ":"")+((m.sp.formula&&m.sp.formula.length<=10?m.sp.formula:m.sp.name.split(" (")[0])+" "+(m.p.vibration||"").replace("_"," ")).trim()+(om.length?" ["+om.join(",")+"]":"");
   const room=Math.floor((y-12-G.t)/5.8);if(room<6)return;if(txt.length>room)txt=txt.slice(0,room-1)+"…";
-  o+=`<line x1="${x}" x2="${x}" y1="${y-3}" y2="${y-9}" stroke="${P.acc}" stroke-width="1.3"/><text transform="translate(${x+3.5} ${y-12}) rotate(-90)" font-size="10.5" fill="${P.acc}" stroke="${P.bg}" stroke-width="3" paint-order="stroke" ${FF}>${esc(txt)}</text>`})}
+  o+=`<line x1="${x}" x2="${x}" y1="${y-3}" y2="${y-9}" stroke="${P.acc}" stroke-width="1.3"/><text transform="translate(${x+3.5} ${y-12}) rotate(-90)" font-size="10.5" fill="${P.acc}" stroke="${P.bg}" stroke-width="3" paint-order="stroke" ${FF}>${esc(txt)}<title>${esc(pk.x.toFixed(1)+" cm-1, height "+pk.A.toFixed(3)+(m?"; nearest database entry: "+m.sp.name+" "+(m.p.mode||"")+(om.length?" (measured for another metal: "+om.join(", ")+")":""):"; no database entry in range"))}</title></text>`})}
  // cursor
  if(!forPNG&&cur!=null&&cur>=lo&&cur<=hi){const x=xpix(cur);o+=`<line x1="${x}" x2="${x}" y1="${G.t}" y2="${G.t+ph}" stroke="${P.acc}" stroke-width="1.5" stroke-dasharray="4 3"/>`}
  if(forPNG){o+=`<text x="${G.l+6}" y="${G.t+14}" font-size="11" fill="${P.mute}" ${FF}>FTIR Live: ${md.length?"black line = your measured spectrum; coloured = simulated, heights illustrative.":"simulated, summed, illustrative heights. Not a measured spectrum."} ○ = strength unknown.</text>`}
@@ -500,7 +501,8 @@ function renderSources(){$("#stbl").innerHTML='<thead><tr><th>Key</th><th>Refere
 
 /* ---------- cursor ---------- */
 function updateCursor(){
- if(cur==null)return;$("#cx").textContent=cur.toFixed(1)+" cm⁻¹"+(pinned?" · frozen: click the plot again to release":"");
+ if(cur==null){if(U.proc&&U.peaks.length){$("#chits").innerHTML=`<div class="note" style="margin:0 0 4px">Peaks found in your spectrum (move over the plot for details at the cursor):</div>`+U.peaks.map(q=>{const m=matchPeak(q.x)[0];return `<div class="hit"><span class="num">${q.x.toFixed(1)}</span><span>height ${q.A.toFixed(3)}${m?`; nearest: <b>${esc(m.sp.name)}</b> ${esc((m.p.bond||"")+" "+(m.p.vibration||"").replace("_"," "))}${otherMetals(m.sp).length?` <span class="chip inactive">other metal: ${otherMetals(m.sp).join(", ")}</span>`:""}`:"; no database entry in range"}</span></div>`}).join("")}return}
+ $("#cx").textContent=cur.toFixed(1)+" cm⁻¹"+(pinned?" · frozen: click the plot again to release":"");
  const on=SPECIES.filter(s=>state[s.id].on&&available().includes(s));
  const hits=[],inact=[];
  on.forEach(s=>s.peaks.forEach(p=>{const d=distTo(p,cur),tol=Math.max(pwidth(p)/2,8);if(d==null||d>tol)return;(p.plot&&p.ir_active==="yes"?hits:inact).push({p,d})}));
@@ -511,7 +513,7 @@ function updateCursor(){
  if(inact.length)h+=inact.map(({p})=>`<div class="hit"><span class="num">${fmtPos(p)}</span><span><span class="chip inactive">not drawn</span> ${esc(p.name)}: ${esc(p.bond)} ${esc(p.vibration.replace("_"," "))} (${esc(p.mode)}) is ${p.ir_active==="no"?"IR-inactive":p.plot?"unknown":"not drawn as an absorber"}.</span></div>`).join("");
  if(U.proc){const a=interpU(U.proc.x,U.proc.A,cur);
   const near=U.peaks.filter(q=>Math.abs(q.x-cur)<=15).sort((x,y)=>Math.abs(x.x-cur)-Math.abs(y.x-cur))[0],at=near?near.x:cur,ms=matchPeak(at);
-  const cand=ms.length?ms.map(q=>`<div class="hit"><span class="num">${q.p.pos.center!=null?q.p.pos.center:q.p.pos.min+"–"+q.p.pos.max}<span class="nt">${q.d?q.d.toFixed(0)+" away":"in range"}</span></span><span><span class="sw" style="background:${q.sp.color}"></span><b>${esc(q.sp.name)}</b>: ${esc((q.p.bond||"")+" "+(q.p.vibration||"").replace("_"," "))} (${esc(q.p.mode)}), ${esc(PHASE_NAME[q.p.phase]||q.p.phase)}, ${esc(q.p.label)}${state[q.sp.id]&&state[q.sp.id].on?"":' <span class="nt">(species not switched on)</span>'}</span></div>`).join(""):'<p class="note" style="margin:0">No database entry within range of this wavenumber.</p>';
+  const cand=ms.length?ms.map(q=>`<div class="hit"><span class="num">${q.p.pos.center!=null?q.p.pos.center:q.p.pos.min+"–"+q.p.pos.max}<span class="nt">${q.d?q.d.toFixed(0)+" away":"in range"}</span></span><span><span class="sw" style="background:${q.sp.color}"></span><b>${esc(q.sp.name)}</b>: ${esc((q.p.bond||"")+" "+(q.p.vibration||"").replace("_"," "))} (${esc(q.p.mode)}), ${esc(PHASE_NAME[q.p.phase]||q.p.phase)}, ${esc(q.p.label)}${state[q.sp.id]&&state[q.sp.id].on?"":' <span class="nt">(species not switched on)</span>'}${otherMetals(q.sp).length?' <span class="chip inactive">other metal: '+otherMetals(q.sp).join(", ")+"</span>":""}</span></div>`).join(""):'<p class="note" style="margin:0">No database entry within range of this wavenumber.</p>';
   h=`<div class="hit"><span class="num">your data</span><span>${near?`<b>peak found at ${near.x.toFixed(1)} cm⁻¹</b>, height ${near.A.toFixed(3)}, prominence ${near.prom.toFixed(3)}`:"no peak found within 15 cm⁻¹ of the cursor"}${a!=null?`; processed absorbance at the cursor <b class="num">${a.toFixed(4)}</b>${S.y==="T"?` · transmittance ${(100*Math.pow(10,-a)).toFixed(1)} %`:""}`:""}</span></div><div class="note" style="margin:6px 0 2px">Database candidates for ${near?"this peak":"the cursor position"} (all species, switched-on first; candidates only, not an identification):</div>`+cand+(hits.length||inact.length?'<div class="note" style="margin:8px 0 2px">Simulated species you switched on:</div>'+h:"");
   if(false)h=`<div class="hit"><span class="num">your data</span><span>processed absorbance <b class="num">${a.toFixed(4)}</b>${S.y==="T"?` · transmittance ${(100*Math.pow(10,-a)).toFixed(1)} %`:""}</span></div>`+h}
  $("#chits").innerHTML=h;
@@ -683,8 +685,11 @@ function processUser(){
  if(!U.peaks.length)h.push("No peaks above the sensitivity setting. Try “high” sensitivity, a baseline option, or check that peaks point up (absorbance), not down.");
  U.hint=h;
 }
+const NONMETAL=new Set("H B C N O F Si P S Cl Se Br I As Te".split(" "));
+function otherMetals(sp){return chosen.size?sp.elements.filter(e=>!NONMETAL.has(e)&&!chosen.has(e)):[]}
+function matchPool(){return U.opt.mmode==="all"||!chosen.size?SPECIES:SPECIES.filter(sp=>sp.elements.every(e=>chosen.has(e)))}
 function matchPeak(x){
- const out=[];SPECIES.forEach(sp=>sp.peaks.forEach(p=>{if(p.ir_active!=="yes"||!p.plot)return;
+ const out=[];matchPool().forEach(sp=>sp.peaks.forEach(p=>{if(p.ir_active!=="yes"||!p.plot)return;
   const c=p.pos.center,lo=p.pos.min,hi=p.pos.max;let d;
   if(lo!=null&&hi!=null)d=x>=lo&&x<=hi?0:Math.min(Math.abs(x-lo),Math.abs(x-hi));else if(c!=null)d=Math.abs(x-c);else return;
   const tol=Math.max(12,pwidth(p)/2);if(d<=tol)out.push({d,p,sp})}));
@@ -695,7 +700,7 @@ function renderUser(){
  else st.textContent=`${U.raw.name}: ${U.raw.n} rows, ${Math.round(U.raw.x[0])}–${Math.round(U.raw.x[U.raw.x.length-1])} cm⁻¹ after conversion. Background: ${$("#ubg").selectedOptions[0].textContent}.${U.opt.method==="file"&&!U.bg?" Choose a background file.":""}`;
  $("#uhint").innerHTML=(U.hint||[]).map(t=>`<div class="limits" style="margin:6px 0">${esc(t)}</div>`).join("");
  let nm=0;
- $("#upk").innerHTML=U.peaks.length?'<thead><tr><th class="r">cm⁻¹</th><th class="r">A</th><th>Possible assignments (species you switched on first, then nearest)</th></tr></thead><tbody>'+U.peaks.map(p=>{const m=matchPeak(p.x);if(m.length)nm++;return `<tr style="cursor:pointer" data-x="${p.x.toFixed(1)}"><td class="num r">${p.x.toFixed(1)}</td><td class="num r">${p.A.toFixed(3)}</td><td>${m.length?m.map(q=>`${esc(q.sp.name)}: ${esc((q.p.bond||"")+" "+(q.p.vibration||"").replace("_"," "))} at ${q.p.pos.center!=null?q.p.pos.center:q.p.pos.min+"–"+q.p.pos.max} <span class="note">(${esc(PHASE_NAME[q.p.phase]||q.p.phase)}, ${esc(q.p.label)}, ${q.d.toFixed(0)} away)</span>`).join("<br>"):'<span class="note">no entry within range</span>'}</td></tr>`}).join("")+`</tbody><tfoot><tr><td colspan="3" class="note">${nm} of ${U.peaks.length} peaks have a candidate. A candidate is not an identification: coordination, solvent and hydrogen bonding shift bands, and the database is small.</td></tr></tfoot>`:'<tbody><tr><td class="note">'+(U.raw?"No clear peaks found.":"Load a spectrum to see its peaks.")+"</td></tr></tbody>";
+ $("#upk").innerHTML=U.peaks.length?'<thead><tr><th class="r">cm⁻¹</th><th class="r">A</th><th>Possible assignments (species you switched on first, then nearest)</th></tr></thead><tbody>'+U.peaks.map(p=>{const m=matchPeak(p.x);if(m.length)nm++;return `<tr style="cursor:pointer" data-x="${p.x.toFixed(1)}"><td class="num r">${p.x.toFixed(1)}</td><td class="num r">${p.A.toFixed(3)}</td><td>${m.length?m.map(q=>`${esc(q.sp.name)}: ${esc((q.p.bond||"")+" "+(q.p.vibration||"").replace("_"," "))} at ${q.p.pos.center!=null?q.p.pos.center:q.p.pos.min+"–"+q.p.pos.max} <span class="note">(${esc(PHASE_NAME[q.p.phase]||q.p.phase)}, ${esc(q.p.label)}, ${q.d.toFixed(0)} away)</span>${otherMetals(q.sp).length?` <span class="chip inactive">other metal: ${otherMetals(q.sp).join(", ")}</span>`:""}`).join("<br>"):'<span class="note">no entry within range</span>'}</td></tr>`}).join("")+`</tbody><tfoot><tr><td colspan="3" class="note">${nm} of ${U.peaks.length} peaks have a candidate. A candidate is not an identification: coordination, solvent and hydrogen bonding shift bands, and the database is small.</td></tr></tfoot>`:'<tbody><tr><td class="note">'+(U.raw?"No clear peaks found.":"Load a spectrum to see its peaks.")+"</td></tr></tbody>";
  $("#ucust").innerHTML='<thead><tr><th>Position cm⁻¹</th><th>Height (A)</th><th>Width (FWHM)</th><th>Label</th><th></th></tr></thead><tbody>'+(U.custom.length?U.custom.map((c,i)=>`<tr><td><input class="num" type="number" step="any" data-c="${i}" data-k="pos" value="${c.pos??""}" aria-label="Position"></td><td><input class="num" type="number" step="any" min="0" data-c="${i}" data-k="h" value="${c.h??""}" aria-label="Height"></td><td><input class="num" type="number" step="any" min="1" data-c="${i}" data-k="fwhm" value="${c.fwhm??""}" aria-label="Width" placeholder="plot width"></td><td><input type="text" data-c="${i}" data-k="label" value="${esc(c.label||"")}" aria-label="Label" placeholder="what is it?"></td><td><button class="btn sm" type="button" data-del="${i}" aria-label="Remove peak">×</button></td></tr>`).join(""):'<tr><td colspan="5" class="note">None yet.</td></tr>')+"</tbody>";
 }
 function userChanged(full){pinned=false;processUser();renderUser();renderPlot();renderPeakTable();updateCursor();if(typeof geoRender==="function"&&$("#gplot")&&OPT)geoRender()}
@@ -711,6 +716,7 @@ function wireUser(){
  $("#ubgs").oninput=e=>{U.opt.bgscale=+e.target.value;$("#ubgsv").textContent=(+e.target.value).toFixed(2);userChanged()};
  $("#ushow").onchange=e=>{U.opt.show=e.target.checked;renderPlot()};
  $("#uplbl").onchange=e=>{U.opt.plbl=e.target.checked;renderPlot()};$("#upas").onchange=e=>{U.opt.passign=e.target.checked;renderPlot()};
+ $("#umm").onchange=e=>{U.opt.mmode=e.target.value;renderUser();renderPlot();updateCursor()};
  $("#ulmin").onchange=e=>{U.opt.lblmin=+e.target.value;renderPlot()};$("#uonly").onchange=e=>{U.opt.onlypres=e.target.checked;renderPlot()};
  $("#uscale").onchange=e=>{U.opt.scale=e.target.checked;renderPlot();updateCursor()};
  $("#uclear").onclick=()=>{U.raw=null;U.bg=null;$("#ufile").value="";$("#ubgf").value="";userChanged()};

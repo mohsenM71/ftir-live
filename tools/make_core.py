@@ -96,7 +96,7 @@ nm, fm, el = "Acetylacetonate in Cu(acac)2", "Cu(C5H7O2)2", ["C", "H", "O", "Cu"
 kw = dict(coord="Cu(II) bis(acac) chelate", cond="phase not captured from the page; re-check source")
 add("acac-cu", nm, fm, el, "C=O", "stretch", "ν(C=O)", "unknown", "acac-cu", "text: 1577", "measured", "low", c=1577, **kw)
 add("acac-cu", nm, fm, el, "M-O", "stretch", "ν(M-O)", "unknown", "acac-cu", "text: 451", "measured", "low", c=451, **kw)
-nm, fm, el = "Acetylacetonate in lanthanide tris(acac)", "Ln(C5H7O2)3", ["C", "H", "O"]
+nm, fm, el = "Acetylacetonate in lanthanide tris(acac)", "Ln(C5H7O2)3", ["C", "H", "O", "Ln"]
 add("acac-ln", nm, fm, el, "M-O", "stretch", "ν(Ln-O)", "solid", "acac-ln", "abstract: 530 +/- 5", "measured", "medium", c=530, lo=525, hi=535, coord="Ln(III) acac, 12 lanthanides", cond="KBr pellet and CHCl3 solution (both used in the study; which spectrum gave 530 not captured)", notes="Phase 'solid' assumes the KBr pellet; the study also used CHCl3 solution. Lanthanides are not selectable yet; the element list only has C, H, O.")
 
 # ---------------- 2-methoxyethanol ----------------
@@ -173,9 +173,9 @@ n_ = "Indium acetylacetonate In(acac)3 film (no nitrate)"
 for c_, m_, v_ in [(1587, "ν(CO/CC) 1587", "stretch"), (1524, "ν(CO/CC) 1524", "stretch"), (1387, "δ(CH3)", "bend")]:
     vadd("inacac-film", n_, f_, e_, "C=O / C=C" if v_ == "stretch" else "C-H (CH3)", v_, m_, "film", "Sec. 3.4.1, Fig. 5a: %s" % c_, c_, "chelated acac on In", "film")
 n_ = "Acac coordinated to In, in In(NO3)3 + AcAcH solution"
-vadd("inacac-mix", n_, "acac-", ["C", "H", "O"], "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1583", "solution", "Sec. 3.3.1: 1583", 1583, "In-coordinated acac- in presence of nitrate", "ATR, In(NO3)3 + AcAcH in 2-MOE, difference spectrum")
-vadd("inacac-mix", n_, "acac-", ["C", "H", "O"], "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1526", "solution", "Sec. 3.3.1: 1526", 1526, "In-coordinated acac- in presence of nitrate", "ATR, In(NO3)3 + AcAcH in 2-MOE, difference spectrum")
-vadd("inacac-mix", n_, "acac-", ["C", "H", "O"], "C-H (CH3)", "bend", "δ(CH3) and/or free NO3-", "solution", "Sec. 3.3.1/3.3.2: 1378", 1378, "In-coordinated acac- in presence of nitrate", "ATR difference spectrum", "The authors say δ(CH3) of acac- and free nitrate (1380) overlap and cannot be separated.")
+vadd("inacac-mix", n_, "acac-", ["In", "C", "H", "O"], "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1583", "solution", "Sec. 3.3.1: 1583", 1583, "In-coordinated acac- in presence of nitrate", "ATR, In(NO3)3 + AcAcH in 2-MOE, difference spectrum")
+vadd("inacac-mix", n_, "acac-", ["In", "C", "H", "O"], "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1526", "solution", "Sec. 3.3.1: 1526", 1526, "In-coordinated acac- in presence of nitrate", "ATR, In(NO3)3 + AcAcH in 2-MOE, difference spectrum")
+vadd("inacac-mix", n_, "acac-", ["In", "C", "H", "O"], "C-H (CH3)", "bend", "δ(CH3) and/or free NO3-", "solution", "Sec. 3.3.1/3.3.2: 1378", 1378, "In-coordinated acac- in presence of nitrate", "ATR difference spectrum", "The authors say δ(CH3) of acac- and free nitrate (1380) overlap and cannot be separated.")
 n_, f_, e_ = "Free acetylacetone (AcAcH) in 2-methoxyethanol", "C5H8O2", ["C", "H", "O"]
 vadd("acach-2moe", n_, f_, e_, "C=O", "stretch", "ν(CO) keto 1726", "solution", "Sec. 3.2, Fig. 2b: 1726", 1726, "free, not bound to In", "solution in 2-MOE")
 vadd("acach-2moe", n_, f_, e_, "C=O", "stretch", "ν(CO) keto 1704", "solution", "Sec. 3.2, Fig. 2b: 1704", 1704, "free, not bound to In", "solution in 2-MOE")

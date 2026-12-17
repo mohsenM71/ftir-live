@@ -85,3 +85,9 @@
 - The cursor readout can be frozen by clicking the plot; it now says so ("frozen: click the plot again to release") and a second click releases it and updates at once. Loading a new file releases it. Before, a single stray click silently stopped the readout following the pointer.
 - Touch screens: horizontal drags on the plot move the cursor.
 - The footer shows the version, so you can check which copy of the page you are running.
+
+## v5.7
+- Peak matching is now limited to species made only of the elements you picked in section 1 (all species if none are picked). A new setting under Your data, "Match my peaks against", switches back to every species. In all-species mode, a candidate measured for a different metal is marked "other metal: In" (or Cr, Mn, Cu...) and labelled "(?)" with the metal on the plot.
+- The In-bound acac species now lists In as an element, and the lanthanide acac species lists Ln, so they no longer match when you picked Sn.
+- "At the cursor" shows the list of found peaks with their nearest database entry as soon as a spectrum is loaded, before you move the pointer. Plot labels carry a hover tooltip with the same details.
+- No data was added for Sn(acac)2: I found no readable source with Sn(II) acetylacetonate band positions.

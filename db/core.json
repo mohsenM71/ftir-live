@@ -1055,7 +1055,8 @@
    "elements": [
     "C",
     "H",
-    "O"
+    "O",
+    "Ln"
    ],
    "bond": "M-O",
    "vibration": "stretch",
@@ -3343,6 +3344,7 @@
    "name": "Acac coordinated to In, in In(NO3)3 + AcAcH solution",
    "formula": "acac-",
    "elements": [
+    "In",
     "C",
     "H",
     "O"
@@ -3382,6 +3384,7 @@
    "name": "Acac coordinated to In, in In(NO3)3 + AcAcH solution",
    "formula": "acac-",
    "elements": [
+    "In",
     "C",
     "H",
     "O"
@@ -3421,6 +3424,7 @@
    "name": "Acac coordinated to In, in In(NO3)3 + AcAcH solution",
    "formula": "acac-",
    "elements": [
+    "In",
     "C",
     "H",
     "O"
