@@ -17,4 +17,4 @@
   - SnO2: Eu(TO), A2u(TO) from a Raman-based paper (low confidence); Raman-only modes listed as inactive.
 ### Not done / known gaps
 - Sn-O and In-O in organometallic, hydroxide or film form; In-acac; 2-methoxyethanol in liquid; widths and measured strengths.
-- Not yet compared against measured spectra: see the v1 test report.
+- Compared against NIST WebBook measured spectra for water, 2-methoxyethanol and acetylacetone: see docs/V1_TEST_REPORT.md (7 matches within 10 cm-1; liquid-water stretch, a combination band and missing C-O bands are the mismatches).
