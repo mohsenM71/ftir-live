@@ -36,3 +36,11 @@
 ### Not done / known gaps
 - Sn-O and In-O in organometallic, hydroxide or film form; In-acac; 2-methoxyethanol in liquid; widths and measured strengths.
 - Compared against NIST WebBook measured spectra for water, 2-methoxyethanol and acetylacetone: see docs/V1_TEST_REPORT.md (7 matches within 10 cm-1; liquid-water stretch, a combination band and missing C-O bands are the mismatches).
+
+## v3
+- Your data: load a CSV/TXT/DAT spectrum (cm⁻¹, µm or nm; absorbance, %T or T fraction). Files are read in the browser and never uploaded.
+- Overlay on the plot, with the measured value in the cursor readout and an optional "scale simulation to my data" switch.
+- Background: none, minimum, straight line, iterative polynomial baseline, or a background file with a scale factor.
+- Peaks found in your spectrum (click a row to open the Peak finder at that position).
+- Your own peaks (position, height, width, label), drawn dashed, added to the total, peak table and CSV export, labelled "user-defined".
+- Spectrum CSV export gains `your_peaks` and `measured_processed` columns.

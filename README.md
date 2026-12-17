@@ -43,3 +43,6 @@ against a measured spectrum.
 v1 page, plot, peak table, peak finder, small checked dataset · v2 coverage map, optical constants, link-only sources, JARVIS converter (real JARVIS and RRUFF data still to import) ·
 v3 upload, overlay, background subtraction · v4 ATR, transmission, thin film on Si ·
 v5 literature updates on a `data-updates` branch, merged only after approval.
+
+## Using your own spectrum (v3)
+Section 8 loads a two-column CSV/TXT, overlays it, removes a baseline and lists its peaks. Nothing leaves your browser. Baseline and peak picking are simple, so check them by eye.
