@@ -77,3 +77,6 @@
 ## v5.4
 - Labels on the plot: choose the weakest peak to label (2, 5, 10 or 20 % of your strongest peak's height; default 5 %). The peak table still lists every peak found.
 - When a spectrum is loaded, simulated peaks are labelled only where your spectrum has a peak (switch off to see all).
+
+## v5.5
+- "At the cursor" now works for your own spectrum: it shows the peak found near the cursor (position, height, prominence), the absorbance at the cursor, and the database candidates for that peak from all species (switched-on species first), even when no simulated species is switched on.
