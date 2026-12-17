@@ -1,0 +1,22 @@
+{
+ "version": 2,
+ "note": "Link-only sources: nothing is copied from them. Only pages that were opened and checked are listed per species.",
+ "sources": [
+  {"key": "rruff", "name": "RRUFF Project (measured mineral IR, Raman, XRD)", "url": "https://rruff.info", "status": "link-only", "why": "The site says its material is for personal educational use and that the project does not own the documents; redistribution needs the publisher's permission. You can download a RRUFF file yourself and load it under Your data (v3)."},
+  {"key": "nist-webbook", "name": "NIST Chemistry WebBook (IR spectra, mainly organic molecules)", "url": "https://webbook.nist.gov/chemistry/", "status": "link-only (a few band positions quoted)", "why": "NIST data compilations are copyrighted. FTIR Live quotes only a handful of band positions with the link, never the spectra."},
+  {"key": "sshade", "name": "SSHADE (spectroscopy database records)", "url": "https://sshade.eu", "status": "values quoted with link", "why": "Licence not checked per record; only a few values are quoted."},
+  {"key": "jarvis", "name": "JARVIS-DFT (calculated IR for inorganic solids)", "url": "https://jarvis.nist.gov/jarvisdft", "status": "converter written, data not yet imported", "why": "Per-mode spectra need raw DFPT files from figshare; the bulk table has only IR mode limits. See tools/convert_jarvis.py."},
+  {"key": "rii", "name": "refractiveindex.info (optical constants)", "url": "https://refractiveindex.info", "status": "converted (CC0)", "why": "CC0 public-domain dedication; 116 pages between 2.5 and 200 micrometres are in db/optical.json."}
+ ],
+ "species": {
+  "h2o-liquid": [{"label": "NIST WebBook: liquid water IR (Coblentz)", "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Type=IR-SPEC&Index=1", "source": "nist-webbook"}],
+  "h2o-gas": [{"label": "NIST WebBook: gas-phase water IR", "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Type=IR-SPEC&Index=0", "source": "nist-webbook"}],
+  "me2-gasrt": [{"label": "NIST WebBook: 2-methoxyethanol gas IR", "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C109864&Type=IR-SPEC&Index=0", "source": "nist-webbook"}],
+  "me2-ccl4": [{"label": "NIST WebBook: 2-methoxyethanol in CCl4 (Coblentz)", "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C109864&Type=IR-SPEC&Index=1", "source": "nist-webbook"}],
+  "nh4-gas": [{"label": "SSHADE record for NH4+", "url": "https://sshade.eu/data/specie/MOLION_NH4_+", "source": "sshade"}],
+  "sio2-glass": [{"label": "RRUFF: search the quartz / silica IR spectra", "url": "https://rruff.info", "source": "rruff"}]
+ },
+ "no_data_notes": [
+  {"what": "acetylacetone (free ligand)", "note": "NIST has vapor and gas spectra (https://webbook.nist.gov/cgi/cbook.cgi?ID=C123546&Type=IR-SPEC&Index=0). Not imported: the v1 acac entries are the metal complexes."}
+ ]
+}

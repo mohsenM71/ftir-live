@@ -40,6 +40,28 @@ for k, n in keys.items():
 for k, s in src.items():
     for f in ("ref","url","license"):
         if not s.get(f): err.append(f"source {k}: missing {f}")
+# links.json: species ids must exist
+links = json.load(open(os.path.join(D, "links.json")))
+sp_ids = {p["species"] for p in core}
+for k in links["species"]:
+    if k not in sp_ids: err.append(f"links.json: unknown species {k}")
+for k, v in links["species"].items():
+    for l in v:
+        if not l["url"].startswith("https://"): err.append(f"links.json: {k}: url not https")
+# optical.json: arrays aligned, wavenumber ascending, CC0 stated
+opt_path = os.path.join(D, "optical.json")
+if os.path.exists(opt_path):
+    opt = json.load(open(opt_path)); seen = set()
+    if "CC0" not in opt["source"]["license"]: err.append("optical.json: licence not CC0")
+    for m in opt["materials"]:
+        if m["id"] in seen: err.append(f"optical {m['id']}: duplicate")
+        seen.add(m["id"])
+        n = len(m["wavenumber"])
+        if not (len(m["n"]) == n == len(m["k"])): err.append(f"optical {m['id']}: array lengths differ")
+        if any(b <= a for a, b in zip(m["wavenumber"], m["wavenumber"][1:])): err.append(f"optical {m['id']}: wavenumber not ascending")
+        if any(v is None or v <= 0 for v in m["n"]): err.append(f"optical {m['id']}: bad n")
+        if not m.get("ref"): err.append(f"optical {m['id']}: no reference")
+    print(len(opt["materials"]), "optical pages checked")
 print(len(core), "peaks,", len(src), "sources,", len(err), "errors")
 for e in err: print(" -", e)
 sys.exit(1 if err else 0)

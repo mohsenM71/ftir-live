@@ -23,12 +23,23 @@ Rules the data follows:
 - Source licences: only values are copied, never spectra. Sources that forbid redistribution (RRUFF, NIST WebBook
   spectra) are linked, not copied.
 
+## Data (v2 additions)
+- `db/optical.json`: 116 pages of n,k from [refractiveindex.info](https://refractiveindex.info) (CC0), cut to 2.5-200 um
+  (Si, SiO2, Si3N4, Ge, C, Al2O3, CaF2, ZnSe, ZnS, KBr, MgF2, BaF2, TiO2, ZnO, HfO2, Au). Built by `tools/convert_rii.py`
+  from a checkout of the database (formula types 1 and 2 and tabulated data; other types are listed under `skipped`).
+  Indium tin oxide pages exist in the database but have no points in the IR window.
+- `db/links.json`: link-only sources (RRUFF, NIST WebBook spectra, SSHADE) and verified per-species links.
+- `tools/convert_jarvis.py`: builds `db/jarvis_index.json` (IR mode limits per compound) from JARVIS-DFT. Needs figshare
+  access, so it has been tested on a synthetic sample only (`tests/test_convert_jarvis.py`) and the real index is not built yet.
+  Per-mode JARVIS spectra need the raw DFPT files and are not imported.
+- Run all checks: `python3 tools/validate.py && python3 tests/test_convert_jarvis.py`.
+
 ## Limits
 Mixtures are simple sums: no reactions, new bonds or environment shifts. Plot heights are illustrative.
 Absence from the database means "not checked yet", not "does not absorb". Teaching and planning tool: verify
 against a measured spectrum.
 
 ## Roadmap
-v1 page, plot, peak table, peak finder, small checked dataset · v2 full databases and coverage map ·
+v1 page, plot, peak table, peak finder, small checked dataset · v2 coverage map, optical constants, link-only sources, JARVIS converter (real JARVIS and RRUFF data still to import) ·
 v3 upload, overlay, background subtraction · v4 ATR, transmission, thin film on Si ·
 v5 literature updates on a `data-updates` branch, merged only after approval.

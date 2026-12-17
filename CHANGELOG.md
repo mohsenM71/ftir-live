@@ -1,5 +1,23 @@
 # Changelog
 
+## v2 (2026-12-17)
+### Added
+- Coverage map (periodic table shaded by entry count, tables by label, phase, confidence, IR activity, vibration), source status table.
+- Optical constants section and `db/optical.json`: 116 refractiveindex.info pages (CC0), 2.5-200 um; converter `tools/convert_rii.py`
+  (data version e6d15e36 of the database). Formula pages: Sellmeier type 1 checked against a tabulated page (Si 3.422 vs 3.4195 at about 2000 cm-1).
+- `db/links.json` with link-only sources and per-species links; page shows them next to each species.
+- `tools/convert_jarvis.py` and a synthetic test. The real JARVIS index is NOT built: figshare is not reachable from the build
+  session, and the bulk dft_3d table only has max_ir_mode and min_ir_mode per material.
+- 2-methoxyethanol: room-temperature gas entries (OH 3638, CH 2894 and 2934, C-O 1138, 1062, 1186) and a CCl4 solution set,
+  from our readings of NIST WebBook spectra (spectra not stored; source key `nist-ir-readings`).
+### Changed
+- Liquid water: the two stretch entries (3277, 3490) became one broad band, range 3277-3490, maximum about 3400 (Bergonzi and Mercury 2014 gives 3400).
+- Validator also checks links.json and optical.json.
+### Not done
+- RRUFF: link-only; nothing imported. NIST: link-only apart from the readings above.
+- JARVIS per-mode spectra; refractiveindex.info pages with other formula types (18 skipped, listed in the file).
+- No pure SnO2 or In2O3 pages exist under those names; ITO pages have no points in the IR window.
+
 ## v1 (2026-12-17)
 ### Added
 - Page: periodic-table picker, species list with amounts, spectrum plot (absorbance or % transmittance,

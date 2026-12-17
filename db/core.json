@@ -117,7 +117,7 @@
    "notes": "Band origin of a rotation-vibration band; the real gas spectrum is many narrow lines, not one peak. Width here is only the display width."
   },
   {
-   "id": "h2o-liquid-nu1",
+   "id": "h2o-liquid-nu1-nu3-envelope",
    "species": "h2o-liquid",
    "name": "Water (liquid)",
    "formula": "H2O",
@@ -126,53 +126,17 @@
     "O"
    ],
    "bond": "O-H",
-   "vibration": "sym_stretch",
-   "mode": "ν1",
+   "vibration": "stretch",
+   "mode": "ν1 + ν3 envelope",
    "pos": {
-    "center": 3277
+    "center": 3400,
+    "min": 3277,
+    "max": 3490
    },
    "width": {
     "fwhm": null,
     "cls": "broad",
-    "note": "broad H-bonded band; width not quantified in the source"
-   },
-   "strength": {
-    "rel": null,
-    "cls": "unknown",
-    "quantitative": false
-   },
-   "ir_active": "yes",
-   "plot": true,
-   "phase": "liquid",
-   "coordination": null,
-   "conditions": "25 C (per LSBU table for other bands)",
-   "source": {
-    "key": "sydney-water",
-    "location": "mode table"
-   },
-   "label": "measured",
-   "confidence": "low",
-   "notes": "Liquid stretch region is one broad overlapping envelope; ν1 and ν3 are not resolved separately. LSBU gives about 3280 for ν1."
-  },
-  {
-   "id": "h2o-liquid-nu3",
-   "species": "h2o-liquid",
-   "name": "Water (liquid)",
-   "formula": "H2O",
-   "elements": [
-    "H",
-    "O"
-   ],
-   "bond": "O-H",
-   "vibration": "asym_stretch",
-   "mode": "ν3",
-   "pos": {
-    "center": 3490
-   },
-   "width": {
-    "fwhm": null,
-    "cls": "broad",
-    "note": "broad H-bonded band; width not quantified in the source"
+    "note": "one broad H-bonded envelope; width not quantified"
    },
    "strength": {
     "rel": null,
@@ -185,12 +149,12 @@
    "coordination": null,
    "conditions": "",
    "source": {
-    "key": "sydney-water",
-    "location": "mode table"
+    "key": "bergonzi-water",
+    "location": "abstract: stretching band centred at 3400"
    },
    "label": "measured",
-   "confidence": "low",
-   "notes": "LSBU also gives ν3 = 3490 and ν1 = 3280 for liquid water."
+   "confidence": "medium",
+   "notes": "ν1 and ν3 overlap into one band. Range edges are the separate values quoted by the Univ. Sydney handout and Chaplin/LSBU (3277 or 3280 for ν1, 3490 for ν3). NIST neat-liquid spectrum (Coblentz, 4 cm-1) is saturated from about 3296 to 3459, see docs/V1_TEST_REPORT.md."
   },
   {
    "id": "h2o-liquid-nu2",
@@ -228,7 +192,7 @@
    },
    "label": "measured",
    "confidence": "medium",
-   "notes": "Sydney handout gives 1645; Chaplin/LSBU gives 1643.5 (also 1644 in text)."
+   "notes": "Sydney handout gives 1645; Chaplin/LSBU gives 1643.5. NIST neat liquid: maximum at 1637.7 (our reading)."
   },
   {
    "id": "h2o-liquid-nu2-libration",
@@ -1357,6 +1321,513 @@
    "label": "measured",
    "confidence": "low",
    "notes": "Shoulder"
+  },
+  {
+   "id": "me2-gasrt-nu-oh",
+   "species": "me2-gasrt",
+   "name": "2-Methoxyethanol (gas, room temperature)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH)",
+   "pos": {
+    "center": 3638
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "room-temperature gas",
+   "conditions": "NIST MSDC gas-phase IR spectrum, low resolution; positions are our readings of the file",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "C3H8O2, CAS 109-86-4, gas, MSDC-IR"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Agrees with the jet-cooled value 3635 (Zhou 2023) within 3 cm-1."
+  },
+  {
+   "id": "me2-gasrt-nu-ch-2894",
+   "species": "me2-gasrt",
+   "name": "2-Methoxyethanol (gas, room temperature)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(CH) 2894",
+   "pos": {
+    "center": 2894
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "room-temperature gas",
+   "conditions": "NIST MSDC gas-phase IR spectrum, low resolution; positions are our readings of the file",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "me2-gasrt-nu-ch-2934",
+   "species": "me2-gasrt",
+   "name": "2-Methoxyethanol (gas, room temperature)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(CH) 2934",
+   "pos": {
+    "center": 2934
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "room-temperature gas",
+   "conditions": "NIST MSDC gas-phase IR spectrum, low resolution; positions are our readings of the file",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "me2-gasrt-nu-c-o-1138",
+   "species": "me2-gasrt",
+   "name": "2-Methoxyethanol (gas, room temperature)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "stretch",
+   "mode": "ν(C-O) 1138",
+   "pos": {
+    "center": 1138
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "room-temperature gas",
+   "conditions": "NIST MSDC gas-phase IR spectrum, low resolution; positions are our readings of the file",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Strongest band in the 900-1250 region of the file; assignment to C-O stretching is the usual group-frequency one for ethers and alcohols, not taken from the source file."
+  },
+  {
+   "id": "me2-gasrt-nu-c-o-1062",
+   "species": "me2-gasrt",
+   "name": "2-Methoxyethanol (gas, room temperature)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "stretch",
+   "mode": "ν(C-O) 1062",
+   "pos": {
+    "center": 1062
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "room-temperature gas",
+   "conditions": "NIST MSDC gas-phase IR spectrum, low resolution; positions are our readings of the file",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "As above."
+  },
+  {
+   "id": "me2-gasrt-nu-c-o-1186",
+   "species": "me2-gasrt",
+   "name": "2-Methoxyethanol (gas, room temperature)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "stretch",
+   "mode": "ν(C-O) 1186",
+   "pos": {
+    "center": 1186
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "room-temperature gas",
+   "conditions": "NIST MSDC gas-phase IR spectrum, low resolution; positions are our readings of the file",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Weaker band; as above."
+  },
+  {
+   "id": "me2-ccl4-nu-oh-h-bonded",
+   "species": "me2-ccl4",
+   "name": "2-Methoxyethanol (10 % in CCl4)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH) H-bonded",
+   "pos": {
+    "center": 3456
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "10 % in CCl4 (3800-1300 cm-1), 10 % in CS2 (1300-670), versus solvent",
+   "conditions": "Coblentz spectrum, 4 cm-1, CsBr cell; bands overlap solvent windows",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "C3H8O2, Coblentz, solution"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Strong, saturated in the file; the maximum is only approximate."
+  },
+  {
+   "id": "me2-ccl4-nu-oh-less-bonded",
+   "species": "me2-ccl4",
+   "name": "2-Methoxyethanol (10 % in CCl4)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH) less bonded",
+   "pos": {
+    "center": 3602
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "10 % in CCl4 (3800-1300 cm-1), 10 % in CS2 (1300-670), versus solvent",
+   "conditions": "Coblentz spectrum, 4 cm-1, CsBr cell; bands overlap solvent windows",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Weaker feature on the high side of the broad band."
+  },
+  {
+   "id": "me2-ccl4-nu-ch-2926",
+   "species": "me2-ccl4",
+   "name": "2-Methoxyethanol (10 % in CCl4)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(CH) 2926",
+   "pos": {
+    "center": 2926
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "10 % in CCl4 (3800-1300 cm-1), 10 % in CS2 (1300-670), versus solvent",
+   "conditions": "Coblentz spectrum, 4 cm-1, CsBr cell; bands overlap solvent windows",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "me2-ccl4-nu-ch-2887",
+   "species": "me2-ccl4",
+   "name": "2-Methoxyethanol (10 % in CCl4)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(CH) 2887",
+   "pos": {
+    "center": 2887
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "10 % in CCl4 (3800-1300 cm-1), 10 % in CS2 (1300-670), versus solvent",
+   "conditions": "Coblentz spectrum, 4 cm-1, CsBr cell; bands overlap solvent windows",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "me2-ccl4-nu-ch-2830",
+   "species": "me2-ccl4",
+   "name": "2-Methoxyethanol (10 % in CCl4)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(CH) 2830",
+   "pos": {
+    "center": 2830
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "10 % in CCl4 (3800-1300 cm-1), 10 % in CS2 (1300-670), versus solvent",
+   "conditions": "Coblentz spectrum, 4 cm-1, CsBr cell; bands overlap solvent windows",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "me2-ccl4-nu-ch-2989",
+   "species": "me2-ccl4",
+   "name": "2-Methoxyethanol (10 % in CCl4)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(CH) 2989",
+   "pos": {
+    "center": 2989
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "10 % in CCl4 (3800-1300 cm-1), 10 % in CS2 (1300-670), versus solvent",
+   "conditions": "Coblentz spectrum, 4 cm-1, CsBr cell; bands overlap solvent windows",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "me2-ccl4-nu-c-o-1058",
+   "species": "me2-ccl4",
+   "name": "2-Methoxyethanol (10 % in CCl4)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "stretch",
+   "mode": "ν(C-O) 1058",
+   "pos": {
+    "center": 1058
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "10 % in CCl4 (3800-1300 cm-1), 10 % in CS2 (1300-670), versus solvent",
+   "conditions": "Coblentz spectrum, 4 cm-1, CsBr cell; bands overlap solvent windows",
+   "source": {
+    "key": "nist-ir-readings",
+    "location": "same file"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Saturated in the file; assignment to C-O stretching is the usual group-frequency one, not taken from the source."
   },
   {
    "id": "sio2-glass-nuas-si-o-si",

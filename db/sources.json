@@ -22,6 +22,20 @@
    "license": "not stated; values only",
    "kind": "teaching handout"
   },
+  "bergonzi-water": {
+   "ref": "I. Bergonzi, L. Mercury, Gibbs free energy of liquid water derived from infrared measurements, Phys. Chem. Chem. Phys. (2014), DOI from the RSC author-version URL C4CP03466J",
+   "url": "https://doi.org/10.1039/C4CP03466J",
+   "doi": "10.1039/C4CP03466J",
+   "license": "journal article; value only",
+   "kind": "primary"
+  },
+  "nist-ir-readings": {
+   "ref": "NIST Chemistry WebBook, IR spectra (SRD 69): positions read by us from the JCAMP-DX files with an automatic peak picker on 2026-12-17; see docs/V1_TEST_REPORT.md. The spectra themselves are NOT stored here.",
+   "url": "https://webbook.nist.gov/chemistry/",
+   "doi": null,
+   "license": "NIST data compilation is copyrighted; only a few band positions are quoted, spectra are link-only",
+   "kind": "primary (our readings of a measured spectrum)"
+  },
   "no3-arxiv": {
    "ref": "Ab-initio study of structural, vibrational and optical properties of solid oxidizers (free NO3- internal vibrations quoted in Sec. 3.2.1)",
    "url": "https://arxiv.org/pdf/1609.00473",
