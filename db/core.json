@@ -1,0 +1,2318 @@
+{
+ "version": 1,
+ "generated_by": "tools/make_core.py",
+ "peaks": [
+  {
+   "id": "h2o-gas-nu1",
+   "species": "h2o-gas",
+   "name": "Water (gas)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "sym_stretch",
+   "mode": "ν1",
+   "pos": {
+    "center": 3657.05
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "uci-water",
+    "location": "Table: main vibrations of water isotopologues, H2 16O"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Band origin of a rotation-vibration band; the real gas spectrum is many narrow lines, not one peak. Width here is only the display width."
+  },
+  {
+   "id": "h2o-gas-nu2",
+   "species": "h2o-gas",
+   "name": "Water (gas)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "H-O-H",
+   "vibration": "bend",
+   "mode": "ν2",
+   "pos": {
+    "center": 1594.75
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "uci-water",
+    "location": "Table: main vibrations of water isotopologues, H2 16O"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Band origin of a rotation-vibration band; the real gas spectrum is many narrow lines, not one peak. Width here is only the display width."
+  },
+  {
+   "id": "h2o-gas-nu3",
+   "species": "h2o-gas",
+   "name": "Water (gas)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "asym_stretch",
+   "mode": "ν3",
+   "pos": {
+    "center": 3755.93
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "uci-water",
+    "location": "Table: main vibrations of water isotopologues, H2 16O"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Band origin of a rotation-vibration band; the real gas spectrum is many narrow lines, not one peak. Width here is only the display width."
+  },
+  {
+   "id": "h2o-liquid-nu1",
+   "species": "h2o-liquid",
+   "name": "Water (liquid)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "sym_stretch",
+   "mode": "ν1",
+   "pos": {
+    "center": 3277
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": "broad H-bonded band; width not quantified in the source"
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "liquid",
+   "coordination": null,
+   "conditions": "25 C (per LSBU table for other bands)",
+   "source": {
+    "key": "sydney-water",
+    "location": "mode table"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Liquid stretch region is one broad overlapping envelope; ν1 and ν3 are not resolved separately. LSBU gives about 3280 for ν1."
+  },
+  {
+   "id": "h2o-liquid-nu3",
+   "species": "h2o-liquid",
+   "name": "Water (liquid)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "asym_stretch",
+   "mode": "ν3",
+   "pos": {
+    "center": 3490
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": "broad H-bonded band; width not quantified in the source"
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "liquid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "sydney-water",
+    "location": "mode table"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "LSBU also gives ν3 = 3490 and ν1 = 3280 for liquid water."
+  },
+  {
+   "id": "h2o-liquid-nu2",
+   "species": "h2o-liquid",
+   "name": "Water (liquid)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "H-O-H",
+   "vibration": "bend",
+   "mode": "ν2",
+   "pos": {
+    "center": 1643.5
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "liquid",
+   "coordination": null,
+   "conditions": "25 C",
+   "source": {
+    "key": "lsbu-water",
+    "location": "table: liquid H2O (25 C), ν2 1643.5"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Sydney handout gives 1645; Chaplin/LSBU gives 1643.5 (also 1644 in text)."
+  },
+  {
+   "id": "h2o-liquid-nu2-libration",
+   "species": "h2o-liquid",
+   "name": "Water (liquid)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "other",
+   "mode": "ν2+libration",
+   "pos": {
+    "center": 2127.5
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "weak",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "liquid",
+   "coordination": null,
+   "conditions": "25 C",
+   "source": {
+    "key": "lsbu-water",
+    "location": "table: liquid H2O (25 C), combination ν2 + libration 2127.5"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Combination band, much weaker than the bend (the table gives molar absorption 3.50 vs 21.8 M-1 cm-1 for ν2)."
+  },
+  {
+   "id": "h2o-liquid-libration-l1",
+   "species": "h2o-liquid",
+   "name": "Water (liquid)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "O...O (H-bond network)",
+   "vibration": "lattice",
+   "mode": "libration L1",
+   "pos": {
+    "center": 395.5
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "liquid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "sydney-water",
+    "location": "assignment table, L1 395.5"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Hindered rotations (librations) of the H-bond network. Other sources describe a broad libration band in the 500-700 region; assignment names differ."
+  },
+  {
+   "id": "h2o-liquid-libration-l2",
+   "species": "h2o-liquid",
+   "name": "Water (liquid)",
+   "formula": "H2O",
+   "elements": [
+    "H",
+    "O"
+   ],
+   "bond": "O...O (H-bond network)",
+   "vibration": "lattice",
+   "mode": "libration L2",
+   "pos": {
+    "center": 686.3
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "liquid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "sydney-water",
+    "location": "assignment table, L2 686.3"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": ""
+  },
+  {
+   "id": "no3-free-nu3-ep",
+   "species": "no3-free",
+   "name": "Nitrate ion (free ion, D3h)",
+   "formula": "NO3-",
+   "elements": [
+    "N",
+    "O"
+   ],
+   "bond": "N-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 (e')",
+   "pos": {
+    "center": 1385
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "strong",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "free_ion",
+   "coordination": "planar D3h anion, no counter-ion, no solvent",
+   "conditions": "idealised free-ion frequencies; real salts and solutions shift them",
+   "source": {
+    "key": "no3-arxiv",
+    "location": "Sec. 3.2.1: 1385 (E)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Doubly degenerate. FHI/Asmis: IR-active. JCP 2010 paper: most intense IR band of the ion; in dilute solution it splits by 35-60 cm-1 because the ion loses D3h symmetry."
+  },
+  {
+   "id": "no3-free-nu2-a2pp",
+   "species": "no3-free",
+   "name": "Nitrate ion (free ion, D3h)",
+   "formula": "NO3-",
+   "elements": [
+    "N",
+    "O"
+   ],
+   "bond": "N-O",
+   "vibration": "bend",
+   "mode": "ν2 (a2'')",
+   "pos": {
+    "center": 820
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "weak",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "free_ion",
+   "coordination": "planar D3h anion, no counter-ion, no solvent",
+   "conditions": "idealised free-ion frequencies; real salts and solutions shift them",
+   "source": {
+    "key": "no3-arxiv",
+    "location": "Sec. 3.2.1: 820 (A2)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Out-of-plane bend. IR-active. Goebbert et al. say the two bends are IR-active but low in intensity."
+  },
+  {
+   "id": "no3-free-nu4-ep",
+   "species": "no3-free",
+   "name": "Nitrate ion (free ion, D3h)",
+   "formula": "NO3-",
+   "elements": [
+    "N",
+    "O"
+   ],
+   "bond": "N-O",
+   "vibration": "bend",
+   "mode": "ν4 (e')",
+   "pos": {
+    "center": 725
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "weak",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "free_ion",
+   "coordination": "planar D3h anion, no counter-ion, no solvent",
+   "conditions": "idealised free-ion frequencies; real salts and solutions shift them",
+   "source": {
+    "key": "no3-arxiv",
+    "location": "Sec. 3.2.1: 725 (E)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "In-plane bend. IR-active, low intensity (Goebbert et al.)."
+  },
+  {
+   "id": "no3-free-nu1-a1p",
+   "species": "no3-free",
+   "name": "Nitrate ion (free ion, D3h)",
+   "formula": "NO3-",
+   "elements": [
+    "N",
+    "O"
+   ],
+   "bond": "N-O",
+   "vibration": "sym_stretch",
+   "mode": "ν1 (a1')",
+   "pos": {
+    "center": 1050
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "no",
+   "plot": false,
+   "phase": "free_ion",
+   "coordination": "planar D3h anion, no counter-ion, no solvent",
+   "conditions": "idealised free-ion frequencies; real salts and solutions shift them",
+   "source": {
+    "key": "no3-arxiv",
+    "location": "Sec. 3.2.1: 1050 (A1), Raman active only"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Not IR-active for the planar D3h ion (also stated by Goebbert et al.). Raman only. Not drawn."
+  },
+  {
+   "id": "nh4-gas-nu3-f2",
+   "species": "nh4-gas",
+   "name": "Ammonium ion (gas-phase ion)",
+   "formula": "NH4+",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "asym_stretch",
+   "mode": "ν3 (f2)",
+   "pos": {
+    "center": 3335.8
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "Td, isolated ion",
+   "conditions": "gas-phase ion; value from record that cites NIST WebBook",
+   "source": {
+    "key": "nh4-sshade",
+    "location": "vibration table V3: 3335.8 (Ne matrix 3357.5)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Crofton & Oka (1983) give a ν3 band origin of 3343.130 cm-1 from gas-phase rotation-vibration spectra; the two values differ by about 7 cm-1 and we have not resolved why."
+  },
+  {
+   "id": "nh4-gas-nu4-f2",
+   "species": "nh4-gas",
+   "name": "Ammonium ion (gas-phase ion)",
+   "formula": "NH4+",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "bend",
+   "mode": "ν4 (f2)",
+   "pos": {
+    "center": 1447.2
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "Td, isolated ion",
+   "conditions": "gas-phase ion; value from record that cites NIST WebBook",
+   "source": {
+    "key": "nh4-sshade",
+    "location": "vibration table V4: 1447.2 (Ne matrix 1442.5)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "nh4-gas-nu1-a1",
+   "species": "nh4-gas",
+   "name": "Ammonium ion (gas-phase ion)",
+   "formula": "NH4+",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "sym_stretch",
+   "mode": "ν1 (a1)",
+   "pos": {},
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "no",
+   "plot": false,
+   "phase": "gas",
+   "coordination": "Td, isolated ion",
+   "conditions": "gas-phase ion; value from record that cites NIST WebBook",
+   "source": {
+    "key": "nh4-sshade",
+    "location": "vibration table V1"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "IR inactive (Td), Raman active. Position not taken from this record."
+  },
+  {
+   "id": "nh4-gas-nu2-e",
+   "species": "nh4-gas",
+   "name": "Ammonium ion (gas-phase ion)",
+   "formula": "NH4+",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "bend",
+   "mode": "ν2 (e)",
+   "pos": {},
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "no",
+   "plot": false,
+   "phase": "gas",
+   "coordination": "Td, isolated ion",
+   "conditions": "gas-phase ion; value from record that cites NIST WebBook",
+   "source": {
+    "key": "nh4-sshade",
+    "location": "vibration table V2"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "IR inactive (Td), Raman active. Position not taken from this record."
+  },
+  {
+   "id": "nh4-ice-nu4-in-ice",
+   "species": "nh4-ice",
+   "name": "Ammonium ion in H2O-dominated ice",
+   "formula": "NH4+",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "bend",
+   "mode": "ν4 in ice",
+   "pos": {
+    "min": 1420,
+    "max": 1480
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "NH4+ in H2O/CO2/NH3/O2 photolysis ice",
+   "conditions": "12-280 K laboratory ice",
+   "source": {
+    "key": "nh4-ice",
+    "location": "summary item 1: ν4 shifts from about 1480 to 1420 on warming 12 to 280 K"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Position depends on temperature and on the counter-ion; shown as a range."
+  },
+  {
+   "id": "acac-cr-nu-c-o-coupled",
+   "species": "acac-cr",
+   "name": "Acetylacetonate in Cr(acac)3",
+   "formula": "Cr(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Cr"
+   ],
+   "bond": "C=O",
+   "vibration": "stretch",
+   "mode": "ν(C=O) coupled",
+   "pos": {
+    "center": 1570
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Cr(III) tris(acac), chelated through two O",
+   "conditions": "phase not stated in the abstract",
+   "source": {
+    "key": "acac-crmn",
+    "location": "abstract: about 1570"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Source says the band at about 1570 has C=O stretching character (18O shifts); about 1520 is C=C. Quoted for Cr(III) and Mn(III) together."
+  },
+  {
+   "id": "acac-cr-nu-c-c-coupled",
+   "species": "acac-cr",
+   "name": "Acetylacetonate in Cr(acac)3",
+   "formula": "Cr(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Cr"
+   ],
+   "bond": "C=C",
+   "vibration": "stretch",
+   "mode": "ν(C=C) coupled",
+   "pos": {
+    "center": 1520
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Cr(III) tris(acac), chelated through two O",
+   "conditions": "phase not stated in the abstract",
+   "source": {
+    "key": "acac-crmn",
+    "location": "abstract: about 1520"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "acac-cr-das-ch3",
+   "species": "acac-cr",
+   "name": "Acetylacetonate in Cr(acac)3",
+   "formula": "Cr(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Cr"
+   ],
+   "bond": "C-H (CH3)",
+   "vibration": "bend",
+   "mode": "δas(CH3)",
+   "pos": {
+    "center": 1425
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Cr(III) tris(acac), chelated through two O",
+   "conditions": "phase not stated in the abstract",
+   "source": {
+    "key": "acac-crmn",
+    "location": "abstract: about 1425"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Source says the band 'must be' the asymmetric CH3 bend."
+  },
+  {
+   "id": "acac-cr-nu-m-o",
+   "species": "acac-cr",
+   "name": "Acetylacetonate in Cr(acac)3",
+   "formula": "Cr(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Cr"
+   ],
+   "bond": "M-O",
+   "vibration": "stretch",
+   "mode": "ν(M-O)",
+   "pos": {
+    "center": 590
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Cr(III) tris(acac), chelated through two O",
+   "conditions": "phase not stated in the abstract",
+   "source": {
+    "key": "acac-crmn",
+    "location": "abstract: 590"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Source says 'to an M-O stretching' for 590; low confidence because the original uses 'probably'."
+  },
+  {
+   "id": "acac-mn-nu-c-o-coupled",
+   "species": "acac-mn",
+   "name": "Acetylacetonate in Mn(acac)3",
+   "formula": "Mn(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Mn"
+   ],
+   "bond": "C=O",
+   "vibration": "stretch",
+   "mode": "ν(C=O) coupled",
+   "pos": {
+    "center": 1570
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Mn(III) tris(acac), chelated through two O",
+   "conditions": "phase not stated in the abstract",
+   "source": {
+    "key": "acac-crmn",
+    "location": "abstract: about 1570"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Source says the band at about 1570 has C=O stretching character (18O shifts); about 1520 is C=C. Quoted for Cr(III) and Mn(III) together."
+  },
+  {
+   "id": "acac-mn-nu-c-c-coupled",
+   "species": "acac-mn",
+   "name": "Acetylacetonate in Mn(acac)3",
+   "formula": "Mn(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Mn"
+   ],
+   "bond": "C=C",
+   "vibration": "stretch",
+   "mode": "ν(C=C) coupled",
+   "pos": {
+    "center": 1520
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Mn(III) tris(acac), chelated through two O",
+   "conditions": "phase not stated in the abstract",
+   "source": {
+    "key": "acac-crmn",
+    "location": "abstract: about 1520"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "acac-mn-das-ch3",
+   "species": "acac-mn",
+   "name": "Acetylacetonate in Mn(acac)3",
+   "formula": "Mn(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Mn"
+   ],
+   "bond": "C-H (CH3)",
+   "vibration": "bend",
+   "mode": "δas(CH3)",
+   "pos": {
+    "center": 1425
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Mn(III) tris(acac), chelated through two O",
+   "conditions": "phase not stated in the abstract",
+   "source": {
+    "key": "acac-crmn",
+    "location": "abstract: about 1425"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Source says the band 'must be' the asymmetric CH3 bend."
+  },
+  {
+   "id": "acac-mn-nu-m-o",
+   "species": "acac-mn",
+   "name": "Acetylacetonate in Mn(acac)3",
+   "formula": "Mn(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Mn"
+   ],
+   "bond": "M-O",
+   "vibration": "stretch",
+   "mode": "ν(M-O)",
+   "pos": {
+    "center": 590
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Mn(III) tris(acac), chelated through two O",
+   "conditions": "phase not stated in the abstract",
+   "source": {
+    "key": "acac-crmn",
+    "location": "abstract: 590"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Source says 'to an M-O stretching' for 590; low confidence because the original uses 'probably'."
+  },
+  {
+   "id": "acac-cu-nu-c-o",
+   "species": "acac-cu",
+   "name": "Acetylacetonate in Cu(acac)2",
+   "formula": "Cu(C5H7O2)2",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Cu"
+   ],
+   "bond": "C=O",
+   "vibration": "stretch",
+   "mode": "ν(C=O)",
+   "pos": {
+    "center": 1577
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Cu(II) bis(acac) chelate",
+   "conditions": "phase not captured from the page; re-check source",
+   "source": {
+    "key": "acac-cu",
+    "location": "text: 1577"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": ""
+  },
+  {
+   "id": "acac-cu-nu-m-o",
+   "species": "acac-cu",
+   "name": "Acetylacetonate in Cu(acac)2",
+   "formula": "Cu(C5H7O2)2",
+   "elements": [
+    "C",
+    "H",
+    "O",
+    "Cu"
+   ],
+   "bond": "M-O",
+   "vibration": "stretch",
+   "mode": "ν(M-O)",
+   "pos": {
+    "center": 451
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "unknown",
+   "coordination": "Cu(II) bis(acac) chelate",
+   "conditions": "phase not captured from the page; re-check source",
+   "source": {
+    "key": "acac-cu",
+    "location": "text: 451"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": ""
+  },
+  {
+   "id": "acac-ln-nu-ln-o",
+   "species": "acac-ln",
+   "name": "Acetylacetonate in lanthanide tris(acac)",
+   "formula": "Ln(C5H7O2)3",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "M-O",
+   "vibration": "stretch",
+   "mode": "ν(Ln-O)",
+   "pos": {
+    "center": 530,
+    "min": 525,
+    "max": 535
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "Ln(III) acac, 12 lanthanides",
+   "conditions": "KBr pellet and CHCl3 solution (both used in the study; which spectrum gave 530 not captured)",
+   "source": {
+    "key": "acac-ln",
+    "location": "abstract: 530 +/- 5"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Phase 'solid' assumes the KBr pellet; the study also used CHCl3 solution. Lanthanides are not selectable yet; the element list only has C, H, O."
+  },
+  {
+   "id": "me2-gas-nu1-oh",
+   "species": "me2-gas",
+   "name": "2-Methoxyethanol (gas, jet-cooled)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν1 (OH)",
+   "pos": {
+    "center": 3635
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "strong",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "isolated molecule; intramolecular O-H...O hydrogen bond",
+   "conditions": "supersonic jet in He; conformer-selected, so bands are sharper and shifted vs liquid",
+   "source": {
+    "key": "me2-zhou",
+    "location": "Fig. 3: 3635 (sharp, intense)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Intramolecular H-bonded OH. In the neat liquid this band is expected far lower and broader because of intermolecular H-bonding; no liquid value has been found yet."
+  },
+  {
+   "id": "me2-gas-nus-ch2-shoulder",
+   "species": "me2-gas",
+   "name": "2-Methoxyethanol (gas, jet-cooled)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "sym_stretch",
+   "mode": "νs(CH2) shoulder",
+   "pos": {
+    "center": 2840
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "isolated molecule; intramolecular O-H...O hydrogen bond",
+   "conditions": "supersonic jet in He; conformer-selected, so bands are sharper and shifted vs liquid",
+   "source": {
+    "key": "me2-zhou",
+    "location": "Fig. 3, 2700-3100 region (assignments tentative per the paper)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Sum of CH2 symmetric stretches ν6, ν8"
+  },
+  {
+   "id": "me2-gas-nuas-ch2-combinations",
+   "species": "me2-gas",
+   "name": "2-Methoxyethanol (gas, jet-cooled)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "asym_stretch",
+   "mode": "νas(CH2) + combinations",
+   "pos": {
+    "center": 2898
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "isolated molecule; intramolecular O-H...O hydrogen bond",
+   "conditions": "supersonic jet in He; conformer-selected, so bands are sharper and shifted vs liquid",
+   "source": {
+    "key": "me2-zhou",
+    "location": "Fig. 3, 2700-3100 region (assignments tentative per the paper)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Tentative; combinations and overtones"
+  },
+  {
+   "id": "me2-gas-nu3-overtones",
+   "species": "me2-gas",
+   "name": "2-Methoxyethanol (gas, jet-cooled)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν3 + overtones",
+   "pos": {
+    "center": 2933
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "isolated molecule; intramolecular O-H...O hydrogen bond",
+   "conditions": "supersonic jet in He; conformer-selected, so bands are sharper and shifted vs liquid",
+   "source": {
+    "key": "me2-zhou",
+    "location": "Fig. 3, 2700-3100 region (assignments tentative per the paper)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Strong; mixed assignment"
+  },
+  {
+   "id": "me2-gas-2d-ch3-overtone",
+   "species": "me2-gas",
+   "name": "2-Methoxyethanol (gas, jet-cooled)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "other",
+   "mode": "2δ(CH3) overtone",
+   "pos": {
+    "center": 2959
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "isolated molecule; intramolecular O-H...O hydrogen bond",
+   "conditions": "supersonic jet in He; conformer-selected, so bands are sharper and shifted vs liquid",
+   "source": {
+    "key": "me2-zhou",
+    "location": "Fig. 3, 2700-3100 region (assignments tentative per the paper)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Shoulder; overtone of CH3 bend"
+  },
+  {
+   "id": "me2-gas-nuas-ch3",
+   "species": "me2-gas",
+   "name": "2-Methoxyethanol (gas, jet-cooled)",
+   "formula": "CH3OCH2CH2OH",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H",
+   "vibration": "asym_stretch",
+   "mode": "νas(CH3)",
+   "pos": {
+    "center": 2974
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "gas",
+   "coordination": "isolated molecule; intramolecular O-H...O hydrogen bond",
+   "conditions": "supersonic jet in He; conformer-selected, so bands are sharper and shifted vs liquid",
+   "source": {
+    "key": "me2-zhou",
+    "location": "Fig. 3, 2700-3100 region (assignments tentative per the paper)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Shoulder"
+  },
+  {
+   "id": "sio2-glass-nuas-si-o-si",
+   "species": "sio2-glass",
+   "name": "Silica network (amorphous SiO2 / silica gel)",
+   "formula": "SiO2",
+   "elements": [
+    "Si",
+    "O"
+   ],
+   "bond": "Si-O-Si",
+   "vibration": "asym_stretch",
+   "mode": "νas(Si-O-Si)",
+   "pos": {
+    "center": 1083,
+    "min": 1050,
+    "max": 1100
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "strong",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "corner-sharing SiO4, Q4",
+   "conditions": "room temperature; KBr, film or ATR depending on source",
+   "source": {
+    "key": "sio2-pmc",
+    "location": "Table 1: 1000-1300 (maximum about 1083)"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Range 1050-1100 is where the band maximum is reported across sources (arXiv:1702.00366 gives 1050, NBS 1958 gives about 1100, a SiO2 film gives 1057). The full band spans about 1000-1300 and shifts with density and cations. Strength: arXiv:1412.2083 calls 1057 the strongest characteristic peak of its SiO2 film."
+  },
+  {
+   "id": "sio2-glass-nus-si-o-si-bend",
+   "species": "sio2-glass",
+   "name": "Silica network (amorphous SiO2 / silica gel)",
+   "formula": "SiO2",
+   "elements": [
+    "Si",
+    "O"
+   ],
+   "bond": "Si-O-Si",
+   "vibration": "sym_stretch",
+   "mode": "νs(Si-O-Si) / bend",
+   "pos": {
+    "center": 800,
+    "min": 790,
+    "max": 810
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "corner-sharing SiO4, Q4",
+   "conditions": "room temperature; KBr, film or ATR depending on source",
+   "source": {
+    "key": "sio2-jres",
+    "location": "abstract: group frequencies near 1100, 800, 480"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Assignment disagrees between sources: symmetric stretch (arXiv:1702.00366) or Si-O-Si bend (about 809, Table 1 of Nanoscale Res. Lett. 9, 234). Its size is used as a crystallinity indicator."
+  },
+  {
+   "id": "sio2-glass-rocking-si-o-si",
+   "species": "sio2-glass",
+   "name": "Silica network (amorphous SiO2 / silica gel)",
+   "formula": "SiO2",
+   "elements": [
+    "Si",
+    "O"
+   ],
+   "bond": "Si-O-Si",
+   "vibration": "rock",
+   "mode": "rocking(Si-O-Si)",
+   "pos": {
+    "center": 460,
+    "min": 450,
+    "max": 480
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "corner-sharing SiO4, Q4",
+   "conditions": "room temperature; KBr, film or ATR depending on source",
+   "source": {
+    "key": "sio2-arx1702",
+    "location": "text: 1050, 800 and 450"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "450 (arXiv:1702.00366), about 463 (arXiv:1412.2083, film), near 480 (NBS 1958)."
+  },
+  {
+   "id": "in2o3-tu-1-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-1 TO",
+   "pos": {
+    "center": 594.9
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-1"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-2-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-2 TO",
+   "pos": {
+    "center": 561.0
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-2"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-3-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-3 TO",
+   "pos": {
+    "center": 534.0
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-3"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-4-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-4 TO",
+   "pos": {
+    "center": 470.0
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-4"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-5-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-5 TO",
+   "pos": {
+    "center": 408.2
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-5"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-6-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-6 TO",
+   "pos": {
+    "center": 384.7
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-6"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-7-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-7 TO",
+   "pos": {
+    "center": 362.2
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-7"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-8-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-8 TO",
+   "pos": {
+    "center": 327.3
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-8"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-9-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-9 TO",
+   "pos": {
+    "center": 309.7
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-9"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-10-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-10 TO",
+   "pos": {
+    "center": 260.2
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-10"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-11-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-11 TO",
+   "pos": {
+    "center": 216.3
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-11"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-12-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-12 TO",
+   "pos": {
+    "center": 172
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-12"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-13-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-13 TO",
+   "pos": {
+    "center": 154.2
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-13"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-14-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-14 TO",
+   "pos": {
+    "center": 150.5
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-14"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-15-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-15 TO",
+   "pos": {
+    "center": 126.4
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-15"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "in2o3-tu-16-to",
+   "species": "in2o3",
+   "name": "Indium oxide (bixbyite In2O3)",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "Tu-16 TO",
+   "pos": {
+    "center": 99.0
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bixbyite, InO6; Tu mode, transverse optical",
+   "conditions": "single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+   "source": {
+    "key": "in2o3-feneberg",
+    "location": "Table II, Tu-16"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source."
+  },
+  {
+   "id": "sno2-eu-to",
+   "species": "sno2",
+   "name": "Tin dioxide (rutile SnO2)",
+   "formula": "SnO2",
+   "elements": [
+    "Sn",
+    "O"
+   ],
+   "bond": "Sn-O",
+   "vibration": "lattice",
+   "mode": "Eu(TO)",
+   "pos": {
+    "center": 248
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "rutile, SnO6",
+   "conditions": "25 nm nanoparticles, tip-enhanced Raman experiment; TO assignments are indirect",
+   "source": {
+    "key": "sno2-ters",
+    "location": "text: new peaks at 248, 502, 694 assigned to Eu(TO), A2u(TO), A2u(LO)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "IR-active (Eu is triply degenerate). Position comes from a Raman-based study, not an IR spectrum. Check against an IR or ellipsometry source before relying on it."
+  },
+  {
+   "id": "sno2-a2u-to",
+   "species": "sno2",
+   "name": "Tin dioxide (rutile SnO2)",
+   "formula": "SnO2",
+   "elements": [
+    "Sn",
+    "O"
+   ],
+   "bond": "Sn-O",
+   "vibration": "lattice",
+   "mode": "A2u(TO)",
+   "pos": {
+    "center": 502
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "rutile, SnO6",
+   "conditions": "25 nm nanoparticles, tip-enhanced Raman experiment; TO assignments are indirect",
+   "source": {
+    "key": "sno2-ters",
+    "location": "same passage: 502"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "IR-active (A2u, non-degenerate). Same caveat as Eu(TO)."
+  },
+  {
+   "id": "sno2-a2u-lo",
+   "species": "sno2",
+   "name": "Tin dioxide (rutile SnO2)",
+   "formula": "SnO2",
+   "elements": [
+    "Sn",
+    "O"
+   ],
+   "bond": "Sn-O",
+   "vibration": "lattice",
+   "mode": "A2u(LO)",
+   "pos": {
+    "center": 694
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": "rutile, SnO6",
+   "conditions": "25 nm nanoparticles, tip-enhanced Raman experiment; TO assignments are indirect",
+   "source": {
+    "key": "sno2-ters",
+    "location": "same passage: 694"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Longitudinal mode: seen in reflectance or nanoparticle spectra, not drawn as an absorption peak."
+  },
+  {
+   "id": "sno2-eg-raman",
+   "species": "sno2",
+   "name": "Tin dioxide (rutile SnO2)",
+   "formula": "SnO2",
+   "elements": [
+    "Sn",
+    "O"
+   ],
+   "bond": "Sn-O",
+   "vibration": "lattice",
+   "mode": "Eg (Raman)",
+   "pos": {
+    "center": 478
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "no",
+   "plot": false,
+   "phase": "solid",
+   "coordination": "rutile, SnO6",
+   "conditions": "Raman spectrum of bulk SnO2",
+   "source": {
+    "key": "sno2-sers",
+    "location": "results: 478, 633, 776 (Eg, A1g, B2g)"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Raman-active only. Source: two IR-active modes (A2u and Eu); Eg, A1g, B2g are Raman-only. Not drawn."
+  },
+  {
+   "id": "sno2-a1g-raman",
+   "species": "sno2",
+   "name": "Tin dioxide (rutile SnO2)",
+   "formula": "SnO2",
+   "elements": [
+    "Sn",
+    "O"
+   ],
+   "bond": "Sn-O",
+   "vibration": "lattice",
+   "mode": "A1g (Raman)",
+   "pos": {
+    "center": 633
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "no",
+   "plot": false,
+   "phase": "solid",
+   "coordination": "rutile, SnO6",
+   "conditions": "Raman spectrum of bulk SnO2",
+   "source": {
+    "key": "sno2-sers",
+    "location": "results: 478, 633, 776 (Eg, A1g, B2g)"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Raman-active only. Source: two IR-active modes (A2u and Eu); Eg, A1g, B2g are Raman-only. Not drawn."
+  },
+  {
+   "id": "sno2-b2g-raman",
+   "species": "sno2",
+   "name": "Tin dioxide (rutile SnO2)",
+   "formula": "SnO2",
+   "elements": [
+    "Sn",
+    "O"
+   ],
+   "bond": "Sn-O",
+   "vibration": "lattice",
+   "mode": "B2g (Raman)",
+   "pos": {
+    "center": 776
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "no",
+   "plot": false,
+   "phase": "solid",
+   "coordination": "rutile, SnO6",
+   "conditions": "Raman spectrum of bulk SnO2",
+   "source": {
+    "key": "sno2-sers",
+    "location": "results: 478, 633, 776 (Eg, A1g, B2g)"
+   },
+   "label": "measured",
+   "confidence": "high",
+   "notes": "Raman-active only. Source: two IR-active modes (A2u and Eu); Eg, A1g, B2g are Raman-only. Not drawn."
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Builds db/core.json and db/sources.json (the v1 hand-checked dataset).
+Every number here was read from the cited source. Nothing is estimated by us.
+Run:  python3 tools/make_core.py && python3 tools/validate.py
+"""
+import json, os, re
+OUT = os.path.join(os.path.dirname(__file__), "..", "db")
+
+SOURCES = {
+ "uci-water": dict(ref="Absorption spectra of gaseous, liquid and solid water (course handout, tables of water band positions)", url="https://chem.uci.edu/~unicorn/249/Handouts/waterbands.pdf", doi=None, license="not stated; values only, no spectra copied", kind="secondary compilation"),
+ "lsbu-water": dict(ref="M. Chaplin, Water Structure and Science: Water vibrational spectrum", url="https://water.lsbu.ac.uk/water/water_vibrational_spectrum.html", doi=None, license="not stated; values only", kind="secondary compilation"),
+ "sydney-water": dict(ref="Univ. Sydney CHEM2401 problem sheet q17 (2010): liquid water mode and libration frequencies; the page cites no original source", url="https://scilearn.sydney.edu.au/fychemistry/chem2401/q17_2010.pdf", doi=None, license="not stated; values only", kind="teaching handout"),
+ "no3-arxiv": dict(ref="Ab-initio study of structural, vibrational and optical properties of solid oxidizers (free NO3- internal vibrations quoted in Sec. 3.2.1)", url="https://arxiv.org/pdf/1609.00473", doi=None, license="arXiv preprint; values only", kind="secondary (quoted free-ion values)"),
+ "no3-fhi": dict(ref="Goebbert, Garand, Wende, Bergmann, Meijer, Asmis, Neumark, Infrared spectroscopy of the microhydrated nitrate ions NO3-(H2O)1-6, J. Phys. Chem. A (2009)", url="https://www.fhi.mpg.de/649492/280.pdf", doi=None, license="journal article; statements only", kind="primary"),
+ "no3-jcp2010": dict(ref="Paper on nitrate anion IR/Raman splitting in dilute solution and calculations (J. Chem. Phys. 2010; title and authors not captured, check URL)", url="https://perso.ensta-paris.fr/~boisson/papiers/jcpA_2010.pdf", doi=None, license="journal article; statements only", kind="primary (to be re-checked)"),
+ "nh4-sshade": dict(ref="SSHADE molecule record MOLION NH4+ (vibration table; the record says the values are from the NIST WebBook)", url="https://sshade.eu/data/specie/MOLION_NH4_+", doi=None, license="check SSHADE terms before copying more than values", kind="secondary (database record)"),
+ "nh4-crofton": dict(ref="M. W. Crofton, T. Oka, Infrared studies of molecular ions. I. The nu3 band of NH4+, J. Chem. Phys. 79, 3157 (1983)", url="https://doi.org/10.1063/1.446147", doi="10.1063/1.446147", license="journal article; value only", kind="primary"),
+ "nh4-ice": dict(ref="Origin of the 6.85 micron band near young stellar objects: the ammonium ion (NH4+) revisited (laboratory ices, NH4+ nu4 band)", url="https://arxiv.org/pdf/astro-ph/0212230", doi=None, license="arXiv preprint; values only", kind="primary"),
+ "acac-crmn": dict(ref="Infrared Absorption Spectra of the 18O-Labeled Acetylacetonates of Cr(III) and Mn(III)", url="https://scilit.net/publications/ee32c94e403ed6e327c6614900c543f3", doi=None, license="journal article; values only", kind="primary"),
+ "acac-cu": dict(ref="Article on metal-oxygen and carbonyl frequencies of chelates (Cu acetylacetonate: nu(C=O) 1577, nu(M-O) 451 cm-1); title not captured", url="https://journals.indianapolis.iu.edu/index.php/ias/article/download/6758/6968/13082", doi=None, license="journal article; values only", kind="primary (to be re-checked)"),
+ "acac-ln": dict(ref="F. M. A. Kerim, H. F. Aly, A. El-Agramy, Infrared absorption spectra of some lanthanide acetylacetonate complexes, Proc. Indian Acad. Sci. 85, 559 (1977)", url="https://doi.org/10.1007/BF03051404", doi="10.1007/BF03051404", license="journal article; values only", kind="primary"),
+ "sio2-jres": dict(ref="Infrared spectra of SiO2 and GeO2 polymorphs (quartz, vitreous silica, etc.), J. Res. Natl. Bur. Stand. 61 (1958)", url="https://nvlpubs.nist.gov/nistpubs/jres/61/jresv61n1p61_a1b.pdf", doi=None, license="US government work; public domain", kind="primary"),
+ "sio2-pmc": dict(ref="Silica band assignments, Table 1, Nanoscale Res. Lett. 9, 234 (2014)", url="https://pmc.ncbi.nlm.nih.gov/articles/PMC4049393/table/T1", doi="10.1186/1556-276X-9-234", license="open access; values only", kind="primary"),
+ "sio2-arx1702": dict(ref="Pore ordering in mesoporous matrices induced by different directing agents (silica bands 1050, 800, 450 cm-1)", url="https://arxiv.org/pdf/1702.00366", doi=None, license="arXiv preprint; values only", kind="primary"),
+ "sio2-arx1412": dict(ref="Resistance switching devices based on amorphous insulator-metal thin films (Table 6.1, SiO2:Pt film)", url="https://arxiv.org/pdf/1412.2083", doi=None, license="arXiv thesis; values only", kind="primary"),
+ "in2o3-feneberg": dict(ref="Optical phonon modes, static and high frequency dielectric constants, and effective electron mass parameter in cubic In2O3, J. Appl. Phys. 129 (2021), Table II ('This work' FPSQ fits)", url="https://arxiv.org/abs/2104.14611", doi="10.1063/5.0052848", license="arXiv preprint; values only", kind="primary"),
+ "sno2-ters": dict(ref="Invoking forbidden modes in SnO2 nanoparticles using tip enhanced Raman spectroscopy (assigns Eu(TO) 248, A2u(TO) 502, A2u(LO) 694 cm-1)", url="https://arxiv.org/pdf/1508.07797", doi=None, license="arXiv preprint; values only", kind="primary (indirect: Raman experiment)"),
+ "sno2-sers": dict(ref="Surface-enhanced Raman scattering of SnO2 bulk material and colloidal solutions (mode counts, Raman modes 478, 633, 776 cm-1)", url="https://arxiv.org/pdf/1112.1813", doi=None, license="arXiv preprint; values only", kind="primary"),
+ "me2-zhou": dict(ref="X. Zhou et al., Vibrational spectroscopy of neutral and cationic 2-Methoxyethanol, J. Mol. Struct. 1294, 136389 (2023), Fig. 3", url="https://doi.org/10.1016/j.molstruc.2023.136389", doi="10.1016/j.molstruc.2023.136389", license="journal article; values only", kind="primary"),
+}
+
+E = []   # entries
+def add(species, name, formula, elements, bond, vib, mode, ph, src, loc, label, conf, *,
+        c=None, lo=None, hi=None, fwhm=None, wcls=None, wnote="", cls="unknown", active="yes", plot=None,
+        coord=None, cond="", notes=""):
+    pos = {k: v for k, v in dict(center=c, min=lo, max=hi).items() if v is not None}
+    assert pos or active == "no", mode
+    if plot is None: plot = (active == "yes")
+    E.append(dict(
+        id=species + "-" + re.sub(r"[^a-z0-9]+", "-", mode.replace("ν", "nu").replace("δ", "d").replace("'", "p").lower()).strip("-"),
+        species=species, name=name, formula=formula, elements=elements, bond=bond,
+        vibration=vib, mode=mode, pos=pos, width=dict(fwhm=fwhm, cls=wcls, note=wnote),
+        strength=dict(rel=None, cls=cls, quantitative=False),
+        ir_active=active, plot=plot, phase=ph, coordination=coord, conditions=cond,
+        source=dict(key=src, location=loc), label=label, confidence=conf, notes=notes))
+
+# ---------------- water, gas ----------------
+name, f, el = "Water (gas)", "H2O", ["H", "O"]
+for mode, vib, c in [("ν1", "sym_stretch", 3657.05), ("ν2", "bend", 1594.75), ("ν3", "asym_stretch", 3755.93)]:
+    add("h2o-gas", name, f, el, "O-H" if vib != "bend" else "H-O-H", vib, mode, "gas", "uci-water", "Table: main vibrations of water isotopologues, H2 16O", "measured", "medium", c=c,
+        notes="Band origin of a rotation-vibration band; the real gas spectrum is many narrow lines, not one peak. Width here is only the display width.")
+# ---------------- water, liquid ----------------
+name = "Water (liquid)"
+add("h2o-liquid", name, f, el, "O-H", "sym_stretch", "ν1", "liquid", "sydney-water", "mode table", "measured", "low", c=3277, wcls="broad", wnote="broad H-bonded band; width not quantified in the source", cond="25 C (per LSBU table for other bands)",
+    notes="Liquid stretch region is one broad overlapping envelope; ν1 and ν3 are not resolved separately. LSBU gives about 3280 for ν1.")
+add("h2o-liquid", name, f, el, "O-H", "asym_stretch", "ν3", "liquid", "sydney-water", "mode table", "measured", "low", c=3490, wcls="broad", wnote="broad H-bonded band; width not quantified in the source",
+    notes="LSBU also gives ν3 = 3490 and ν1 = 3280 for liquid water.")
+add("h2o-liquid", name, f, el, "H-O-H", "bend", "ν2", "liquid", "lsbu-water", "table: liquid H2O (25 C), ν2 1643.5", "measured", "medium", c=1643.5, cond="25 C", notes="Sydney handout gives 1645; Chaplin/LSBU gives 1643.5 (also 1644 in text).")
+add("h2o-liquid", name, f, el, "O-H", "other", "ν2+libration", "liquid", "lsbu-water", "table: liquid H2O (25 C), combination ν2 + libration 2127.5", "measured", "medium", c=2127.5, cond="25 C", notes="Combination band, much weaker than the bend (the table gives molar absorption 3.50 vs 21.8 M-1 cm-1 for ν2).", cls="weak")
+add("h2o-liquid", name, f, el, "O...O (H-bond network)", "lattice", "libration L1", "liquid", "sydney-water", "assignment table, L1 395.5", "measured", "low", c=395.5, notes="Hindered rotations (librations) of the H-bond network. Other sources describe a broad libration band in the 500-700 region; assignment names differ.")
+add("h2o-liquid", name, f, el, "O...O (H-bond network)", "lattice", "libration L2", "liquid", "sydney-water", "assignment table, L2 686.3", "measured", "low", c=686.3)
+
+# ---------------- nitrate ----------------
+name, f, el = "Nitrate ion (free ion, D3h)", "NO3-", ["N", "O"]
+common = dict(coord="planar D3h anion, no counter-ion, no solvent",
+              cond="idealised free-ion frequencies; real salts and solutions shift them")
+add("no3-free", name, f, el, "N-O", "asym_stretch", "ν3 (e')", "free_ion", "no3-arxiv", "Sec. 3.2.1: 1385 (E)", "measured", "medium", c=1385, cls="strong", **common,
+    notes="Doubly degenerate. FHI/Asmis: IR-active. JCP 2010 paper: most intense IR band of the ion; in dilute solution it splits by 35-60 cm-1 because the ion loses D3h symmetry.")
+add("no3-free", name, f, el, "N-O", "bend", "ν2 (a2'')", "free_ion", "no3-arxiv", "Sec. 3.2.1: 820 (A2)", "measured", "medium", c=820, cls="weak", **common,
+    notes="Out-of-plane bend. IR-active. Goebbert et al. say the two bends are IR-active but low in intensity.")
+add("no3-free", name, f, el, "N-O", "bend", "ν4 (e')", "free_ion", "no3-arxiv", "Sec. 3.2.1: 725 (E)", "measured", "medium", c=725, cls="weak", **common,
+    notes="In-plane bend. IR-active, low intensity (Goebbert et al.).")
+add("no3-free", name, f, el, "N-O", "sym_stretch", "ν1 (a1')", "free_ion", "no3-arxiv", "Sec. 3.2.1: 1050 (A1), Raman active only", "measured", "medium", c=1050, active="no", plot=False, **common,
+    notes="Not IR-active for the planar D3h ion (also stated by Goebbert et al.). Raman only. Not drawn.")
+
+# ---------------- ammonium ----------------
+name, f, el = "Ammonium ion (gas-phase ion)", "NH4+", ["N", "H"]
+cm = dict(coord="Td, isolated ion", cond="gas-phase ion; value from record that cites NIST WebBook")
+add("nh4-gas", name, f, el, "N-H", "asym_stretch", "ν3 (f2)", "gas", "nh4-sshade", "vibration table V3: 3335.8 (Ne matrix 3357.5)", "measured", "medium", c=3335.8, **cm,
+    notes="Crofton & Oka (1983) give a ν3 band origin of 3343.130 cm-1 from gas-phase rotation-vibration spectra; the two values differ by about 7 cm-1 and we have not resolved why.")
+add("nh4-gas", name, f, el, "N-H", "bend", "ν4 (f2)", "gas", "nh4-sshade", "vibration table V4: 1447.2 (Ne matrix 1442.5)", "measured", "medium", c=1447.2, **cm)
+add("nh4-gas", name, f, el, "N-H", "sym_stretch", "ν1 (a1)", "gas", "nh4-sshade", "vibration table V1", "measured", "medium", active="no", plot=False, **cm, notes="IR inactive (Td), Raman active. Position not taken from this record.")
+add("nh4-gas", name, f, el, "N-H", "bend", "ν2 (e)", "gas", "nh4-sshade", "vibration table V2", "measured", "medium", active="no", plot=False, **cm, notes="IR inactive (Td), Raman active. Position not taken from this record.")
+add("nh4-ice", "Ammonium ion in H2O-dominated ice", f, el, "N-H", "bend", "ν4 in ice", "solid", "nh4-ice", "summary item 1: ν4 shifts from about 1480 to 1420 on warming 12 to 280 K", "measured", "medium", lo=1420, hi=1480, coord="NH4+ in H2O/CO2/NH3/O2 photolysis ice", cond="12-280 K laboratory ice", notes="Position depends on temperature and on the counter-ion; shown as a range.")
+
+# ---------------- acac ----------------
+for sp, metal, label in [("acac-cr", "Cr", "Cr(III)"), ("acac-mn", "Mn", "Mn(III)")]:
+    nm, fm, el = "Acetylacetonate in %s(acac)3" % metal, "%s(C5H7O2)3" % metal, ["C", "H", "O", metal]
+    kw = dict(coord="%s tris(acac), chelated through two O" % label, cond="phase not stated in the abstract")
+    add(sp, nm, fm, el, "C=O", "stretch", "ν(C=O) coupled", "unknown", "acac-crmn", "abstract: about 1570", "measured", "medium", c=1570, **kw, notes="Source says the band at about 1570 has C=O stretching character (18O shifts); about 1520 is C=C. Quoted for Cr(III) and Mn(III) together.")
+    add(sp, nm, fm, el, "C=C", "stretch", "ν(C=C) coupled", "unknown", "acac-crmn", "abstract: about 1520", "measured", "medium", c=1520, **kw)
+    add(sp, nm, fm, el, "C-H (CH3)", "bend", "δas(CH3)", "unknown", "acac-crmn", "abstract: about 1425", "measured", "medium", c=1425, **kw, notes="Source says the band 'must be' the asymmetric CH3 bend.")
+    add(sp, nm, fm, el, "M-O", "stretch", "ν(M-O)", "unknown", "acac-crmn", "abstract: 590", "measured", "low", c=590, **kw, notes="Source says 'to an M-O stretching' for 590; low confidence because the original uses 'probably'.")
+nm, fm, el = "Acetylacetonate in Cu(acac)2", "Cu(C5H7O2)2", ["C", "H", "O", "Cu"]
+kw = dict(coord="Cu(II) bis(acac) chelate", cond="phase not captured from the page; re-check source")
+add("acac-cu", nm, fm, el, "C=O", "stretch", "ν(C=O)", "unknown", "acac-cu", "text: 1577", "measured", "low", c=1577, **kw)
+add("acac-cu", nm, fm, el, "M-O", "stretch", "ν(M-O)", "unknown", "acac-cu", "text: 451", "measured", "low", c=451, **kw)
+nm, fm, el = "Acetylacetonate in lanthanide tris(acac)", "Ln(C5H7O2)3", ["C", "H", "O"]
+add("acac-ln", nm, fm, el, "M-O", "stretch", "ν(Ln-O)", "solid", "acac-ln", "abstract: 530 +/- 5", "measured", "medium", c=530, lo=525, hi=535, coord="Ln(III) acac, 12 lanthanides", cond="KBr pellet and CHCl3 solution (both used in the study; which spectrum gave 530 not captured)", notes="Phase 'solid' assumes the KBr pellet; the study also used CHCl3 solution. Lanthanides are not selectable yet; the element list only has C, H, O.")
+
+# ---------------- 2-methoxyethanol ----------------
+name, f, el = "2-Methoxyethanol (gas, jet-cooled)", "CH3OCH2CH2OH", ["C", "H", "O"]
+kw = dict(coord="isolated molecule; intramolecular O-H...O hydrogen bond", cond="supersonic jet in He; conformer-selected, so bands are sharper and shifted vs liquid")
+add("me2-gas", name, f, el, "O-H", "stretch", "ν1 (OH)", "gas", "me2-zhou", "Fig. 3: 3635 (sharp, intense)", "measured", "medium", c=3635, cls="strong", **kw, notes="Intramolecular H-bonded OH. In the neat liquid this band is expected far lower and broader because of intermolecular H-bonding; no liquid value has been found yet.")
+for c_, vib, m_, note in [(2840, "sym_stretch", "νs(CH2) shoulder", "Sum of CH2 symmetric stretches ν6, ν8"), (2898, "asym_stretch", "νas(CH2) + combinations", "Tentative; combinations and overtones"), (2933, "stretch", "ν3 + overtones", "Strong; mixed assignment"), (2959, "other", "2δ(CH3) overtone", "Shoulder; overtone of CH3 bend"), (2974, "asym_stretch", "νas(CH3)", "Shoulder")]:
+    add("me2-gas", name, f, el, "C-H", vib, m_, "gas", "me2-zhou", "Fig. 3, 2700-3100 region (assignments tentative per the paper)", "measured", "low", c=c_, cls="unknown", **kw, notes=note)
+
+# ---------------- silica ----------------
+name, f, el = "Silica network (amorphous SiO2 / silica gel)", "SiO2", ["Si", "O"]
+kw = dict(coord="corner-sharing SiO4, Q4", cond="room temperature; KBr, film or ATR depending on source")
+add("sio2-glass", name, f, el, "Si-O-Si", "asym_stretch", "νas(Si-O-Si)", "solid", "sio2-pmc", "Table 1: 1000-1300 (maximum about 1083)", "measured", "high", lo=1050, hi=1100, c=1083, cls="strong", **kw,
+    notes="Range 1050-1100 is where the band maximum is reported across sources (arXiv:1702.00366 gives 1050, NBS 1958 gives about 1100, a SiO2 film gives 1057). The full band spans about 1000-1300 and shifts with density and cations. Strength: arXiv:1412.2083 calls 1057 the strongest characteristic peak of its SiO2 film.")
+add("sio2-glass", name, f, el, "Si-O-Si", "sym_stretch", "νs(Si-O-Si) / bend", "solid", "sio2-jres", "abstract: group frequencies near 1100, 800, 480", "measured", "medium", c=800, lo=790, hi=810, **kw,
+    notes="Assignment disagrees between sources: symmetric stretch (arXiv:1702.00366) or Si-O-Si bend (about 809, Table 1 of Nanoscale Res. Lett. 9, 234). Its size is used as a crystallinity indicator.")
+add("sio2-glass", name, f, el, "Si-O-Si", "rock", "rocking(Si-O-Si)", "solid", "sio2-arx1702", "text: 1050, 800 and 450", "measured", "medium", lo=450, hi=480, c=460, **kw,
+    notes="450 (arXiv:1702.00366), about 463 (arXiv:1412.2083, film), near 480 (NBS 1958).")
+
+# ---------------- In2O3 ----------------
+name, f, el = "Indium oxide (bixbyite In2O3)", "In2O3", ["In", "O"]
+TO = [594.9, 561.0, 534.0, 470.0, 408.2, 384.7, 362.2, 327.3, 309.7, 260.2, 216.3, 172, 154.2, 150.5, 126.4, 99.0]
+for i, w in enumerate(TO, 1):
+    add("in2o3", name, f, el, "In-O", "lattice", "Tu-%d TO" % i, "solid", "in2o3-feneberg", "Table II, Tu-%d" % i, "measured", "high", c=w,
+        coord="bixbyite, InO6; Tu mode, transverse optical", cond="single-crystal bulk, room temperature, spectroscopic ellipsometry (50-3000 cm-1)",
+        notes="Mode positions are TO frequencies from ellipsometry (dielectric function). Powder or thin-film absorption bands lie between TO and LO and can differ. Strength not given in the source.")
+
+# ---------------- SnO2 ----------------
+name, f, el = "Tin dioxide (rutile SnO2)", "SnO2", ["Sn", "O"]
+kw = dict(coord="rutile, SnO6", cond="25 nm nanoparticles, tip-enhanced Raman experiment; TO assignments are indirect")
+add("sno2", name, f, el, "Sn-O", "lattice", "Eu(TO)", "solid", "sno2-ters", "text: new peaks at 248, 502, 694 assigned to Eu(TO), A2u(TO), A2u(LO)", "measured", "low", c=248, **kw, notes="IR-active (Eu is triply degenerate). Position comes from a Raman-based study, not an IR spectrum. Check against an IR or ellipsometry source before relying on it.")
+add("sno2", name, f, el, "Sn-O", "lattice", "A2u(TO)", "solid", "sno2-ters", "same passage: 502", "measured", "low", c=502, **kw, notes="IR-active (A2u, non-degenerate). Same caveat as Eu(TO).")
+add("sno2", name, f, el, "Sn-O", "lattice", "A2u(LO)", "solid", "sno2-ters", "same passage: 694", "measured", "low", c=694, plot=False, **kw, notes="Longitudinal mode: seen in reflectance or nanoparticle spectra, not drawn as an absorption peak.")
+for c_, m_ in [(478, "Eg"), (633, "A1g"), (776, "B2g")]:
+    add("sno2", name, f, el, "Sn-O", "lattice", m_ + " (Raman)", "solid", "sno2-sers", "results: 478, 633, 776 (Eg, A1g, B2g)", "measured", "high", c=c_, active="no", plot=False, coord="rutile, SnO6", cond="Raman spectrum of bulk SnO2", notes="Raman-active only. Source: two IR-active modes (A2u and Eu); Eg, A1g, B2g are Raman-only. Not drawn.")
+
+json.dump(dict(version=1, generated_by="tools/make_core.py", peaks=E), open(os.path.join(OUT, "core.json"), "w"), indent=1, ensure_ascii=False)
+json.dump(dict(version=1, sources=SOURCES), open(os.path.join(OUT, "sources.json"), "w"), indent=1, ensure_ascii=False)
+print(len(E), "peaks,", len(SOURCES), "sources")

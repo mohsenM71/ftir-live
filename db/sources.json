@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "sources": {
+  "uci-water": {
+   "ref": "Absorption spectra of gaseous, liquid and solid water (course handout, tables of water band positions)",
+   "url": "https://chem.uci.edu/~unicorn/249/Handouts/waterbands.pdf",
+   "doi": null,
+   "license": "not stated; values only, no spectra copied",
+   "kind": "secondary compilation"
+  },
+  "lsbu-water": {
+   "ref": "M. Chaplin, Water Structure and Science: Water vibrational spectrum",
+   "url": "https://water.lsbu.ac.uk/water/water_vibrational_spectrum.html",
+   "doi": null,
+   "license": "not stated; values only",
+   "kind": "secondary compilation"
+  },
+  "sydney-water": {
+   "ref": "Univ. Sydney CHEM2401 problem sheet q17 (2010): liquid water mode and libration frequencies; the page cites no original source",
+   "url": "https://scilearn.sydney.edu.au/fychemistry/chem2401/q17_2010.pdf",
+   "doi": null,
+   "license": "not stated; values only",
+   "kind": "teaching handout"
+  },
+  "no3-arxiv": {
+   "ref": "Ab-initio study of structural, vibrational and optical properties of solid oxidizers (free NO3- internal vibrations quoted in Sec. 3.2.1)",
+   "url": "https://arxiv.org/pdf/1609.00473",
+   "doi": null,
+   "license": "arXiv preprint; values only",
+   "kind": "secondary (quoted free-ion values)"
+  },
+  "no3-fhi": {
+   "ref": "Goebbert, Garand, Wende, Bergmann, Meijer, Asmis, Neumark, Infrared spectroscopy of the microhydrated nitrate ions NO3-(H2O)1-6, J. Phys. Chem. A (2009)",
+   "url": "https://www.fhi.mpg.de/649492/280.pdf",
+   "doi": null,
+   "license": "journal article; statements only",
+   "kind": "primary"
+  },
+  "no3-jcp2010": {
+   "ref": "Paper on nitrate anion IR/Raman splitting in dilute solution and calculations (J. Chem. Phys. 2010; title and authors not captured, check URL)",
+   "url": "https://perso.ensta-paris.fr/~boisson/papiers/jcpA_2010.pdf",
+   "doi": null,
+   "license": "journal article; statements only",
+   "kind": "primary (to be re-checked)"
+  },
+  "nh4-sshade": {
+   "ref": "SSHADE molecule record MOLION NH4+ (vibration table; the record says the values are from the NIST WebBook)",
+   "url": "https://sshade.eu/data/specie/MOLION_NH4_+",
+   "doi": null,
+   "license": "check SSHADE terms before copying more than values",
+   "kind": "secondary (database record)"
+  },
+  "nh4-crofton": {
+   "ref": "M. W. Crofton, T. Oka, Infrared studies of molecular ions. I. The nu3 band of NH4+, J. Chem. Phys. 79, 3157 (1983)",
+   "url": "https://doi.org/10.1063/1.446147",
+   "doi": "10.1063/1.446147",
+   "license": "journal article; value only",
+   "kind": "primary"
+  },
+  "nh4-ice": {
+   "ref": "Origin of the 6.85 micron band near young stellar objects: the ammonium ion (NH4+) revisited (laboratory ices, NH4+ nu4 band)",
+   "url": "https://arxiv.org/pdf/astro-ph/0212230",
+   "doi": null,
+   "license": "arXiv preprint; values only",
+   "kind": "primary"
+  },
+  "acac-crmn": {
+   "ref": "Infrared Absorption Spectra of the 18O-Labeled Acetylacetonates of Cr(III) and Mn(III)",
+   "url": "https://scilit.net/publications/ee32c94e403ed6e327c6614900c543f3",
+   "doi": null,
+   "license": "journal article; values only",
+   "kind": "primary"
+  },
+  "acac-cu": {
+   "ref": "Article on metal-oxygen and carbonyl frequencies of chelates (Cu acetylacetonate: nu(C=O) 1577, nu(M-O) 451 cm-1); title not captured",
+   "url": "https://journals.indianapolis.iu.edu/index.php/ias/article/download/6758/6968/13082",
+   "doi": null,
+   "license": "journal article; values only",
+   "kind": "primary (to be re-checked)"
+  },
+  "acac-ln": {
+   "ref": "F. M. A. Kerim, H. F. Aly, A. El-Agramy, Infrared absorption spectra of some lanthanide acetylacetonate complexes, Proc. Indian Acad. Sci. 85, 559 (1977)",
+   "url": "https://doi.org/10.1007/BF03051404",
+   "doi": "10.1007/BF03051404",
+   "license": "journal article; values only",
+   "kind": "primary"
+  },
+  "sio2-jres": {
+   "ref": "Infrared spectra of SiO2 and GeO2 polymorphs (quartz, vitreous silica, etc.), J. Res. Natl. Bur. Stand. 61 (1958)",
+   "url": "https://nvlpubs.nist.gov/nistpubs/jres/61/jresv61n1p61_a1b.pdf",
+   "doi": null,
+   "license": "US government work; public domain",
+   "kind": "primary"
+  },
+  "sio2-pmc": {
+   "ref": "Silica band assignments, Table 1, Nanoscale Res. Lett. 9, 234 (2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4049393/table/T1",
+   "doi": "10.1186/1556-276X-9-234",
+   "license": "open access; values only",
+   "kind": "primary"
+  },
+  "sio2-arx1702": {
+   "ref": "Pore ordering in mesoporous matrices induced by different directing agents (silica bands 1050, 800, 450 cm-1)",
+   "url": "https://arxiv.org/pdf/1702.00366",
+   "doi": null,
+   "license": "arXiv preprint; values only",
+   "kind": "primary"
+  },
+  "sio2-arx1412": {
+   "ref": "Resistance switching devices based on amorphous insulator-metal thin films (Table 6.1, SiO2:Pt film)",
+   "url": "https://arxiv.org/pdf/1412.2083",
+   "doi": null,
+   "license": "arXiv thesis; values only",
+   "kind": "primary"
+  },
+  "in2o3-feneberg": {
+   "ref": "Optical phonon modes, static and high frequency dielectric constants, and effective electron mass parameter in cubic In2O3, J. Appl. Phys. 129 (2021), Table II ('This work' FPSQ fits)",
+   "url": "https://arxiv.org/abs/2104.14611",
+   "doi": "10.1063/5.0052848",
+   "license": "arXiv preprint; values only",
+   "kind": "primary"
+  },
+  "sno2-ters": {
+   "ref": "Invoking forbidden modes in SnO2 nanoparticles using tip enhanced Raman spectroscopy (assigns Eu(TO) 248, A2u(TO) 502, A2u(LO) 694 cm-1)",
+   "url": "https://arxiv.org/pdf/1508.07797",
+   "doi": null,
+   "license": "arXiv preprint; values only",
+   "kind": "primary (indirect: Raman experiment)"
+  },
+  "sno2-sers": {
+   "ref": "Surface-enhanced Raman scattering of SnO2 bulk material and colloidal solutions (mode counts, Raman modes 478, 633, 776 cm-1)",
+   "url": "https://arxiv.org/pdf/1112.1813",
+   "doi": null,
+   "license": "arXiv preprint; values only",
+   "kind": "primary"
+  },
+  "me2-zhou": {
+   "ref": "X. Zhou et al., Vibrational spectroscopy of neutral and cationic 2-Methoxyethanol, J. Mol. Struct. 1294, 136389 (2023), Fig. 3",
+   "url": "https://doi.org/10.1016/j.molstruc.2023.136389",
+   "doi": "10.1016/j.molstruc.2023.136389",
+   "license": "journal article; values only",
+   "kind": "primary"
+  }
+ }
+}
