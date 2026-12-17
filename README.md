@@ -49,3 +49,8 @@ Section 8 loads a two-column CSV/TXT, overlays it, removes a baseline and lists 
 
 ## Film and ATR (v4)
 Section 8 computes a film on a substrate (transmission) or a single-reflection ATR spectrum from the n and k tables. It is limited to the materials in `db/optical.json` and to simple optics (flat, uniform, isotropic); see the limits text under the plot.
+
+## USGS reference spectra (optional, v5.2)
+1. Download `ASCIIdata_splib07a.zip` from https://doi.org/10.5066/F7RR1WDJ (CC0).
+2. `python3 tools/convert_usgs.py path/to/ASCIIdata_splib07a.zip`
+3. Commit `db/usgs_ir.json`. A "Reference spectra" box then works under Your data (overlay only; spectra are reflectance).

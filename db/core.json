@@ -2784,6 +2784,792 @@
    "label": "measured",
    "confidence": "high",
    "notes": "Raman-active only. Source: two IR-active modes (A2u and Eu); Eg, A1g, B2g are Raman-only. Not drawn."
+  },
+  {
+   "id": "inno3-solid-nu-no-bidentate",
+   "species": "inno3-solid",
+   "name": "Indium nitrate (as-received powder)",
+   "formula": "In(NO3)3",
+   "elements": [
+    "In",
+    "N",
+    "O"
+   ],
+   "bond": "N-O",
+   "vibration": "stretch",
+   "mode": "ν(NO) bidentate",
+   "pos": {
+    "center": 1507
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bidentate nitrate on In",
+   "conditions": "FTIR of the as-received powder (hydrated; a 1633 water bend is also reported and not entered here)",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2a: 1507"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inno3-solid-nuas-no2-bidentate",
+   "species": "inno3-solid",
+   "name": "Indium nitrate (as-received powder)",
+   "formula": "In(NO3)3",
+   "elements": [
+    "In",
+    "N",
+    "O"
+   ],
+   "bond": "N-O2",
+   "vibration": "asym_stretch",
+   "mode": "νas(NO2) bidentate",
+   "pos": {
+    "center": 1282
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "bidentate nitrate on In",
+   "conditions": "FTIR of the as-received powder",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2a: 1282"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inno3-2moe-nu-no",
+   "species": "inno3-2moe",
+   "name": "Indium nitrate in 2-methoxyethanol (solution)",
+   "formula": "In(NO3)3",
+   "elements": [
+    "In",
+    "N",
+    "O"
+   ],
+   "bond": "N-O",
+   "vibration": "stretch",
+   "mode": "ν(NO)",
+   "pos": {
+    "center": 1515
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "nitrate coordinated to In (authors' reading)",
+   "conditions": "solution in 2-MOE, ATR; spectra referenced to 2-MOE",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2/3.3.1, Fig. 2a and 3a: 1515"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inno3-2moe-nuas-no2",
+   "species": "inno3-2moe",
+   "name": "Indium nitrate in 2-methoxyethanol (solution)",
+   "formula": "In(NO3)3",
+   "elements": [
+    "In",
+    "N",
+    "O"
+   ],
+   "bond": "N-O2",
+   "vibration": "asym_stretch",
+   "mode": "νas(NO2)",
+   "pos": {
+    "center": 1293
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "nitrate coordinated to In (authors' reading)",
+   "conditions": "solution in 2-MOE, ATR; spectra referenced to 2-MOE",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2/3.3.1, Fig. 2a and 3a: 1293"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inno3-film-nu-no",
+   "species": "inno3-film",
+   "name": "Indium nitrate spin-coated film (dried)",
+   "formula": "In(NO3)3",
+   "elements": [
+    "In",
+    "N",
+    "O"
+   ],
+   "bond": "N-O",
+   "vibration": "stretch",
+   "mode": "ν(NO)",
+   "pos": {
+    "center": 1488
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "film",
+   "coordination": "coordinated nitrate",
+   "conditions": "film from In(NO3)3 in 2-MOE, broadened and shifted from the solution values (authors)",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2a: 1488"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inno3-film-nuas-no2",
+   "species": "inno3-film",
+   "name": "Indium nitrate spin-coated film (dried)",
+   "formula": "In(NO3)3",
+   "elements": [
+    "In",
+    "N",
+    "O"
+   ],
+   "bond": "N-O2",
+   "vibration": "asym_stretch",
+   "mode": "νas(NO2)",
+   "pos": {
+    "center": 1308
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "film",
+   "coordination": "coordinated nitrate",
+   "conditions": "film from In(NO3)3 in 2-MOE, broadened and shifted from the solution values (authors)",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2a: 1308"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "nh4-film-umbrella-bend",
+   "species": "nh4-film",
+   "name": "Ammonium in an In(NO3)3 film",
+   "formula": "NH4+",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "bend",
+   "mode": "umbrella bend",
+   "pos": {
+    "center": 1425
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "film",
+   "coordination": "NH4+ in the film",
+   "conditions": "transmission FTIR of a film made with NH4OH present",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.4.1, Fig. 5a: 1425"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Authors assign 1425 to the NH4+ umbrella bending."
+  },
+  {
+   "id": "inacac-solid-nu-co-cc-keto-enol-1569",
+   "species": "inacac-solid",
+   "name": "Indium acetylacetonate In(acac)3 (powder)",
+   "formula": "In(C5H7O2)3",
+   "elements": [
+    "In",
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) keto-enol 1569",
+   "pos": {
+    "center": 1569
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "chelated acac on In",
+   "conditions": "powder",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2b: 1569"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-solid-nu-co-cc-keto-enol-1525",
+   "species": "inacac-solid",
+   "name": "Indium acetylacetonate In(acac)3 (powder)",
+   "formula": "In(C5H7O2)3",
+   "elements": [
+    "In",
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) keto-enol 1525",
+   "pos": {
+    "center": 1525
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "chelated acac on In",
+   "conditions": "powder",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2b: 1525"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-2moe-nu-co-cc-keto-enol-1577",
+   "species": "inacac-2moe",
+   "name": "Indium acetylacetonate In(acac)3 in 2-methoxyethanol (solution)",
+   "formula": "In(C5H7O2)3",
+   "elements": [
+    "In",
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) keto-enol 1577",
+   "pos": {
+    "center": 1577
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "chelated acac on In",
+   "conditions": "solution in 2-MOE",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2b: 1577"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-2moe-nu-co-cc-keto-enol-1526",
+   "species": "inacac-2moe",
+   "name": "Indium acetylacetonate In(acac)3 in 2-methoxyethanol (solution)",
+   "formula": "In(C5H7O2)3",
+   "elements": [
+    "In",
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) keto-enol 1526",
+   "pos": {
+    "center": 1526
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "chelated acac on In",
+   "conditions": "solution in 2-MOE",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2b: 1526"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-film-nu-co-cc-1587",
+   "species": "inacac-film",
+   "name": "Indium acetylacetonate In(acac)3 film (no nitrate)",
+   "formula": "In(C5H7O2)3",
+   "elements": [
+    "In",
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) 1587",
+   "pos": {
+    "center": 1587
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "film",
+   "coordination": "chelated acac on In",
+   "conditions": "film",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.4.1, Fig. 5a: 1587"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-film-nu-co-cc-1524",
+   "species": "inacac-film",
+   "name": "Indium acetylacetonate In(acac)3 film (no nitrate)",
+   "formula": "In(C5H7O2)3",
+   "elements": [
+    "In",
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) 1524",
+   "pos": {
+    "center": 1524
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "film",
+   "coordination": "chelated acac on In",
+   "conditions": "film",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.4.1, Fig. 5a: 1524"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-film-d-ch3",
+   "species": "inacac-film",
+   "name": "Indium acetylacetonate In(acac)3 film (no nitrate)",
+   "formula": "In(C5H7O2)3",
+   "elements": [
+    "In",
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H (CH3)",
+   "vibration": "bend",
+   "mode": "δ(CH3)",
+   "pos": {
+    "center": 1387
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "film",
+   "coordination": "chelated acac on In",
+   "conditions": "film",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.4.1, Fig. 5a: 1387"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-mix-nu-co-cc-keto-enol-1583",
+   "species": "inacac-mix",
+   "name": "Acac coordinated to In, in In(NO3)3 + AcAcH solution",
+   "formula": "acac-",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) keto-enol 1583",
+   "pos": {
+    "center": 1583
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "In-coordinated acac- in presence of nitrate",
+   "conditions": "ATR, In(NO3)3 + AcAcH in 2-MOE, difference spectrum",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.3.1: 1583"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-mix-nu-co-cc-keto-enol-1526",
+   "species": "inacac-mix",
+   "name": "Acac coordinated to In, in In(NO3)3 + AcAcH solution",
+   "formula": "acac-",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) keto-enol 1526",
+   "pos": {
+    "center": 1526
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "In-coordinated acac- in presence of nitrate",
+   "conditions": "ATR, In(NO3)3 + AcAcH in 2-MOE, difference spectrum",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.3.1: 1526"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inacac-mix-d-ch3-and-or-free-no3",
+   "species": "inacac-mix",
+   "name": "Acac coordinated to In, in In(NO3)3 + AcAcH solution",
+   "formula": "acac-",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C-H (CH3)",
+   "vibration": "bend",
+   "mode": "δ(CH3) and/or free NO3-",
+   "pos": {
+    "center": 1378
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "In-coordinated acac- in presence of nitrate",
+   "conditions": "ATR difference spectrum",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.3.1/3.3.2: 1378"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "The authors say δ(CH3) of acac- and free nitrate (1380) overlap and cannot be separated."
+  },
+  {
+   "id": "acach-2moe-nu-co-keto-1726",
+   "species": "acach-2moe",
+   "name": "Free acetylacetone (AcAcH) in 2-methoxyethanol",
+   "formula": "C5H8O2",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O",
+   "vibration": "stretch",
+   "mode": "ν(CO) keto 1726",
+   "pos": {
+    "center": 1726
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "free, not bound to In",
+   "conditions": "solution in 2-MOE",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2b: 1726"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "acach-2moe-nu-co-keto-1704",
+   "species": "acach-2moe",
+   "name": "Free acetylacetone (AcAcH) in 2-methoxyethanol",
+   "formula": "C5H8O2",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O",
+   "vibration": "stretch",
+   "mode": "ν(CO) keto 1704",
+   "pos": {
+    "center": 1704
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "free, not bound to In",
+   "conditions": "solution in 2-MOE",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2b: 1704"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "acach-2moe-nu-co-cc-enol-1617",
+   "species": "acach-2moe",
+   "name": "Free acetylacetone (AcAcH) in 2-methoxyethanol",
+   "formula": "C5H8O2",
+   "elements": [
+    "C",
+    "H",
+    "O"
+   ],
+   "bond": "C=O / C=C",
+   "vibration": "stretch",
+   "mode": "ν(CO/CC) enol 1617",
+   "pos": {
+    "center": 1617
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "free, not bound to In",
+   "conditions": "solution in 2-MOE",
+   "source": {
+    "key": "valdez-inno3",
+    "location": "Sec. 3.2, Fig. 2b: 1617"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
   }
  ]
 }

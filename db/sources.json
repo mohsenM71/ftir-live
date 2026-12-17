@@ -154,6 +154,13 @@
    "doi": "10.1016/j.molstruc.2023.136389",
    "license": "journal article; values only",
    "kind": "primary"
+  },
+  "valdez-inno3": {
+   "ref": "M. Valdez, C. R. Allen, M. A. Patel, J. Roy, K. Tan, R. Addou, H. E. Katz, J. W. P. Hsu, Evolution of Acetylacetone from Solution to Film in Indium Nitrate Combustion Sol-Gel, Inorg. Chem. 65(23), 12863-12874 (2026); positions as printed in Secs. 3.2-3.4 (ATR and transmission FTIR; In(NO3)3, AcAcH, NH4OH in 2-methoxyethanol)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13273810/",
+   "doi": "10.1021/acs.inorgchem.6c00711",
+   "license": "CC-BY-NC-ND 4.0; only band positions and the authors' assignments are quoted, with citation; no text or figures copied",
+   "kind": "primary"
   }
  }
 }

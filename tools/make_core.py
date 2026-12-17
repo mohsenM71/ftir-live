@@ -29,6 +29,7 @@ SOURCES = {
  "sno2-ters": dict(ref="Invoking forbidden modes in SnO2 nanoparticles using tip enhanced Raman spectroscopy (assigns Eu(TO) 248, A2u(TO) 502, A2u(LO) 694 cm-1)", url="https://arxiv.org/pdf/1508.07797", doi=None, license="arXiv preprint; values only", kind="primary (indirect: Raman experiment)"),
  "sno2-sers": dict(ref="Surface-enhanced Raman scattering of SnO2 bulk material and colloidal solutions (mode counts, Raman modes 478, 633, 776 cm-1)", url="https://arxiv.org/pdf/1112.1813", doi=None, license="arXiv preprint; values only", kind="primary"),
  "me2-zhou": dict(ref="X. Zhou et al., Vibrational spectroscopy of neutral and cationic 2-Methoxyethanol, J. Mol. Struct. 1294, 136389 (2023), Fig. 3", url="https://doi.org/10.1016/j.molstruc.2023.136389", doi="10.1016/j.molstruc.2023.136389", license="journal article; values only", kind="primary"),
+ "valdez-inno3": dict(ref="M. Valdez, C. R. Allen, M. A. Patel, J. Roy, K. Tan, R. Addou, H. E. Katz, J. W. P. Hsu, Evolution of Acetylacetone from Solution to Film in Indium Nitrate Combustion Sol-Gel, Inorg. Chem. 65(23), 12863-12874 (2026); positions as printed in Secs. 3.2-3.4 (ATR and transmission FTIR; In(NO3)3, AcAcH, NH4OH in 2-methoxyethanol)", url="https://pmc.ncbi.nlm.nih.gov/articles/PMC13273810/", doi="10.1021/acs.inorgchem.6c00711", license="CC-BY-NC-ND 4.0; only band positions and the authors' assignments are quoted, with citation; no text or figures copied", kind="primary"),
 }
 
 E = []   # entries
@@ -145,6 +146,40 @@ add("sno2", name, f, el, "Sn-O", "lattice", "A2u(TO)", "solid", "sno2-ters", "sa
 add("sno2", name, f, el, "Sn-O", "lattice", "A2u(LO)", "solid", "sno2-ters", "same passage: 694", "measured", "low", c=694, plot=False, **kw, notes="Longitudinal mode: seen in reflectance or nanoparticle spectra, not drawn as an absorption peak.")
 for c_, m_ in [(478, "Eg"), (633, "A1g"), (776, "B2g")]:
     add("sno2", name, f, el, "Sn-O", "lattice", m_ + " (Raman)", "solid", "sno2-sers", "results: 478, 633, 776 (Eg, A1g, B2g)", "measured", "high", c=c_, active="no", plot=False, coord="rutile, SnO6", cond="Raman spectrum of bulk SnO2", notes="Raman-active only. Source: two IR-active modes (A2u and Eu); Eg, A1g, B2g are Raman-only. Not drawn.")
+
+
+# ---------------- In(NO3)3 / In(acac)3 / AcAcH / NH4+ (Valdez et al. 2026) ----------------
+V = "valdez-inno3"
+def vadd(sp, nm, f_, el_, bond, vib, mode, ph, loc, c, coord, cond, notes=""):
+    add(sp, nm, f_, el_, bond, vib, mode, ph, V, loc, "measured", "medium", c=c, coord=coord, cond=cond, notes=notes)
+n_, f_, e_ = "Indium nitrate (as-received powder)", "In(NO3)3", ["In", "N", "O"]
+vadd("inno3-solid", n_, f_, e_, "N-O", "stretch", "ν(NO) bidentate", "solid", "Sec. 3.2, Fig. 2a: 1507", 1507, "bidentate nitrate on In", "FTIR of the as-received powder (hydrated; a 1633 water bend is also reported and not entered here)")
+vadd("inno3-solid", n_, f_, e_, "N-O2", "asym_stretch", "νas(NO2) bidentate", "solid", "Sec. 3.2, Fig. 2a: 1282", 1282, "bidentate nitrate on In", "FTIR of the as-received powder")
+n_ = "Indium nitrate in 2-methoxyethanol (solution)"
+vadd("inno3-2moe", n_, f_, e_, "N-O", "stretch", "ν(NO)", "solution", "Sec. 3.2/3.3.1, Fig. 2a and 3a: 1515", 1515, "nitrate coordinated to In (authors' reading)", "solution in 2-MOE, ATR; spectra referenced to 2-MOE")
+vadd("inno3-2moe", n_, f_, e_, "N-O2", "asym_stretch", "νas(NO2)", "solution", "Sec. 3.2/3.3.1, Fig. 2a and 3a: 1293", 1293, "nitrate coordinated to In (authors' reading)", "solution in 2-MOE, ATR; spectra referenced to 2-MOE")
+n_ = "Indium nitrate spin-coated film (dried)"
+vadd("inno3-film", n_, f_, e_, "N-O", "stretch", "ν(NO)", "film", "Sec. 3.2, Fig. 2a: 1488", 1488, "coordinated nitrate", "film from In(NO3)3 in 2-MOE, broadened and shifted from the solution values (authors)")
+vadd("inno3-film", n_, f_, e_, "N-O2", "asym_stretch", "νas(NO2)", "film", "Sec. 3.2, Fig. 2a: 1308", 1308, "coordinated nitrate", "film from In(NO3)3 in 2-MOE, broadened and shifted from the solution values (authors)")
+n_ = "Ammonium in an In(NO3)3 film"
+vadd("nh4-film", n_, "NH4+", ["N", "H"], "N-H", "bend", "umbrella bend", "film", "Sec. 3.4.1, Fig. 5a: 1425", 1425, "NH4+ in the film", "transmission FTIR of a film made with NH4OH present", "Authors assign 1425 to the NH4+ umbrella bending.")
+n_, f_, e_ = "Indium acetylacetonate In(acac)3 (powder)", "In(C5H7O2)3", ["In", "C", "H", "O"]
+vadd("inacac-solid", n_, f_, e_, "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1569", "solid", "Sec. 3.2, Fig. 2b: 1569", 1569, "chelated acac on In", "powder")
+vadd("inacac-solid", n_, f_, e_, "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1525", "solid", "Sec. 3.2, Fig. 2b: 1525", 1525, "chelated acac on In", "powder")
+n_ = "Indium acetylacetonate In(acac)3 in 2-methoxyethanol (solution)"
+vadd("inacac-2moe", n_, f_, e_, "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1577", "solution", "Sec. 3.2, Fig. 2b: 1577", 1577, "chelated acac on In", "solution in 2-MOE")
+vadd("inacac-2moe", n_, f_, e_, "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1526", "solution", "Sec. 3.2, Fig. 2b: 1526", 1526, "chelated acac on In", "solution in 2-MOE")
+n_ = "Indium acetylacetonate In(acac)3 film (no nitrate)"
+for c_, m_, v_ in [(1587, "ν(CO/CC) 1587", "stretch"), (1524, "ν(CO/CC) 1524", "stretch"), (1387, "δ(CH3)", "bend")]:
+    vadd("inacac-film", n_, f_, e_, "C=O / C=C" if v_ == "stretch" else "C-H (CH3)", v_, m_, "film", "Sec. 3.4.1, Fig. 5a: %s" % c_, c_, "chelated acac on In", "film")
+n_ = "Acac coordinated to In, in In(NO3)3 + AcAcH solution"
+vadd("inacac-mix", n_, "acac-", ["C", "H", "O"], "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1583", "solution", "Sec. 3.3.1: 1583", 1583, "In-coordinated acac- in presence of nitrate", "ATR, In(NO3)3 + AcAcH in 2-MOE, difference spectrum")
+vadd("inacac-mix", n_, "acac-", ["C", "H", "O"], "C=O / C=C", "stretch", "ν(CO/CC) keto-enol 1526", "solution", "Sec. 3.3.1: 1526", 1526, "In-coordinated acac- in presence of nitrate", "ATR, In(NO3)3 + AcAcH in 2-MOE, difference spectrum")
+vadd("inacac-mix", n_, "acac-", ["C", "H", "O"], "C-H (CH3)", "bend", "δ(CH3) and/or free NO3-", "solution", "Sec. 3.3.1/3.3.2: 1378", 1378, "In-coordinated acac- in presence of nitrate", "ATR difference spectrum", "The authors say δ(CH3) of acac- and free nitrate (1380) overlap and cannot be separated.")
+n_, f_, e_ = "Free acetylacetone (AcAcH) in 2-methoxyethanol", "C5H8O2", ["C", "H", "O"]
+vadd("acach-2moe", n_, f_, e_, "C=O", "stretch", "ν(CO) keto 1726", "solution", "Sec. 3.2, Fig. 2b: 1726", 1726, "free, not bound to In", "solution in 2-MOE")
+vadd("acach-2moe", n_, f_, e_, "C=O", "stretch", "ν(CO) keto 1704", "solution", "Sec. 3.2, Fig. 2b: 1704", 1704, "free, not bound to In", "solution in 2-MOE")
+vadd("acach-2moe", n_, f_, e_, "C=O / C=C", "stretch", "ν(CO/CC) enol 1617", "solution", "Sec. 3.2, Fig. 2b: 1617", 1617, "free, not bound to In", "solution in 2-MOE")
 
 json.dump(dict(version=1, generated_by="tools/make_core.py", peaks=E), open(os.path.join(OUT, "core.json"), "w"), indent=1, ensure_ascii=False)
 json.dump(dict(version=1, sources=SOURCES), open(os.path.join(OUT, "sources.json"), "w"), indent=1, ensure_ascii=False)

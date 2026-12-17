@@ -63,3 +63,9 @@
 - Peak picking rewritten: sensitivity setting (high / normal / low), threshold relative to a robust range so small bands next to a large O–H band are found, window set in cm⁻¹ instead of point count.
 - Hints for common input mistakes: % transmittance loaded as absorbance, a file that covers only part of the range, or no peaks found.
 - Link-only buttons to NIST WebBook (IR search by formula), SDBS and RRUFF. Their spectra are copyrighted or restricted, so they are not copied into the site.
+
+## v5.2
+- 20 new cited entries for the In(NO3)3 + acetylacetone + NH4OH + 2-methoxyethanol system, from Valdez et al., Inorg. Chem. 65, 12863 (2026), doi 10.1021/acs.inorgchem.6c00711 (CC-BY-NC-ND 4.0; only band positions and the authors' assignments, with citation): In(NO3)3 powder, in 2-MOE solution and as a film; In(acac)3 powder, solution and film; acac coordinated to In in the mixed solution; free AcAcH; NH4+ in the film. Species are kept apart by phase. Two presets: "In nitrate in 2-MOE (+ acac)" and "In nitrate film (+ NH4+)".
+- USGS Spectral Library v7 (CC0 on the USGS release page): `tools/convert_usgs.py` builds `db/usgs_ir.json` (mid-IR reflectance spectra, overlay only). The data file is not included because the build environment cannot reach the USGS server; the converter was tested only on a synthetic folder laid out as I expect the real files to be, so check it on your download.
+- ECOSTRESS (NASA/JPL) and SpectraBase are link-only (copyright notices, no redistribution licence); added to the sources table.
+- Peak matching shows up to 6 candidates per peak.
