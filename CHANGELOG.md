@@ -51,3 +51,9 @@
   - ATR, single reflection, unpolarised (s and p averaged): choice of crystal, angle, sample page; critical angle and penetration depth shown.
   - Overlay of your loaded spectrum, CSV export, and a limits note per mode. Nothing is extrapolated outside a page's range.
 - Checks: bare Si gives T = 0.537 (expected ≈ 0.54); a 1 µm SiO2 film on Si peaks near 1066 cm⁻¹.
+
+## v5
+- `tools/check_updates.py` reports whether refractiveindex.info has a newer commit than the data in the repo (changes nothing).
+- `docs/UPDATES.md` describes the rule: updates go to the `data-updates` branch and a pull request; nothing is merged without the owner's approval.
+- Pull request template with the checks every data change must pass.
+- A monthly scheduled check opens or updates the pull request only when something is new.
