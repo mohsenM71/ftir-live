@@ -46,3 +46,6 @@ v5 literature updates on a `data-updates` branch, merged only after approval.
 
 ## Using your own spectrum (v3)
 Section 8 loads a two-column CSV/TXT, overlays it, removes a baseline and lists its peaks. Nothing leaves your browser. Baseline and peak picking are simple, so check them by eye.
+
+## Film and ATR (v4)
+Section 8 computes a film on a substrate (transmission) or a single-reflection ATR spectrum from the n and k tables. It is limited to the materials in `db/optical.json` and to simple optics (flat, uniform, isotropic); see the limits text under the plot.

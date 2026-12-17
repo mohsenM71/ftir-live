@@ -44,3 +44,10 @@
 - Peaks found in your spectrum (click a row to open the Peak finder at that position).
 - Your own peaks (position, height, width, label), drawn dashed, added to the total, peak table and CSV export, labelled "user-defined".
 - Spectrum CSV export gains `your_peaks` and `measured_processed` columns.
+
+## v4
+- New section 8: modelled spectra from the optical constants (n, k) in `db/optical.json`.
+  - Transmission of a thin film on a substrate (Si, Ge, ZnSe, CaF2 and others) or free-standing: normal incidence, coherent film with interference fringes, thick incoherent substrate. Shown as transmittance or as film absorbance relative to the bare substrate.
+  - ATR, single reflection, unpolarised (s and p averaged): choice of crystal, angle, sample page; critical angle and penetration depth shown.
+  - Overlay of your loaded spectrum, CSV export, and a limits note per mode. Nothing is extrapolated outside a page's range.
+- Checks: bare Si gives T = 0.537 (expected ≈ 0.54); a 1 µm SiO2 film on Si peaks near 1066 cm⁻¹.
