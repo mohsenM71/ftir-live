@@ -73,3 +73,7 @@
 ## v5.3
 - The peaks found in your spectrum are now marked and labelled on the main plot (section 2), with the nearest database match. Switch off under Your data.
 - In the match list, species you switched on come first.
+
+## v5.4
+- Labels on the plot: choose the weakest peak to label (2, 5, 10 or 20 % of your strongest peak's height; default 5 %). The peak table still lists every peak found.
+- When a spectrum is loaded, simulated peaks are labelled only where your spectrum has a peak (switch off to see all).
