@@ -229,6 +229,9 @@ footer{padding:26px max(4vw,16px);color:var(--mute);font-size:13.5px;border-top:
  </div>
  <div>
   <h3>Peaks found in my spectrum</h3>
+  <div class="row2" style="margin-bottom:6px"><div><label for="usens">Sensitivity</label><select id="usens"><option value="0.005">high (0.5 % of range)</option><option value="0.015" selected>normal (1.5 %)</option><option value="0.05">low (5 %)</option></select></div><div><label for="ulk">Look the formula up elsewhere</label><input id="ulk" type="text" placeholder="e.g. C15H21InO6"></div></div>
+  <div class="tools" style="margin:0 0 6px"><a class="btn sm" id="lnist" target="_blank" rel="noopener">NIST WebBook IR</a><a class="btn sm" href="https://sdbs.db.aist.go.jp/" target="_blank" rel="noopener">SDBS</a><a class="btn sm" href="https://rruff.info/" target="_blank" rel="noopener">RRUFF</a><span class="note">Link-only: these spectra are copyrighted or restricted, so they can be viewed there but not copied into this site.</span></div>
+  <div id="uhint"></div>
   <p class="note" style="margin:0 0 6px">Click a row to look the position up in the Peak finder.</p>
   <div class="scroll" style="max-height:260px;overflow-y:auto"><table class="tbl" id="upk"></table></div>
   <h3 style="margin-top:18px">Your own peaks</h3>
@@ -292,7 +295,7 @@ const ROWS=[
 ". . Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr ."];
 let DB=null,SRC=null,LINKS=null,OPT=null,JARV=null,SPECIES=[],SP={},chosen=new Set(),state={},showAll=false,cur=null,pinned=false;
 const USERC="#7a3fb0";
-const U={raw:null,bg:null,proc:null,peaks:[],custom:[],opt:{show:true,scale:false,method:"none",order:3,bgscale:1,xu:"cm",yt:"A"}};
+const U={raw:null,bg:null,proc:null,peaks:[],custom:[],opt:{sens:0.015,show:true,scale:false,method:"none",order:3,bgscale:1,xu:"cm",yt:"A"}};
 const S={y:"A",rng:"mid",xmax:4000,xmin:400,shape:"G",eta:.5,w:20,apk:.8,rev:true,lbl:true,bands:true,wb:150};
 
 /* ---------- load ---------- */
@@ -636,23 +639,39 @@ function polyfit(x,y,deg){ // least squares on x scaled to [-1,1]; normal equati
  return xx=>{const tt=2*(xx-a)/(b-a)-1;let v=0,pw=1;for(let k=0;k<n;k++){v+=co[k]*pw;pw*=tt}return v}
 }
 function processUser(){
- if(!U.raw){U.proc=null;U.peaks=[];return}
+ if(!U.raw){U.proc=null;U.peaks=[];U.hint=[];return}
  const x=U.raw.x,A=U.raw.A.slice(),m=U.opt.method;let base=new Array(x.length).fill(0);
  if(m==="min"){const mn=Math.min(...A);base=base.map(()=>mn)}
  else if(m==="linear"){const k=Math.max(2,Math.round(x.length*.02)),avg=(arr)=>arr.reduce((p,c)=>p+c,0)/arr.length,y0=avg(A.slice(0,k)),y1=avg(A.slice(-k)),x0=avg(x.slice(0,k)),x1=avg(x.slice(-k));base=x.map(v=>y0+(y1-y0)*(v-x0)/(x1-x0))}
  else if(m==="poly"){let w=A.slice();for(let it=0;it<100;it++){const f=polyfit(x,w,U.opt.order);let ch=0;const nw=w.map((v,i)=>{const fi=f(x[i]);const r=Math.min(A[i],fi);ch+=Math.abs(r-v);return r});w=nw;if(ch<1e-9)break}const f=polyfit(x,w,U.opt.order);base=x.map(f)}
  else if(m==="file"&&U.bg){base=x.map(v=>{const b=interpU(U.bg.x,U.bg.A,v);return b==null?0:b*U.opt.bgscale})}
  U.proc={x,A:A.map((v,i)=>v-base[i]),base};
- // peaks: local maxima of a 5-point smooth with prominence above 4 % of the range
- const sm=U.proc.A.map((_,i)=>{let s=0,c=0;for(let j=-2;j<=2;j++)if(U.proc.A[i+j]!=null){s+=U.proc.A[i+j];c++}return s/c}),rg=Math.max(...sm)-Math.min(...sm),w=Math.max(3,Math.round(x.length/80)),pk=[];
- for(let i=w;i<sm.length-w;i++){let ok=true;for(let j=1;j<=w;j++)if(sm[i]<=sm[i-j]||sm[i]<sm[i+j]){ok=false;break}if(!ok)continue;let lo=Infinity;for(let j=-4*w;j<=4*w;j++)if(sm[i+j]!=null)lo=Math.min(lo,sm[i+j]);if(sm[i]-lo>0.04*rg)pk.push({x:x[i],A:sm[i],prom:sm[i]-lo})}
- U.peaks=pk.sort((a,b)=>b.prom-a.prom).slice(0,25).sort((a,b)=>b.x-a.x);
+ // peaks: local maxima of a 5-point smooth; threshold = sensitivity x robust range (2nd to 98th percentile)
+ const sm=U.proc.A.map((_,i)=>{let s=0,c=0;for(let j=-2;j<=2;j++)if(U.proc.A[i+j]!=null){s+=U.proc.A[i+j];c++}return s/c}),srt=sm.slice().sort((a,b)=>a-b),rg=Math.max(1e-9,srt[Math.floor(srt.length*.98)]-srt[Math.floor(srt.length*.02)]);
+ const sp=(x[x.length-1]-x[0])/(x.length-1),w=Math.max(2,Math.round(10/sp)),pk=[];
+ const find=(arr,sign)=>{for(let i=w;i<arr.length-w;i++){let ok=true;for(let j=1;j<=w;j++)if(arr[i]<=arr[i-j]||arr[i]<arr[i+j]){ok=false;break}if(!ok)continue;let lo=Infinity;for(let j=-5*w;j<=5*w;j++)if(arr[i+j]!=null)lo=Math.min(lo,arr[i+j]);if(arr[i]-lo>U.opt.sens*rg)pk.push({x:x[i],A:sign*arr[i],prom:arr[i]-lo})}};
+ find(sm,1);
+ U.peaks=pk.sort((a,b)=>b.prom-a.prom).slice(0,40).sort((a,b)=>b.x-a.x);
+ // hints for common mistakes
+ const h=[],mx=Math.max(...U.raw.A),mn=Math.min(...U.raw.A);
+ if(U.opt.yt==="A"&&U.raw.A.length&&Math.max(...U.raw.A)>8)h.push("Values up to "+mx.toFixed(0)+" look like % transmittance, not absorbance. Set “y is” to % transmittance.");
+ if(U.raw.x[0]>1500||U.raw.x[U.raw.x.length-1]<1500)h.push("The file covers only "+Math.round(U.raw.x[0])+"–"+Math.round(U.raw.x[U.raw.x.length-1])+" cm⁻¹ after conversion. If that is not what you expect, check “x units”.");
+ if(!U.peaks.length)h.push("No peaks above the sensitivity setting. Try “high” sensitivity, a baseline option, or check that peaks point up (absorbance), not down.");
+ U.hint=h;
 }
+function matchPeak(x){
+ const out=[];SPECIES.forEach(sp=>sp.peaks.forEach(p=>{if(p.ir_active!=="yes"||!p.plot)return;
+  const c=p.pos.center,lo=p.pos.min,hi=p.pos.max;let d;
+  if(lo!=null&&hi!=null)d=x>=lo&&x<=hi?0:Math.min(Math.abs(x-lo),Math.abs(x-hi));else if(c!=null)d=Math.abs(x-c);else return;
+  const tol=Math.max(12,pwidth(p)/2);if(d<=tol)out.push({d,p,sp})}));
+ return out.sort((a,b)=>a.d-b.d).slice(0,4)}
 function renderUser(){
  const st=$("#ustat");
  if(!U.raw)st.textContent="No file loaded.";
  else st.textContent=`${U.raw.name}: ${U.raw.n} rows, ${Math.round(U.raw.x[0])}–${Math.round(U.raw.x[U.raw.x.length-1])} cm⁻¹ after conversion. Background: ${$("#ubg").selectedOptions[0].textContent}.${U.opt.method==="file"&&!U.bg?" Choose a background file.":""}`;
- $("#upk").innerHTML=U.peaks.length?'<thead><tr><th class="r">Position cm⁻¹</th><th class="r">Absorbance</th><th class="r">Prominence</th></tr></thead><tbody>'+U.peaks.map(p=>`<tr style="cursor:pointer" data-x="${p.x.toFixed(1)}"><td class="num r">${p.x.toFixed(1)}</td><td class="num r">${p.A.toFixed(4)}</td><td class="num r">${p.prom.toFixed(4)}</td></tr>`).join("")+"</tbody>":'<tbody><tr><td class="note">'+(U.raw?"No clear peaks found.":"Load a spectrum to see its peaks.")+"</td></tr></tbody>";
+ $("#uhint").innerHTML=(U.hint||[]).map(t=>`<div class="limits" style="margin:6px 0">${esc(t)}</div>`).join("");
+ let nm=0;
+ $("#upk").innerHTML=U.peaks.length?'<thead><tr><th class="r">cm⁻¹</th><th class="r">A</th><th>Possible assignments in the database (nearest first)</th></tr></thead><tbody>'+U.peaks.map(p=>{const m=matchPeak(p.x);if(m.length)nm++;return `<tr style="cursor:pointer" data-x="${p.x.toFixed(1)}"><td class="num r">${p.x.toFixed(1)}</td><td class="num r">${p.A.toFixed(3)}</td><td>${m.length?m.map(q=>`${esc(q.sp.name)}: ${esc((q.p.bond||"")+" "+(q.p.vibration||"").replace("_"," "))} at ${q.p.pos.center!=null?q.p.pos.center:q.p.pos.min+"–"+q.p.pos.max} <span class="note">(${esc(PHASE_NAME[q.p.phase]||q.p.phase)}, ${esc(q.p.label)}, ${q.d.toFixed(0)} away)</span>`).join("<br>"):'<span class="note">no entry within range</span>'}</td></tr>`}).join("")+`</tbody><tfoot><tr><td colspan="3" class="note">${nm} of ${U.peaks.length} peaks have a candidate. A candidate is not an identification: coordination, solvent and hydrogen bonding shift bands, and the database is small.</td></tr></tfoot>`:'<tbody><tr><td class="note">'+(U.raw?"No clear peaks found.":"Load a spectrum to see its peaks.")+"</td></tr></tbody>";
  $("#ucust").innerHTML='<thead><tr><th>Position cm⁻¹</th><th>Height (A)</th><th>Width (FWHM)</th><th>Label</th><th></th></tr></thead><tbody>'+(U.custom.length?U.custom.map((c,i)=>`<tr><td><input class="num" type="number" step="any" data-c="${i}" data-k="pos" value="${c.pos??""}" aria-label="Position"></td><td><input class="num" type="number" step="any" min="0" data-c="${i}" data-k="h" value="${c.h??""}" aria-label="Height"></td><td><input class="num" type="number" step="any" min="1" data-c="${i}" data-k="fwhm" value="${c.fwhm??""}" aria-label="Width" placeholder="plot width"></td><td><input type="text" data-c="${i}" data-k="label" value="${esc(c.label||"")}" aria-label="Label" placeholder="what is it?"></td><td><button class="btn sm" type="button" data-del="${i}" aria-label="Remove peak">×</button></td></tr>`).join(""):'<tr><td colspan="5" class="note">None yet.</td></tr>')+"</tbody>";
 }
 function userChanged(full){processUser();renderUser();renderPlot();renderPeakTable();updateCursor();if(typeof geoRender==="function"&&$("#gplot")&&OPT)geoRender()}
@@ -670,6 +689,8 @@ function wireUser(){
  $("#uscale").onchange=e=>{U.opt.scale=e.target.checked;renderPlot();updateCursor()};
  $("#uclear").onclick=()=>{U.raw=null;U.bg=null;$("#ufile").value="";$("#ubgf").value="";userChanged()};
  $("#upk").addEventListener("click",e=>{const r=e.target.closest("tr[data-x]");if(!r)return;$("#fw").value=r.dataset.x;renderFinder();$("#finder").scrollIntoView()});
+ $("#usens").onchange=e=>{U.opt.sens=+e.target.value;userChanged()};
+ const lk=()=>{$("#lnist").href="https://webbook.nist.gov/cgi/cbook.cgi?Units=SI&cIR=on&NoIon=on&Formula="+encodeURIComponent($("#ulk").value.trim())};$("#ulk").oninput=lk;lk();
  $("#uadd").onclick=()=>{U.custom.push({pos:null,h:0.5,fwhm:null,label:""});renderUser()};
  $("#ucust").addEventListener("input",e=>{const t=e.target;if(t.dataset.c==null)return;const c=U.custom[+t.dataset.c];c[t.dataset.k]=t.dataset.k==="label"?t.value:(t.value===""?null:parseFloat(t.value));renderPlot();renderPeakTable();updateCursor()});
  $("#ucust").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;U.custom.splice(+b.dataset.del,1);renderUser();renderPlot();renderPeakTable()});

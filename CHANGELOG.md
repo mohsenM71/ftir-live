@@ -57,3 +57,9 @@
 - `docs/UPDATES.md` describes the rule: updates go to the `data-updates` branch and a pull request; nothing is merged without the owner's approval.
 - Pull request template with the checks every data change must pass.
 - A monthly scheduled check opens or updates the pull request only when something is new.
+
+## v5.1
+- Peaks found in your spectrum are now matched automatically against every IR-active entry in the database (nearest first, with phase, label and distance). A candidate is not an identification.
+- Peak picking rewritten: sensitivity setting (high / normal / low), threshold relative to a robust range so small bands next to a large O–H band are found, window set in cm⁻¹ instead of point count.
+- Hints for common input mistakes: % transmittance loaded as absorbance, a file that covers only part of the range, or no peaks found.
+- Link-only buttons to NIST WebBook (IR search by formula), SDBS and RRUFF. Their spectra are copyrighted or restricted, so they are not copied into the site.
