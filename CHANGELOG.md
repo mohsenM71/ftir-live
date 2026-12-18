@@ -1,5 +1,19 @@
 # Changelog
 
+## v5.9 (2026-12-18)
+### Added (literature round; every value below was read from the cited page, with its location stored in the entry)
+- Carbonate ion ranges (nu1 to nu4; Elgayyar 2025, CC BY 3.0) and calcite 875, 712 and dolomite 880, 730 (Tkachenko and Niedzielski 2022, CC BY 4.0).
+- Sulfate ion in water (nu3 1105, nu4 611 IR-active; nu1 983 and nu2 450 listed as inactive) and the sulfate minerals gypsum, anhydrite, barite, celestine, alunite, jarosite (Lane 2007; EMISSION spectra, so absorption positions may differ slightly).
+- Phosphate rock P-O and O-P-O ranges, kaolinite, chrysotile, montmorillonite Si-O, goethite and hematite (Tkachenko and Niedzielski 2022; values compiled from soils, ores and minerals).
+- In(OH)3 forming in an indium nitrate / 2-methoxyethanol sol (3226, 1647, 414; Riaz et al. 2025, CC BY 3.0). Its nitrate bands 1516 and 1296 agree with the Valdez values already in the database.
+- Tin oxide precursor powder (490, 606, 924, 1102, 1612, 3358; Sharma et al., arXiv preprint, authors' assignments, confidence low).
+- Mineral and ion entries are "pattern" species (`grp-` ids): they NAME your peaks but are never drawn, because not every band of each mineral was read.
+### Not added, and why
+- Sn(acac)2: no readable source with Sn(II) acac bands was found (only Sn(IV) acac compounds). Nothing entered.
+- Metal-nitrate coordination (nu3 splitting for unidentate and bidentate): the relevant papers and a thesis were paywalled or unreadable, so no values were entered.
+- Ammonia and ammonium in water: the table found was Raman/DFT, not IR. Nothing entered.
+- Footer now reads v5.9.
+
 ## v2 (2026-12-17)
 ### Added
 - Coverage map (periodic table shaded by entry count, tables by label, phase, confidence, IR activity, vibration), source status table.

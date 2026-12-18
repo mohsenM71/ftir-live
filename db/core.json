@@ -4422,6 +4422,2604 @@
    "label": "estimated",
    "confidence": "low",
    "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance. Position depends on the metal's electronegativity."
+  },
+  {
+   "id": "grp-carbonate-ν1-nu1-carbonate",
+   "species": "grp-carbonate-ν1",
+   "name": "Carbonate ion CO3 2- (generic range)",
+   "formula": "",
+   "elements": [
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "sym_stretch",
+   "mode": "ν1 carbonate",
+   "pos": {
+    "min": 1070,
+    "max": 1090
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "unknown",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "elgayyar-2025",
+    "location": "Table 1, carbonate ion modes"
+   },
+   "label": "estimated",
+   "confidence": "medium",
+   "notes": "Approximate ranges for carbonate minerals in general. nu1 is IR-weak or inactive in the free ion and only weakly seen in solids."
+  },
+  {
+   "id": "grp-carbonate-ν2-nu2-carbonate",
+   "species": "grp-carbonate-ν2",
+   "name": "Carbonate ion CO3 2- (generic range)",
+   "formula": "",
+   "elements": [
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "bend",
+   "mode": "ν2 carbonate",
+   "pos": {
+    "min": 850,
+    "max": 880
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "elgayyar-2025",
+    "location": "Table 1, carbonate ion modes"
+   },
+   "label": "estimated",
+   "confidence": "medium",
+   "notes": "Approximate range for carbonate minerals in general."
+  },
+  {
+   "id": "grp-carbonate-ν3-nu3-carbonate",
+   "species": "grp-carbonate-ν3",
+   "name": "Carbonate ion CO3 2- (generic range)",
+   "formula": "",
+   "elements": [
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 carbonate",
+   "pos": {
+    "min": 1400,
+    "max": 1500
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "elgayyar-2025",
+    "location": "Table 1, carbonate ion modes"
+   },
+   "label": "estimated",
+   "confidence": "medium",
+   "notes": "Approximate range for carbonate minerals in general."
+  },
+  {
+   "id": "grp-carbonate-ν4-nu4-carbonate",
+   "species": "grp-carbonate-ν4",
+   "name": "Carbonate ion CO3 2- (generic range)",
+   "formula": "",
+   "elements": [
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "bend",
+   "mode": "ν4 carbonate",
+   "pos": {
+    "min": 700,
+    "max": 750
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "elgayyar-2025",
+    "location": "Table 1, carbonate ion modes"
+   },
+   "label": "estimated",
+   "confidence": "medium",
+   "notes": "Approximate range for carbonate minerals in general."
+  },
+  {
+   "id": "grp-calcite-nu2-875",
+   "species": "grp-calcite",
+   "name": "Calcite CaCO3 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "bend",
+   "mode": "ν2 875",
+   "pos": {
+    "center": 875
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, calcite: 875 (CO3 band)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-calcite-nu4-712",
+   "species": "grp-calcite",
+   "name": "Calcite CaCO3 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "bend",
+   "mode": "ν4 712",
+   "pos": {
+    "center": 712
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, calcite: 712 (CO3 band)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-dolomite-nu2-880",
+   "species": "grp-dolomite",
+   "name": "Dolomite CaMg(CO3)2 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "Mg",
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "bend",
+   "mode": "ν2 880",
+   "pos": {
+    "center": 880
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, dolomite: 880 (CO3 band)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-dolomite-nu4-730",
+   "species": "grp-dolomite",
+   "name": "Dolomite CaMg(CO3)2 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "Mg",
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "bend",
+   "mode": "ν4 730",
+   "pos": {
+    "center": 730
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, dolomite: 730 (CO3 band)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "so4-aq-nu3",
+   "species": "so4-aq",
+   "name": "Sulfate ion in water",
+   "formula": "SO4 2-",
+   "elements": [
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3",
+   "pos": {
+    "center": 1105
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "strong",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "free tetrahedral ion in water",
+   "conditions": "value quoted by Lane from Nakamoto (1986), not measured by us",
+   "source": {
+    "key": "lane-2007",
+    "location": "Introduction: aqueous sulfate ~1105 (ν3), ~983 (ν1), ~611 (ν4), ~450 (ν2); only ν3 and ν4 IR-active"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "so4-aq-nu4",
+   "species": "so4-aq",
+   "name": "Sulfate ion in water",
+   "formula": "SO4 2-",
+   "elements": [
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4",
+   "pos": {
+    "center": 611
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "free tetrahedral ion in water",
+   "conditions": "value quoted by Lane from Nakamoto (1986), not measured by us",
+   "source": {
+    "key": "lane-2007",
+    "location": "Introduction: aqueous sulfate ~1105 (ν3), ~983 (ν1), ~611 (ν4), ~450 (ν2); only ν3 and ν4 IR-active"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "so4-aq-nu1",
+   "species": "so4-aq",
+   "name": "Sulfate ion in water",
+   "formula": "SO4 2-",
+   "elements": [
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "sym_stretch",
+   "mode": "ν1",
+   "pos": {
+    "center": 983
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "no",
+   "plot": false,
+   "phase": "solution",
+   "coordination": "free tetrahedral ion in water",
+   "conditions": "value quoted by Lane from Nakamoto (1986), not measured by us",
+   "source": {
+    "key": "lane-2007",
+    "location": "Introduction: aqueous sulfate ~1105 (ν3), ~983 (ν1), ~611 (ν4), ~450 (ν2); only ν3 and ν4 IR-active"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Td symmetry: nu1 and nu2 are Raman-only. In solids (see the sulfate minerals) the symmetry drops and nu1 appears."
+  },
+  {
+   "id": "so4-aq-nu2",
+   "species": "so4-aq",
+   "name": "Sulfate ion in water",
+   "formula": "SO4 2-",
+   "elements": [
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν2",
+   "pos": {
+    "center": 450
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "no",
+   "plot": false,
+   "phase": "solution",
+   "coordination": "free tetrahedral ion in water",
+   "conditions": "value quoted by Lane from Nakamoto (1986), not measured by us",
+   "source": {
+    "key": "lane-2007",
+    "location": "Introduction: aqueous sulfate ~1105 (ν3), ~983 (ν1), ~611 (ν4), ~450 (ν2); only ν3 and ν4 IR-active"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "Td symmetry: nu1 and nu2 are Raman-only. In solids (see the sulfate minerals) the symmetry drops and nu1 appears."
+  },
+  {
+   "id": "grp-gypsum-nu3-1155",
+   "species": "grp-gypsum",
+   "name": "Gypsum CaSO4.2H2O (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1155",
+   "pos": {
+    "center": 1155
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 3 / Table 2: ν3 at 1155 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-gypsum-nu1-1010",
+   "species": "grp-gypsum",
+   "name": "Gypsum CaSO4.2H2O (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "sym_stretch",
+   "mode": "ν1 1010",
+   "pos": {
+    "center": 1010
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 3 / Table 2: ν1 at 1010 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-gypsum-nu4-676",
+   "species": "grp-gypsum",
+   "name": "Gypsum CaSO4.2H2O (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 676",
+   "pos": {
+    "center": 676
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 3 / Table 2: ν4 at 676 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-gypsum-nu4-604",
+   "species": "grp-gypsum",
+   "name": "Gypsum CaSO4.2H2O (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 604",
+   "pos": {
+    "center": 604
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 3 / Table 2: ν4 at 604 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-anhydrite-nu3-1200",
+   "species": "grp-anhydrite",
+   "name": "Anhydrite CaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1200",
+   "pos": {
+    "center": 1200
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν3 at 1200 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-anhydrite-nu3-1158",
+   "species": "grp-anhydrite",
+   "name": "Anhydrite CaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1158",
+   "pos": {
+    "center": 1158
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν3 at 1158 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-anhydrite-nu4-687",
+   "species": "grp-anhydrite",
+   "name": "Anhydrite CaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 687",
+   "pos": {
+    "center": 687
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν4 at 687 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-anhydrite-nu4-619",
+   "species": "grp-anhydrite",
+   "name": "Anhydrite CaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 619",
+   "pos": {
+    "center": 619
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν4 at 619 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-anhydrite-nu4-596",
+   "species": "grp-anhydrite",
+   "name": "Anhydrite CaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ca",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 596",
+   "pos": {
+    "center": 596
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν4 at 596 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-barite-nu3-1220",
+   "species": "grp-barite",
+   "name": "Barite BaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ba",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1220",
+   "pos": {
+    "center": 1220
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν3 at 1220 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-barite-nu3-1128",
+   "species": "grp-barite",
+   "name": "Barite BaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ba",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1128",
+   "pos": {
+    "center": 1128
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν3 at 1128 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-barite-nu1-981",
+   "species": "grp-barite",
+   "name": "Barite BaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ba",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "sym_stretch",
+   "mode": "ν1 981",
+   "pos": {
+    "center": 981
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν1 at 981 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-barite-nu4-641",
+   "species": "grp-barite",
+   "name": "Barite BaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ba",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 641",
+   "pos": {
+    "center": 641
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν4 at 641 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-barite-nu4-611",
+   "species": "grp-barite",
+   "name": "Barite BaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ba",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 611",
+   "pos": {
+    "center": 611
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν4 at 611 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-barite-nu2-487",
+   "species": "grp-barite",
+   "name": "Barite BaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ba",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν2 487",
+   "pos": {
+    "center": 487
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν2 at 487 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-barite-nu2-464",
+   "species": "grp-barite",
+   "name": "Barite BaSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Ba",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν2 464",
+   "pos": {
+    "center": 464
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν2 at 464 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-celestine-nu3-1238",
+   "species": "grp-celestine",
+   "name": "Celestine SrSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Sr",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1238",
+   "pos": {
+    "center": 1238
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν3 at 1238 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-celestine-nu3-1138",
+   "species": "grp-celestine",
+   "name": "Celestine SrSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Sr",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1138",
+   "pos": {
+    "center": 1138
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν3 at 1138 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-celestine-nu1-991",
+   "species": "grp-celestine",
+   "name": "Celestine SrSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Sr",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "sym_stretch",
+   "mode": "ν1 991",
+   "pos": {
+    "center": 991
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν1 at 991 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-celestine-nu4-648",
+   "species": "grp-celestine",
+   "name": "Celestine SrSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Sr",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 648",
+   "pos": {
+    "center": 648
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν4 at 648 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-celestine-nu4-614",
+   "species": "grp-celestine",
+   "name": "Celestine SrSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Sr",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 614",
+   "pos": {
+    "center": 614
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν4 at 614 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-celestine-nu2-471",
+   "species": "grp-celestine",
+   "name": "Celestine SrSO4 (pattern)",
+   "formula": "",
+   "elements": [
+    "Sr",
+    "S",
+    "O"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν2 471",
+   "pos": {
+    "center": 471
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 1 section: ν2 at 471 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-alunite-nu3-1266",
+   "species": "grp-alunite",
+   "name": "Alunite KAl3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Al",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1266",
+   "pos": {
+    "center": 1266
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν3 at 1266 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-alunite-nu3-1115",
+   "species": "grp-alunite",
+   "name": "Alunite KAl3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Al",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1115",
+   "pos": {
+    "center": 1115
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν3 at 1115 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-alunite-nu1-1027",
+   "species": "grp-alunite",
+   "name": "Alunite KAl3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Al",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "sym_stretch",
+   "mode": "ν1 1027",
+   "pos": {
+    "center": 1027
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν1 at 1027 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-alunite-nu4-692",
+   "species": "grp-alunite",
+   "name": "Alunite KAl3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Al",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 692",
+   "pos": {
+    "center": 692
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν4 at 692 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-alunite-nu4-630",
+   "species": "grp-alunite",
+   "name": "Alunite KAl3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Al",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 630",
+   "pos": {
+    "center": 630
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν4 at 630 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-alunite-nu2-430",
+   "species": "grp-alunite",
+   "name": "Alunite KAl3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Al",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν2 430",
+   "pos": {
+    "center": 430
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν2 at 430 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-jarosite-nu3-1220",
+   "species": "grp-jarosite",
+   "name": "Jarosite KFe3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Fe",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1220",
+   "pos": {
+    "center": 1220
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν3 at 1220 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-jarosite-nu3-1112",
+   "species": "grp-jarosite",
+   "name": "Jarosite KFe3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Fe",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "asym_stretch",
+   "mode": "ν3 1112",
+   "pos": {
+    "center": 1112
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν3 at 1112 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-jarosite-nu1-1006",
+   "species": "grp-jarosite",
+   "name": "Jarosite KFe3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Fe",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "sym_stretch",
+   "mode": "ν1 1006",
+   "pos": {
+    "center": 1006
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν1 at 1006 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-jarosite-nu4-635",
+   "species": "grp-jarosite",
+   "name": "Jarosite KFe3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Fe",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν4 635",
+   "pos": {
+    "center": 635
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν4 at 635 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-jarosite-nu2-445",
+   "species": "grp-jarosite",
+   "name": "Jarosite KFe3(SO4)2(OH)6 (pattern)",
+   "formula": "",
+   "elements": [
+    "K",
+    "Fe",
+    "S",
+    "O",
+    "H"
+   ],
+   "bond": "S-O",
+   "vibration": "bend",
+   "mode": "ν2 445",
+   "pos": {
+    "center": 445
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "lane-2007",
+    "location": "Fig. 2 section: ν2 at 445 (emission spectrum)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly."
+  },
+  {
+   "id": "grp-phosphate-nu-nu-p-o",
+   "species": "grp-phosphate-nu",
+   "name": "Phosphate P-O (phosphate rocks)",
+   "formula": "",
+   "elements": [
+    "P",
+    "O"
+   ],
+   "bond": "P-O",
+   "vibration": "asym_stretch",
+   "mode": "ν(P-O)",
+   "pos": {
+    "min": 1005,
+    "max": 1182
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, phosphate rocks: 1182-1005 (ν P-O)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-phosphate-b1-d-o-p-o-sym",
+   "species": "grp-phosphate-b1",
+   "name": "Phosphate O-P-O bend (phosphate rocks)",
+   "formula": "",
+   "elements": [
+    "P",
+    "O"
+   ],
+   "bond": "O-P-O",
+   "vibration": "bend",
+   "mode": "δ(O-P-O) sym",
+   "pos": {
+    "min": 539,
+    "max": 634
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, phosphate rocks: 634-539 (δ O-P-O)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-phosphate-b2-d-o-p-o-asym",
+   "species": "grp-phosphate-b2",
+   "name": "Phosphate O-P-O bend (phosphate rocks)",
+   "formula": "",
+   "elements": [
+    "P",
+    "O"
+   ],
+   "bond": "O-P-O",
+   "vibration": "bend",
+   "mode": "δ(O-P-O) asym",
+   "pos": {
+    "min": 451,
+    "max": 516
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, phosphate rocks: 516-451 (δ O-P-O)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-kaolinite-nu-si-o",
+   "species": "grp-kaolinite",
+   "name": "Kaolinite or dickite Si-O",
+   "formula": "",
+   "elements": [
+    "Al",
+    "Si",
+    "O"
+   ],
+   "bond": "Si-O",
+   "vibration": "stretch",
+   "mode": "ν(Si-O)",
+   "pos": {
+    "min": 1000,
+    "max": 1120
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2: kaolinite/dickite 1120-1000 (ν Si-O)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-chrysotile-nu-si-o",
+   "species": "grp-chrysotile",
+   "name": "Chrysotile Si-O",
+   "formula": "",
+   "elements": [
+    "Mg",
+    "Si",
+    "O"
+   ],
+   "bond": "Si-O",
+   "vibration": "stretch",
+   "mode": "ν(Si-O)",
+   "pos": {
+    "center": 960
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2: chrysotile 960 (main ν Si-O)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-montmorillonite-nu-si-o",
+   "species": "grp-montmorillonite",
+   "name": "Montmorillonite Si-O",
+   "formula": "",
+   "elements": [
+    "Al",
+    "Si",
+    "O"
+   ],
+   "bond": "Si-O",
+   "vibration": "stretch",
+   "mode": "ν(Si-O)",
+   "pos": {
+    "center": 1030
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2: montmorillonite 1030 (ν Si-O)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-goethite-nu-oh-3416",
+   "species": "grp-goethite",
+   "name": "Goethite FeOOH",
+   "formula": "",
+   "elements": [
+    "Fe",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH) 3416",
+   "pos": {
+    "center": 3416
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, goethite (iron ore): 3416 (ν a-OH)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-goethite-nu-oh-3133",
+   "species": "grp-goethite",
+   "name": "Goethite FeOOH",
+   "formula": "",
+   "elements": [
+    "Fe",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH) 3133",
+   "pos": {
+    "center": 3133
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, goethite (iron ore): 3133 (ν a-OH)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-goethite-d-oh-892",
+   "species": "grp-goethite",
+   "name": "Goethite FeOOH",
+   "formula": "",
+   "elements": [
+    "Fe",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "bend",
+   "mode": "δ(OH) 892",
+   "pos": {
+    "center": 892
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, goethite (iron ore): 892 (δ b-OH)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-goethite-d-oh-795",
+   "species": "grp-goethite",
+   "name": "Goethite FeOOH",
+   "formula": "",
+   "elements": [
+    "Fe",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "bend",
+   "mode": "δ(OH) 795",
+   "pos": {
+    "center": 795
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, goethite (iron ore): 795 (δ b-OH)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-hematite-nu-fe-o-471",
+   "species": "grp-hematite",
+   "name": "Hematite Fe2O3",
+   "formula": "",
+   "elements": [
+    "Fe",
+    "O"
+   ],
+   "bond": "Fe-O",
+   "vibration": "lattice",
+   "mode": "ν(Fe-O) 471",
+   "pos": {
+    "center": 471
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, hematite (iron ore): 471"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "grp-hematite-nu-fe-o-540-545",
+   "species": "grp-hematite",
+   "name": "Hematite Fe2O3",
+   "formula": "",
+   "elements": [
+    "Fe",
+    "O"
+   ],
+   "bond": "Fe-O",
+   "vibration": "lattice",
+   "mode": "ν(Fe-O) 540-545",
+   "pos": {
+    "min": 540,
+    "max": 545
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "solid",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "tkachenko-2022",
+    "location": "Table 2, hematite (iron ore): 540 or 545"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": ""
+  },
+  {
+   "id": "inoh3-sol-nu-oh-3226",
+   "species": "inoh3-sol",
+   "name": "In(OH)3 forming in In(NO3)3 / 2-methoxyethanol sol",
+   "formula": "In(OH)3",
+   "elements": [
+    "In",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH) 3226",
+   "pos": {
+    "center": 3226
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "In(OH)3 forming by hydrolysis (authors); In-O and In-OH are hard to tell apart",
+   "conditions": "ATR of 0.1 M In(NO3)3.3H2O in 2-MOE, 0 to 24 h, solvent subtracted",
+   "source": {
+    "key": "riaz-2025",
+    "location": "ESI Table S1: 3226 O-H (In(OH)3)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "The same paper's nitrate bands (1516 and 1296 in ESI Table S1) agree with the 1515 and 1293 already entered from Valdez et al.; not duplicated here."
+  },
+  {
+   "id": "inoh3-sol-d-oh-1647",
+   "species": "inoh3-sol",
+   "name": "In(OH)3 forming in In(NO3)3 / 2-methoxyethanol sol",
+   "formula": "In(OH)3",
+   "elements": [
+    "In",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "bend",
+   "mode": "δ(OH) 1647",
+   "pos": {
+    "center": 1647
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "In(OH)3 forming by hydrolysis (authors); In-O and In-OH are hard to tell apart",
+   "conditions": "ATR of 0.1 M In(NO3)3.3H2O in 2-MOE, 0 to 24 h, solvent subtracted",
+   "source": {
+    "key": "riaz-2025",
+    "location": "ESI Table S1: 1647 O-H (In(OH)3)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "The same paper's nitrate bands (1516 and 1296 in ESI Table S1) agree with the 1515 and 1293 already entered from Valdez et al.; not duplicated here."
+  },
+  {
+   "id": "inoh3-sol-nu-in-o-414",
+   "species": "inoh3-sol",
+   "name": "In(OH)3 forming in In(NO3)3 / 2-methoxyethanol sol",
+   "formula": "In(OH)3",
+   "elements": [
+    "In",
+    "O",
+    "H"
+   ],
+   "bond": "In-O",
+   "vibration": "lattice",
+   "mode": "ν(In-O) 414",
+   "pos": {
+    "center": 414
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solution",
+   "coordination": "In(OH)3 forming by hydrolysis (authors); In-O and In-OH are hard to tell apart",
+   "conditions": "ATR of 0.1 M In(NO3)3.3H2O in 2-MOE, 0 to 24 h, solvent subtracted",
+   "source": {
+    "key": "riaz-2025",
+    "location": "ESI Table S1: 414 In-O (In(OH)3/In2O3)"
+   },
+   "label": "measured",
+   "confidence": "medium",
+   "notes": "The same paper's nitrate bands (1516 and 1296 in ESI Table S1) agree with the 1515 and 1293 already entered from Valdez et al.; not duplicated here."
+  },
+  {
+   "id": "snox-precursor-nu-sn-o-490",
+   "species": "snox-precursor",
+   "name": "Tin oxide precursor powder (from SnCl4.5H2O in water)",
+   "formula": "SnOx(OH)y",
+   "elements": [
+    "Sn",
+    "O",
+    "H"
+   ],
+   "bond": "Sn-O",
+   "vibration": "stretch",
+   "mode": "ν(Sn-O) 490",
+   "pos": {
+    "center": 490
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydrous tin(IV) oxide precursor, not crystalline SnO2",
+   "conditions": "powder dried from the precursor sol; assignments as stated by the authors, who cite earlier papers",
+   "source": {
+    "key": "sharma-sno2",
+    "location": "Fig. 1c: 490 Sn-O stretching"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air)."
+  },
+  {
+   "id": "snox-precursor-d-o-sn-o-606",
+   "species": "snox-precursor",
+   "name": "Tin oxide precursor powder (from SnCl4.5H2O in water)",
+   "formula": "SnOx(OH)y",
+   "elements": [
+    "Sn",
+    "O",
+    "H"
+   ],
+   "bond": "O-Sn-O",
+   "vibration": "bend",
+   "mode": "δ(O-Sn-O) 606",
+   "pos": {
+    "center": 606
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydrous tin(IV) oxide precursor, not crystalline SnO2",
+   "conditions": "powder dried from the precursor sol; assignments as stated by the authors, who cite earlier papers",
+   "source": {
+    "key": "sharma-sno2",
+    "location": "Fig. 1c: 606 O-Sn-O bending"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air)."
+  },
+  {
+   "id": "snox-precursor-nu-sn-o-924",
+   "species": "snox-precursor",
+   "name": "Tin oxide precursor powder (from SnCl4.5H2O in water)",
+   "formula": "SnOx(OH)y",
+   "elements": [
+    "Sn",
+    "O",
+    "H"
+   ],
+   "bond": "Sn-O",
+   "vibration": "stretch",
+   "mode": "ν(Sn-O) 924",
+   "pos": {
+    "center": 924
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydrous tin(IV) oxide precursor, not crystalline SnO2",
+   "conditions": "powder dried from the precursor sol; assignments as stated by the authors, who cite earlier papers",
+   "source": {
+    "key": "sharma-sno2",
+    "location": "Fig. 1c: 924 Sn-O stretching (authors' assignment)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air)."
+  },
+  {
+   "id": "snox-precursor-nu-sn-oh-1102",
+   "species": "snox-precursor",
+   "name": "Tin oxide precursor powder (from SnCl4.5H2O in water)",
+   "formula": "SnOx(OH)y",
+   "elements": [
+    "Sn",
+    "O",
+    "H"
+   ],
+   "bond": "Sn-OH",
+   "vibration": "stretch",
+   "mode": "ν(Sn-OH) 1102",
+   "pos": {
+    "center": 1102
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydrous tin(IV) oxide precursor, not crystalline SnO2",
+   "conditions": "powder dried from the precursor sol; assignments as stated by the authors, who cite earlier papers",
+   "source": {
+    "key": "sharma-sno2",
+    "location": "Fig. 1c: 1102 Sn-OH stretching (authors' assignment)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air)."
+  },
+  {
+   "id": "snox-precursor-d-h-o-h-1612",
+   "species": "snox-precursor",
+   "name": "Tin oxide precursor powder (from SnCl4.5H2O in water)",
+   "formula": "SnOx(OH)y",
+   "elements": [
+    "Sn",
+    "O",
+    "H"
+   ],
+   "bond": "H-O-H",
+   "vibration": "bend",
+   "mode": "δ(H-O-H) 1612",
+   "pos": {
+    "center": 1612
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydrous tin(IV) oxide precursor, not crystalline SnO2",
+   "conditions": "powder dried from the precursor sol; assignments as stated by the authors, who cite earlier papers",
+   "source": {
+    "key": "sharma-sno2",
+    "location": "Fig. 1c: 1612 H-O-H bending"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air)."
+  },
+  {
+   "id": "snox-precursor-nu-o-h-3358",
+   "species": "snox-precursor",
+   "name": "Tin oxide precursor powder (from SnCl4.5H2O in water)",
+   "formula": "SnOx(OH)y",
+   "elements": [
+    "Sn",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(O-H) 3358",
+   "pos": {
+    "center": 3358
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydrous tin(IV) oxide precursor, not crystalline SnO2",
+   "conditions": "powder dried from the precursor sol; assignments as stated by the authors, who cite earlier papers",
+   "source": {
+    "key": "sharma-sno2",
+    "location": "Fig. 1c: 3358 O-H stretching (water)"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air)."
   }
  ]
 }

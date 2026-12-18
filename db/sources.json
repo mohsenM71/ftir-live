@@ -175,6 +175,41 @@
    "doi": "",
    "license": "Wikipedia text is generally CC BY-SA 4.0; confirm before redistributing. Only a numeric range is used, with citation",
    "kind": "secondary"
+  },
+  "tkachenko-2022": {
+   "ref": "Y. Tkachenko, P. Niedzielski, FTIR as a Method for Qualitative Assessment of Solid Samples in Geochemical Research: A Review, Molecules 27(24), 8846 (2022), Table 2 (wavenumbers compiled from many studies of soils, ores and minerals; the fetch tool summarised the table, so check a value against the paper before relying on it)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9780788",
+   "doi": "10.3390/molecules27248846",
+   "license": "CC BY 4.0; only numbers and assignments quoted, with citation",
+   "kind": "secondary (review table)"
+  },
+  "elgayyar-2025": {
+   "ref": "T. Elgayyar, F. Azzolina-Jury, F. Thibault-Starzyk, Infrared spectroscopy at the surface of carbonates, Phys. Chem. Chem. Phys. (2025), Table 1: approximate IR frequency ranges of the four carbonate-ion modes (technique not stated on the page)",
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2025/cp/d5cp02197a",
+   "doi": "10.1039/D5CP02197A",
+   "license": "CC BY 3.0; only numbers quoted, with citation",
+   "kind": "secondary (review table)"
+  },
+  "lane-2007": {
+   "ref": "M. D. Lane, Mid-infrared emission spectroscopy of sulfate and sulfate-bearing minerals, Am. Mineral. 92, 1-18 (2007). EMISSION spectra of mineral powders: band positions can differ a little from absorption spectra. Aqueous-ion values are the paper's quotation of Nakamoto (1986)",
+   "url": "https://doi.org/10.2138/am.2007.2170",
+   "doi": "10.2138/am.2007.2170",
+   "license": "journal article (licence not seen); band positions only, with citation",
+   "kind": "primary (emission) / secondary (aqueous ion)"
+  },
+  "riaz-2025": {
+   "ref": "A. A. Riaz, C. Kalha, M. Basso, M. Furedi, A. Regoutz, The influence of stabiliser concentration on the formation of In2O3 thin films, J. Mater. Chem. C 13, 177-184 (2025); ATR-FTIR of 0.1 M In(NO3)3 in 2-methoxyethanol with MEA stabiliser; assignments in ESI Table S1",
+   "url": "https://doi.org/10.1039/d4tc03116d",
+   "doi": "10.1039/d4tc03116d",
+   "license": "CC BY 3.0; only numbers and assignments quoted, with citation",
+   "kind": "primary"
+  },
+  "sharma-sno2": {
+   "ref": "K. K. Sharma, Rohit, S. Machinao, R. Karuppannan, (111) Facet-engineered SnO2 as Electron Transport Layer for Efficient and Stable Triple-Cation Perovskite Solar Cells, arXiv:2502.15327 (preprint; year and licence not shown on the page). Fig. 1c: FTIR of the powder from a SnCl4.5H2O precursor; assignments as stated by the authors",
+   "url": "https://arxiv.org/abs/2502.15327",
+   "doi": "10.48550/arXiv.2502.15327",
+   "license": "arXiv preprint; band positions only, with citation",
+   "kind": "primary (preprint)"
   }
  }
 }

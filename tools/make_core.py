@@ -32,7 +32,13 @@ SOURCES = {
  "valdez-inno3": dict(ref="M. Valdez, C. R. Allen, M. A. Patel, J. Roy, K. Tan, R. Addou, H. E. Katz, J. W. P. Hsu, Evolution of Acetylacetone from Solution to Film in Indium Nitrate Combustion Sol-Gel, Inorg. Chem. 65(23), 12863-12874 (2026); positions as printed in Secs. 3.2-3.4 (ATR and transmission FTIR; In(NO3)3, AcAcH, NH4OH in 2-methoxyethanol)", url="https://pmc.ncbi.nlm.nih.gov/articles/PMC13273810/", doi="10.1021/acs.inorgchem.6c00711", license="CC-BY-NC-ND 4.0; only band positions and the authors' assignments are quoted, with citation; no text or figures copied", kind="primary"),
  "wiki-ir-corr": dict(ref="Wikipedia, Infrared spectroscopy correlation table (retrieved 2026-12-18). Methyl rows read directly from the page text; the other ranges are as summarised from the page by the fetch tool, so they are rough. The page itself cites G. Socrates, Infrared and Raman Characteristic Group Frequencies (2004), P. Larkin (2011) and K. Nakamoto (2009). Check any value you rely on against the page or those books", url="https://en.wikipedia.org/wiki/Infrared_spectroscopy_correlation_table", doi="", license="Wikipedia text is generally CC BY-SA 4.0; the fetch did not show a licence line, so confirm before redistributing. Only numeric ranges are used, with citation", kind="secondary"),
  "wiki-mh": dict(ref="Wikipedia, Transition metal hydride, Spectroscopy section: terminal metal hydrides show nu(M-H) in the range 2200 to 1500 cm-1, intensity variable (retrieved 2026-12-18)", url="https://en.wikipedia.org/wiki/Transition_metal_hydride", doi="", license="Wikipedia text is generally CC BY-SA 4.0; confirm before redistributing. Only a numeric range is used, with citation", kind="secondary"),
+ "tkachenko-2022": dict(ref="Y. Tkachenko, P. Niedzielski, FTIR as a Method for Qualitative Assessment of Solid Samples in Geochemical Research: A Review, Molecules 27(24), 8846 (2022), Table 2 (wavenumbers compiled from many studies of soils, ores and minerals; the fetch tool summarised the table, so check a value against the paper before relying on it)", url="https://pmc.ncbi.nlm.nih.gov/articles/PMC9780788", doi="10.3390/molecules27248846", license="CC BY 4.0; only numbers and assignments quoted, with citation", kind="secondary (review table)"),
+ "elgayyar-2025": dict(ref="T. Elgayyar, F. Azzolina-Jury, F. Thibault-Starzyk, Infrared spectroscopy at the surface of carbonates, Phys. Chem. Chem. Phys. (2025), Table 1: approximate IR frequency ranges of the four carbonate-ion modes (technique not stated on the page)", url="https://pubs.rsc.org/en/content/articlehtml/2025/cp/d5cp02197a", doi="10.1039/D5CP02197A", license="CC BY 3.0; only numbers quoted, with citation", kind="secondary (review table)"),
+ "lane-2007": dict(ref="M. D. Lane, Mid-infrared emission spectroscopy of sulfate and sulfate-bearing minerals, Am. Mineral. 92, 1-18 (2007). EMISSION spectra of mineral powders: band positions can differ a little from absorption spectra. Aqueous-ion values are the paper's quotation of Nakamoto (1986)", url="https://doi.org/10.2138/am.2007.2170", doi="10.2138/am.2007.2170", license="journal article (licence not seen); band positions only, with citation", kind="primary (emission) / secondary (aqueous ion)"),
+ "riaz-2025": dict(ref="A. A. Riaz, C. Kalha, M. Basso, M. Furedi, A. Regoutz, The influence of stabiliser concentration on the formation of In2O3 thin films, J. Mater. Chem. C 13, 177-184 (2025); ATR-FTIR of 0.1 M In(NO3)3 in 2-methoxyethanol with MEA stabiliser; assignments in ESI Table S1", url="https://doi.org/10.1039/d4tc03116d", doi="10.1039/d4tc03116d", license="CC BY 3.0; only numbers and assignments quoted, with citation", kind="primary"),
+ "sharma-sno2": dict(ref="K. K. Sharma, Rohit, S. Machinao, R. Karuppannan, (111) Facet-engineered SnO2 as Electron Transport Layer for Efficient and Stable Triple-Cation Perovskite Solar Cells, arXiv:2502.15327 (preprint; year and licence not shown on the page). Fig. 1c: FTIR of the powder from a SnCl4.5H2O precursor; assignments as stated by the authors", url="https://arxiv.org/abs/2502.15327", doi="10.48550/arXiv.2502.15327", license="arXiv preprint; band positions only, with citation", kind="primary (preprint)"),
 }
+
 
 E = []   # entries
 def add(species, name, formula, elements, bond, vib, mode, ph, src, loc, label, conf, *,
@@ -212,6 +218,74 @@ g("nh-ammonium", "N-H ammonium", ["N", "H"], "N-H", "stretch", "ν(N-H) ammonium
 g("co-single", "C-O single bond (alcohols, ethers, esters, acids)", ["C", "O"], "C-O", "stretch", "ν(C-O)", "C-O generally about 1000-1300 (as summarised)", lo=1000, hi=1300)
 g("cn-nitrile", "C≡N nitrile", ["C", "N"], "C≡N", "stretch", "ν(C≡N)", "nitriles near 2230-2250 (as summarised)", lo=2230, hi=2250)
 g("mh-terminal", "M-H terminal metal hydride", ["H", "M"], "M-H", "stretch", "ν(M-H) terminal", "terminal metal hydrides 2200 to 1500, intensity variable", lo=1500, hi=2200, src="wiki-mh", notes="Position depends on the metal's electronegativity.")
+
+
+# ---------------- v5.9 literature round: carbonates, sulfates, phosphates, silicates, Fe oxides, In and Sn species ----------------
+# Mineral and ion patterns are stored as "grp-" species: used only to NAME uploaded peaks, never drawn,
+# because not every band of each mineral was read (e.g. no calcite nu3 value was read), so a drawn spectrum would mislead.
+def m(sid, name, el, bond, vib, mode, src, loc, *, c=None, lo=None, hi=None, ph="solid", ia="yes", lab="measured", conf="medium", broad=False, notes=""):
+    add("grp-" + sid, name, "", el, bond, vib, mode, ph, src, loc, lab, conf, c=c, lo=lo, hi=hi, wcls="broad" if broad else None,
+        plot=False, active=ia, notes=notes)
+
+# carbonate ion, generic ranges (Elgayyar 2025, Table 1)
+for md, vb, lo_, hi_, ia_ in [("ν1", "sym_stretch", 1070, 1090, "unknown"), ("ν2", "bend", 850, 880, "yes"), ("ν3", "asym_stretch", 1400, 1500, "yes"), ("ν4", "bend", 700, 750, "yes")]:
+    m("carbonate-" + md, "Carbonate ion CO3 2- (generic range)", ["C", "O"], "C-O", vb, md + " carbonate", "elgayyar-2025", "Table 1, carbonate ion modes",
+      lo=lo_, hi=hi_, ph="unknown", ia=ia_, lab="estimated", notes="Approximate ranges for carbonate minerals in general. nu1 is IR-weak or inactive in the free ion and only weakly seen in solids." if md == "ν1" else "Approximate range for carbonate minerals in general.")
+m("calcite", "Calcite CaCO3 (pattern)", ["Ca", "C", "O"], "C-O", "bend", "ν2 875", "tkachenko-2022", "Table 2, calcite: 875 (CO3 band)", c=875)
+m("calcite", "Calcite CaCO3 (pattern)", ["Ca", "C", "O"], "C-O", "bend", "ν4 712", "tkachenko-2022", "Table 2, calcite: 712 (CO3 band)", c=712)
+m("dolomite", "Dolomite CaMg(CO3)2 (pattern)", ["Ca", "Mg", "C", "O"], "C-O", "bend", "ν2 880", "tkachenko-2022", "Table 2, dolomite: 880 (CO3 band)", c=880)
+m("dolomite", "Dolomite CaMg(CO3)2 (pattern)", ["Ca", "Mg", "C", "O"], "C-O", "bend", "ν4 730", "tkachenko-2022", "Table 2, dolomite: 730 (CO3 band)", c=730)
+
+# sulfate ion in water (Lane 2007 Introduction, quoting Nakamoto 1986). Td ion: only nu3 and nu4 are IR-active.
+for md, vb, cc, ia_ in [("ν3", "asym_stretch", 1105, "yes"), ("ν4", "bend", 611, "yes"), ("ν1", "sym_stretch", 983, "no"), ("ν2", "bend", 450, "no")]:
+    add("so4-aq", "Sulfate ion in water", "SO4 2-", ["S", "O"], "S-O", vb, md, "solution", "lane-2007", "Introduction: aqueous sulfate ~1105 (ν3), ~983 (ν1), ~611 (ν4), ~450 (ν2); only ν3 and ν4 IR-active", "measured", "medium",
+        c=cc, active=ia_, plot=(ia_ == "yes"), coord="free tetrahedral ion in water", cond="value quoted by Lane from Nakamoto (1986), not measured by us", cls="strong" if md == "ν3" else "unknown",
+        notes="Td symmetry: nu1 and nu2 are Raman-only. In solids (see the sulfate minerals) the symmetry drops and nu1 appears." if ia_ == "no" else "")
+# sulfate minerals (Lane 2007, emission spectra). Shoulders and 'subtle' bands were not entered.
+SM = {
+ "gypsum": ("Gypsum CaSO4.2H2O (pattern)", ["Ca", "S", "O", "H"], "Fig. 3 / Table 2", [("ν3", 1155), ("ν1", 1010), ("ν4", 676), ("ν4", 604)]),
+ "anhydrite": ("Anhydrite CaSO4 (pattern)", ["Ca", "S", "O"], "Fig. 1 section", [("ν3", 1200), ("ν3", 1158), ("ν4", 687), ("ν4", 619), ("ν4", 596)]),
+ "barite": ("Barite BaSO4 (pattern)", ["Ba", "S", "O"], "Fig. 1 section", [("ν3", 1220), ("ν3", 1128), ("ν1", 981), ("ν4", 641), ("ν4", 611), ("ν2", 487), ("ν2", 464)]),
+ "celestine": ("Celestine SrSO4 (pattern)", ["Sr", "S", "O"], "Fig. 1 section", [("ν3", 1238), ("ν3", 1138), ("ν1", 991), ("ν4", 648), ("ν4", 614), ("ν2", 471)]),
+ "alunite": ("Alunite KAl3(SO4)2(OH)6 (pattern)", ["K", "Al", "S", "O", "H"], "Fig. 2 section", [("ν3", 1266), ("ν3", 1115), ("ν1", 1027), ("ν4", 692), ("ν4", 630), ("ν2", 430)]),
+ "jarosite": ("Jarosite KFe3(SO4)2(OH)6 (pattern)", ["K", "Fe", "S", "O", "H"], "Fig. 2 section", [("ν3", 1220), ("ν3", 1112), ("ν1", 1006), ("ν4", 635), ("ν2", 445)]),
+}
+VB = {"ν1": "sym_stretch", "ν2": "bend", "ν3": "asym_stretch", "ν4": "bend"}
+for k, (nm_, el_, loc_, bands) in SM.items():
+    for md, cc in bands:
+        m(k, nm_, el_, "S-O", VB[md], "%s %d" % (md, cc), "lane-2007", "%s: %s at %d (emission spectrum)" % (loc_, md, cc), c=cc,
+          notes="From an EMISSION spectrum of a mineral powder (Lane 2007); absorption positions may differ slightly.")
+
+# phosphates, silicates, iron oxides (Tkachenko and Niedzielski 2022, Table 2: values compiled from soils, ores and minerals)
+T = "tkachenko-2022"
+m("phosphate-nu", "Phosphate P-O (phosphate rocks)", ["P", "O"], "P-O", "asym_stretch", "ν(P-O)", T, "Table 2, phosphate rocks: 1182-1005 (ν P-O)", lo=1005, hi=1182, broad=True)
+m("phosphate-b1", "Phosphate O-P-O bend (phosphate rocks)", ["P", "O"], "O-P-O", "bend", "δ(O-P-O) sym", T, "Table 2, phosphate rocks: 634-539 (δ O-P-O)", lo=539, hi=634)
+m("phosphate-b2", "Phosphate O-P-O bend (phosphate rocks)", ["P", "O"], "O-P-O", "bend", "δ(O-P-O) asym", T, "Table 2, phosphate rocks: 516-451 (δ O-P-O)", lo=451, hi=516)
+m("kaolinite", "Kaolinite or dickite Si-O", ["Al", "Si", "O"], "Si-O", "stretch", "ν(Si-O)", T, "Table 2: kaolinite/dickite 1120-1000 (ν Si-O)", lo=1000, hi=1120, broad=True)
+m("chrysotile", "Chrysotile Si-O", ["Mg", "Si", "O"], "Si-O", "stretch", "ν(Si-O)", T, "Table 2: chrysotile 960 (main ν Si-O)", c=960)
+m("montmorillonite", "Montmorillonite Si-O", ["Al", "Si", "O"], "Si-O", "stretch", "ν(Si-O)", T, "Table 2: montmorillonite 1030 (ν Si-O)", c=1030)
+m("goethite", "Goethite FeOOH", ["Fe", "O", "H"], "O-H", "stretch", "ν(OH) 3416", T, "Table 2, goethite (iron ore): 3416 (ν a-OH)", c=3416, broad=True)
+m("goethite", "Goethite FeOOH", ["Fe", "O", "H"], "O-H", "stretch", "ν(OH) 3133", T, "Table 2, goethite (iron ore): 3133 (ν a-OH)", c=3133, broad=True)
+m("goethite", "Goethite FeOOH", ["Fe", "O", "H"], "O-H", "bend", "δ(OH) 892", T, "Table 2, goethite (iron ore): 892 (δ b-OH)", c=892)
+m("goethite", "Goethite FeOOH", ["Fe", "O", "H"], "O-H", "bend", "δ(OH) 795", T, "Table 2, goethite (iron ore): 795 (δ b-OH)", c=795)
+m("hematite", "Hematite Fe2O3", ["Fe", "O"], "Fe-O", "lattice", "ν(Fe-O) 471", T, "Table 2, hematite (iron ore): 471", c=471)
+m("hematite", "Hematite Fe2O3", ["Fe", "O"], "Fe-O", "lattice", "ν(Fe-O) 540-545", T, "Table 2, hematite (iron ore): 540 or 545", lo=540, hi=545)
+
+# In(OH)3 forming in an indium nitrate sol (Riaz et al. 2025; ESI Table S1 read from the supplementary PDF text)
+RZ = "riaz-2025"
+n_, f_, e_ = "In(OH)3 forming in In(NO3)3 / 2-methoxyethanol sol", "In(OH)3", ["In", "O", "H"]
+for md, vb, bd, cc, loc_ in [("ν(OH) 3226", "stretch", "O-H", 3226, "ESI Table S1: 3226 O-H (In(OH)3)"), ("δ(OH) 1647", "bend", "O-H", 1647, "ESI Table S1: 1647 O-H (In(OH)3)"), ("ν(In-O) 414", "lattice", "In-O", 414, "ESI Table S1: 414 In-O (In(OH)3/In2O3)")]:
+    add("inoh3-sol", n_, f_, e_, bd, vb, md, "solution", RZ, loc_, "measured", "medium", c=cc, coord="In(OH)3 forming by hydrolysis (authors); In-O and In-OH are hard to tell apart", cond="ATR of 0.1 M In(NO3)3.3H2O in 2-MOE, 0 to 24 h, solvent subtracted",
+        notes="The same paper's nitrate bands (1516 and 1296 in ESI Table S1) agree with the 1515 and 1293 already entered from Valdez et al.; not duplicated here.")
+
+# SnO2 precursor powder (Sharma et al., arXiv:2502.15327, Fig. 1c)
+SN = "sharma-sno2"
+n_, f_, e_ = "Tin oxide precursor powder (from SnCl4.5H2O in water)", "SnOx(OH)y", ["Sn", "O", "H"]
+for md, vb, bd, cc, loc_ in [("ν(Sn-O) 490", "stretch", "Sn-O", 490, "Fig. 1c: 490 Sn-O stretching"), ("δ(O-Sn-O) 606", "bend", "O-Sn-O", 606, "Fig. 1c: 606 O-Sn-O bending"),
+                             ("ν(Sn-O) 924", "stretch", "Sn-O", 924, "Fig. 1c: 924 Sn-O stretching (authors' assignment)"), ("ν(Sn-OH) 1102", "stretch", "Sn-OH", 1102, "Fig. 1c: 1102 Sn-OH stretching (authors' assignment)"),
+                             ("δ(H-O-H) 1612", "bend", "H-O-H", 1612, "Fig. 1c: 1612 H-O-H bending"), ("ν(O-H) 3358", "stretch", "O-H", 3358, "Fig. 1c: 3358 O-H stretching (water)")]:
+    add("snox-precursor", n_, f_, e_, bd, vb, md, "solid", SN, loc_, "measured", "low", c=cc, coord="hydrous tin(IV) oxide precursor, not crystalline SnO2",
+        cond="powder dried from the precursor sol; assignments as stated by the authors, who cite earlier papers", notes="Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air).")
 
 json.dump(dict(version=1, generated_by="tools/make_core.py", peaks=E), open(os.path.join(OUT, "core.json"), "w"), indent=1, ensure_ascii=False)
 json.dump(dict(version=1, sources=SOURCES), open(os.path.join(OUT, "sources.json"), "w"), indent=1, ensure_ascii=False)
