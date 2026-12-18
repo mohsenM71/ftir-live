@@ -161,6 +161,20 @@
    "doi": "10.1021/acs.inorgchem.6c00711",
    "license": "CC-BY-NC-ND 4.0; only band positions and the authors' assignments are quoted, with citation; no text or figures copied",
    "kind": "primary"
+  },
+  "wiki-ir-corr": {
+   "ref": "Wikipedia, Infrared spectroscopy correlation table (retrieved 2026-12-18). Methyl rows read directly from the page text; the other ranges are as summarised from the page by the fetch tool, so they are rough. The page itself cites G. Socrates, Infrared and Raman Characteristic Group Frequencies (2004), P. Larkin (2011) and K. Nakamoto (2009). Check any value you rely on against the page or those books",
+   "url": "https://en.wikipedia.org/wiki/Infrared_spectroscopy_correlation_table",
+   "doi": "",
+   "license": "Wikipedia text is generally CC BY-SA 4.0; the fetch did not show a licence line, so confirm before redistributing. Only numeric ranges are used, with citation",
+   "kind": "secondary"
+  },
+  "wiki-mh": {
+   "ref": "Wikipedia, Transition metal hydride, Spectroscopy section: terminal metal hydrides show nu(M-H) in the range 2200 to 1500 cm-1, intensity variable (retrieved 2026-12-18)",
+   "url": "https://en.wikipedia.org/wiki/Transition_metal_hydride",
+   "doi": "",
+   "license": "Wikipedia text is generally CC BY-SA 4.0; confirm before redistributing. Only a numeric range is used, with citation",
+   "kind": "secondary"
   }
  }
 }

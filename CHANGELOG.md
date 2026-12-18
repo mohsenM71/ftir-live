@@ -91,3 +91,7 @@
 - The In-bound acac species now lists In as an element, and the lanthanide acac species lists Ln, so they no longer match when you picked Sn.
 - "At the cursor" shows the list of found peaks with their nearest database entry as soon as a spectrum is loaded, before you move the pointer. Plot labels carry a hover tooltip with the same details.
 - No data was added for Sn(acac)2: I found no readable source with Sn(II) acetylacetonate band positions.
+
+## v5.8
+- General functional-group ranges (C-H alkyl, methyl, vinyl/aromatic, alkynyl, aldehyde; C=C; C≡C; C=O; O-H free, H-bonded, acid; N-H amine, ammonium; C-O; C≡N; terminal M-H): 22 entries from the Wikipedia "Infrared spectroscopy correlation table" and "Transition metal hydride" pages, labelled "estimated", confidence low. Methyl values were read from the page text; the other ranges come from a fetch-tool summary of the page, so they are rough. They are used only to suggest assignments (up to 3 per peak, always after specific database entries) and never drawn in the simulation. They are limited by the elements you picked (M-H only appears in "every species" mode).
+- Plot labels from group ranges read "group: ...".

@@ -30,6 +30,8 @@ SOURCES = {
  "sno2-sers": dict(ref="Surface-enhanced Raman scattering of SnO2 bulk material and colloidal solutions (mode counts, Raman modes 478, 633, 776 cm-1)", url="https://arxiv.org/pdf/1112.1813", doi=None, license="arXiv preprint; values only", kind="primary"),
  "me2-zhou": dict(ref="X. Zhou et al., Vibrational spectroscopy of neutral and cationic 2-Methoxyethanol, J. Mol. Struct. 1294, 136389 (2023), Fig. 3", url="https://doi.org/10.1016/j.molstruc.2023.136389", doi="10.1016/j.molstruc.2023.136389", license="journal article; values only", kind="primary"),
  "valdez-inno3": dict(ref="M. Valdez, C. R. Allen, M. A. Patel, J. Roy, K. Tan, R. Addou, H. E. Katz, J. W. P. Hsu, Evolution of Acetylacetone from Solution to Film in Indium Nitrate Combustion Sol-Gel, Inorg. Chem. 65(23), 12863-12874 (2026); positions as printed in Secs. 3.2-3.4 (ATR and transmission FTIR; In(NO3)3, AcAcH, NH4OH in 2-methoxyethanol)", url="https://pmc.ncbi.nlm.nih.gov/articles/PMC13273810/", doi="10.1021/acs.inorgchem.6c00711", license="CC-BY-NC-ND 4.0; only band positions and the authors' assignments are quoted, with citation; no text or figures copied", kind="primary"),
+ "wiki-ir-corr": dict(ref="Wikipedia, Infrared spectroscopy correlation table (retrieved 2026-12-18). Methyl rows read directly from the page text; the other ranges are as summarised from the page by the fetch tool, so they are rough. The page itself cites G. Socrates, Infrared and Raman Characteristic Group Frequencies (2004), P. Larkin (2011) and K. Nakamoto (2009). Check any value you rely on against the page or those books", url="https://en.wikipedia.org/wiki/Infrared_spectroscopy_correlation_table", doi="", license="Wikipedia text is generally CC BY-SA 4.0; the fetch did not show a licence line, so confirm before redistributing. Only numeric ranges are used, with citation", kind="secondary"),
+ "wiki-mh": dict(ref="Wikipedia, Transition metal hydride, Spectroscopy section: terminal metal hydrides show nu(M-H) in the range 2200 to 1500 cm-1, intensity variable (retrieved 2026-12-18)", url="https://en.wikipedia.org/wiki/Transition_metal_hydride", doi="", license="Wikipedia text is generally CC BY-SA 4.0; confirm before redistributing. Only a numeric range is used, with citation", kind="secondary"),
 }
 
 E = []   # entries
@@ -180,6 +182,36 @@ n_, f_, e_ = "Free acetylacetone (AcAcH) in 2-methoxyethanol", "C5H8O2", ["C", "
 vadd("acach-2moe", n_, f_, e_, "C=O", "stretch", "ν(CO) keto 1726", "solution", "Sec. 3.2, Fig. 2b: 1726", 1726, "free, not bound to In", "solution in 2-MOE")
 vadd("acach-2moe", n_, f_, e_, "C=O", "stretch", "ν(CO) keto 1704", "solution", "Sec. 3.2, Fig. 2b: 1704", 1704, "free, not bound to In", "solution in 2-MOE")
 vadd("acach-2moe", n_, f_, e_, "C=O / C=C", "stretch", "ν(CO/CC) enol 1617", "solution", "Sec. 3.2, Fig. 2b: 1617", 1617, "free, not bound to In", "solution in 2-MOE")
+
+
+# ---------------- general functional-group ranges (not species: used only for identifying peaks) ----------------
+G = "wiki-ir-corr"
+def g(sid, name, el, bond, vib, mode, loc, *, c=None, lo=None, hi=None, broad=False, notes="", src=G):
+    add("grp-" + sid, "General range: " + name, "", el, bond, vib, mode, "unknown", src, loc, "estimated", "low", c=c, lo=lo, hi=hi,
+        wcls="broad" if broad else None, plot=False,
+        notes=("Empirical correlation range for the group in many compounds, not a measurement of one substance. " + notes).strip())
+g("ch-alkyl", "C-H alkyl", ["C", "H"], "C-H", "stretch", "ν(C-H) alkyl", "alkyl stretches near 2850-2960 (as summarised)", lo=2850, hi=2960)
+g("ch-methyl", "C-H methyl", ["C", "H"], "C-H", "stretch", "ν(C-H) methyl", "table row: methyl 2870, medium to strong", c=2870)
+g("ch-methyl", "C-H methyl", ["C", "H"], "C-H", "bend", "δ(C-H) methyl", "table row: methyl 1380, weak", c=1380, notes="Overlaps free nitrate (~1380) and acac CH3 bends.")
+g("ch-unsat", "C-H vinyl or aromatic", ["C", "H"], "C-H", "stretch", "ν(C-H) =C-H", "vinyl and aromatic C-H around 3000-3100 (as summarised)", lo=3000, hi=3100)
+g("ch-alkynyl", "C-H alkynyl", ["C", "H"], "C-H", "stretch", "ν(≡C-H)", "alkynyl C-H near 3300 (as summarised)", c=3300)
+g("ch-aldehyde", "C-H aldehyde", ["C", "H"], "C-H", "stretch", "ν(C-H) aldehyde, 2820", "aldehyde C-H near 2720 and 2820 (as summarised)", c=2820)
+g("ch-aldehyde", "C-H aldehyde", ["C", "H"], "C-H", "stretch", "ν(C-H) aldehyde, 2720", "aldehyde C-H near 2720 and 2820 (as summarised)", c=2720)
+g("cc-alkene", "C=C alkene", ["C"], "C=C", "stretch", "ν(C=C) alkene", "isolated alkenes around 1640-1680 (as summarised)", lo=1640, hi=1680)
+g("cc-arom", "aromatic ring C=C", ["C"], "C=C", "stretch", "ν(C=C) aromatic ring", "aromatic ring bands roughly 1450-1600 (as summarised)", lo=1450, hi=1600)
+g("cc-alkyne", "C≡C terminal alkyne", ["C"], "C≡C", "stretch", "ν(C≡C)", "terminal alkynes near 2100-2140 (as summarised)", lo=2100, hi=2140)
+g("co-carbonyl", "C=O carbonyl", ["C", "O"], "C=O", "stretch", "ν(C=O) general", "most carbonyls about 1650-1820 (as summarised)", lo=1650, hi=1820)
+g("co-ketone", "C=O ketone or aldehyde", ["C", "O"], "C=O", "stretch", "ν(C=O) ketone/aldehyde", "ketones and aldehydes typically near 1685-1775 (as summarised)", lo=1685, hi=1775)
+g("co-ester", "C=O ester", ["C", "O"], "C=O", "stretch", "ν(C=O) ester", "esters near 1735 (as summarised)", c=1735)
+g("oh-free", "O-H free (alcohol or phenol)", ["O", "H"], "O-H", "stretch", "ν(O-H) free", "free alcohols and phenols near 3610-3670 (as summarised)", lo=3610, hi=3670)
+g("oh-hbond", "O-H hydrogen-bonded", ["O", "H"], "O-H", "stretch", "ν(O-H) H-bonded", "hydrogen-bonded alcohols and phenols 3200-3400 (as summarised)", lo=3200, hi=3400, broad=True)
+g("oh-acid", "O-H carboxylic acid", ["O", "H"], "O-H", "stretch", "ν(O-H) carboxylic acid", "carboxylic acids broad near 3000 (as summarised)", c=3000, broad=True)
+g("nh-amine", "N-H primary amine stretch", ["N", "H"], "N-H", "stretch", "ν(N-H) primary amine", "primary amines two bands 3400-3500 (as summarised)", lo=3400, hi=3500)
+g("nh-amine", "N-H primary amine bend", ["N", "H"], "N-H", "bend", "δ(N-H) primary amine", "primary amines 1560-1640 (as summarised)", lo=1560, hi=1640)
+g("nh-ammonium", "N-H ammonium", ["N", "H"], "N-H", "stretch", "ν(N-H) ammonium", "ammonium ions broad 2400-3200 (as summarised)", lo=2400, hi=3200, broad=True)
+g("co-single", "C-O single bond (alcohols, ethers, esters, acids)", ["C", "O"], "C-O", "stretch", "ν(C-O)", "C-O generally about 1000-1300 (as summarised)", lo=1000, hi=1300)
+g("cn-nitrile", "C≡N nitrile", ["C", "N"], "C≡N", "stretch", "ν(C≡N)", "nitriles near 2230-2250 (as summarised)", lo=2230, hi=2250)
+g("mh-terminal", "M-H terminal metal hydride", ["H", "M"], "M-H", "stretch", "ν(M-H) terminal", "terminal metal hydrides 2200 to 1500, intensity variable", lo=1500, hi=2200, src="wiki-mh", notes="Position depends on the metal's electronegativity.")
 
 json.dump(dict(version=1, generated_by="tools/make_core.py", peaks=E), open(os.path.join(OUT, "core.json"), "w"), indent=1, ensure_ascii=False)
 json.dump(dict(version=1, sources=SOURCES), open(os.path.join(OUT, "sources.json"), "w"), indent=1, ensure_ascii=False)

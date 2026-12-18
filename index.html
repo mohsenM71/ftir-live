@@ -320,7 +320,7 @@ async function load(){
  }catch(e){document.body.insertAdjacentHTML("afterbegin",`<div class="banner" style="margin:12px">${esc(e.message)}</div>`);return}
  const m=new Map();
  for(const p of DB){if(!m.has(p.species))m.set(p.species,{id:p.species,name:p.name,formula:p.formula,elements:new Set(),phase:p.phase,coordination:p.coordination,peaks:[]});const s=m.get(p.species);p.elements.forEach(e=>s.elements.add(e));s.peaks.push(p)}
- SPECIES=[...m.values()];SPECIES.forEach((s,i)=>{s.color=COLORS[i%COLORS.length];s.elements=[...s.elements];SP[s.id]=s;state[s.id]={on:false,amt:1}});
+ SPECIES=[...m.values()];SPECIES.forEach((s,i)=>{s.color=COLORS[i%COLORS.length];s.elements=[...s.elements];s.group=s.id.startsWith("grp-");SP[s.id]=s;state[s.id]={on:false,amt:1}});
  const nAct=DB.filter(p=>p.ir_active==="yes").length;
  $("#covsummary").textContent=`${DB.length} entries for ${SPECIES.length} species (${nAct} IR-active, ${DB.length-nAct} listed but not drawn), from ${Object.keys(SRC).length} cited sources.`;
  $("#covsummary").textContent+=OPT?` Optical constants: ${OPT.materials.length} pages.`:"";
@@ -340,7 +340,7 @@ function buildPT(){
  pt.onclick=e=>{const b=e.target.closest(".el[data-e]");if(!b||b.classList.contains("nodata"))return;const el=b.dataset.e;chosen.has(el)?chosen.delete(el):chosen.add(el);showAll=false;syncPT();autoOn();renderAll()};
 }
 function syncPT(){$$(".el[data-e]").forEach(b=>b.setAttribute("aria-pressed",chosen.has(b.dataset.e)))}
-function available(){return showAll||!chosen.size?SPECIES:SPECIES.filter(s=>s.elements.every(e=>chosen.has(e)))}
+function available(){return (showAll||!chosen.size?SPECIES:SPECIES.filter(s=>s.elements.every(e=>chosen.has(e)))).filter(s=>!s.group)}
 function autoOn(){ // switch on one phase variant per formula, never two phases of the same formula by default
  const av=available(),by={};
  av.forEach(s=>(by[s.formula]??=[]).push(s));
@@ -443,7 +443,7 @@ if(U.ref){const wn=USGS.wavenumber,ys=U.ref.y,pts=[];let mn=Infinity,mx=-Infinit
  // peaks found in the user's spectrum
  if(md.length&&U.opt.show&&U.opt.plbl&&U.peaks.length){const pmax=Math.max(...U.peaks.map(q=>q.A));U.peaks.forEach(pk=>{if(pk.x<lo||pk.x>hi||pk.A<U.opt.lblmin*pmax)return;
   const y=ypix(toY(Math.max(pk.A,-1e9))),x=xpix(pk.x),m=U.opt.passign?matchPeak(pk.x)[0]:null,om=m?otherMetals(m.sp):[];
-  let txt=String(Math.round(pk.x));if(m)txt+=" · "+(om.length?"(?) ":"")+((m.sp.formula&&m.sp.formula.length<=10?m.sp.formula:m.sp.name.split(" (")[0])+" "+(m.p.vibration||"").replace("_"," ")).trim()+(om.length?" ["+om.join(",")+"]":"");
+  let txt=String(Math.round(pk.x));if(m)txt+=" · "+(om.length?"(?) ":"")+((m.sp.formula&&m.sp.formula.length<=10?m.sp.formula:m.sp.name.split(" (")[0].replace("General range: ","group: "))+" "+(m.p.vibration||"").replace("_"," ")).trim()+(om.length?" ["+om.join(",")+"]":"");
   const room=Math.floor((y-12-G.t)/5.8);if(room<6)return;if(txt.length>room)txt=txt.slice(0,room-1)+"…";
   o+=`<line x1="${x}" x2="${x}" y1="${y-3}" y2="${y-9}" stroke="${P.acc}" stroke-width="1.3"/><text transform="translate(${x+3.5} ${y-12}) rotate(-90)" font-size="10.5" fill="${P.acc}" stroke="${P.bg}" stroke-width="3" paint-order="stroke" ${FF}>${esc(txt)}<title>${esc(pk.x.toFixed(1)+" cm-1, height "+pk.A.toFixed(3)+(m?"; nearest database entry: "+m.sp.name+" "+(m.p.mode||"")+(om.length?" (measured for another metal: "+om.join(", ")+")":""):"; no database entry in range"))}</title></text>`})}
  // cursor
@@ -689,11 +689,11 @@ const NONMETAL=new Set("H B C N O F Si P S Cl Se Br I As Te".split(" "));
 function otherMetals(sp){return chosen.size?sp.elements.filter(e=>!NONMETAL.has(e)&&!chosen.has(e)):[]}
 function matchPool(){return U.opt.mmode==="all"||!chosen.size?SPECIES:SPECIES.filter(sp=>sp.elements.every(e=>chosen.has(e)))}
 function matchPeak(x){
- const out=[];matchPool().forEach(sp=>sp.peaks.forEach(p=>{if(p.ir_active!=="yes"||!p.plot)return;
+ const out=[];matchPool().forEach(sp=>sp.peaks.forEach(p=>{if(p.ir_active!=="yes"||(!p.plot&&!sp.group))return;
   const c=p.pos.center,lo=p.pos.min,hi=p.pos.max;let d;
   if(lo!=null&&hi!=null)d=x>=lo&&x<=hi?0:Math.min(Math.abs(x-lo),Math.abs(x-hi));else if(c!=null)d=Math.abs(x-c);else return;
   const tol=Math.max(12,pwidth(p)/2);if(d<=tol)out.push({d,p,sp})}));
- return out.sort((a,b)=>((state[a.sp.id]&&state[a.sp.id].on)?0:1)-((state[b.sp.id]&&state[b.sp.id].on)?0:1)||a.d-b.d).slice(0,6)}
+ out.sort((a,b)=>(a.sp.group?1:0)-(b.sp.group?1:0)||((state[a.sp.id]&&state[a.sp.id].on)?0:1)-((state[b.sp.id]&&state[b.sp.id].on)?0:1)||a.d-b.d);return out.filter(q=>!q.sp.group).slice(0,4).concat(out.filter(q=>q.sp.group).slice(0,3))}
 function renderUser(){
  const st=$("#ustat");
  if(!U.raw)st.textContent="No file loaded.";

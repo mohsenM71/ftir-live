@@ -3574,6 +3574,854 @@
    "label": "measured",
    "confidence": "medium",
    "notes": ""
+  },
+  {
+   "id": "grp-ch-alkyl-nu-c-h-alkyl",
+   "species": "grp-ch-alkyl",
+   "name": "General range: C-H alkyl",
+   "formula": "",
+   "elements": [
+    "C",
+    "H"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(C-H) alkyl",
+   "pos": {
+    "min": 2850,
+    "max": 2960
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "alkyl stretches near 2850-2960 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-ch-methyl-nu-c-h-methyl",
+   "species": "grp-ch-methyl",
+   "name": "General range: C-H methyl",
+   "formula": "",
+   "elements": [
+    "C",
+    "H"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(C-H) methyl",
+   "pos": {
+    "center": 2870
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "table row: methyl 2870, medium to strong"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-ch-methyl-d-c-h-methyl",
+   "species": "grp-ch-methyl",
+   "name": "General range: C-H methyl",
+   "formula": "",
+   "elements": [
+    "C",
+    "H"
+   ],
+   "bond": "C-H",
+   "vibration": "bend",
+   "mode": "δ(C-H) methyl",
+   "pos": {
+    "center": 1380
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "table row: methyl 1380, weak"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance. Overlaps free nitrate (~1380) and acac CH3 bends."
+  },
+  {
+   "id": "grp-ch-unsat-nu-c-h-c-h",
+   "species": "grp-ch-unsat",
+   "name": "General range: C-H vinyl or aromatic",
+   "formula": "",
+   "elements": [
+    "C",
+    "H"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(C-H) =C-H",
+   "pos": {
+    "min": 3000,
+    "max": 3100
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "vinyl and aromatic C-H around 3000-3100 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-ch-alkynyl-nu-c-h",
+   "species": "grp-ch-alkynyl",
+   "name": "General range: C-H alkynyl",
+   "formula": "",
+   "elements": [
+    "C",
+    "H"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(≡C-H)",
+   "pos": {
+    "center": 3300
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "alkynyl C-H near 3300 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-ch-aldehyde-nu-c-h-aldehyde-2820",
+   "species": "grp-ch-aldehyde",
+   "name": "General range: C-H aldehyde",
+   "formula": "",
+   "elements": [
+    "C",
+    "H"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(C-H) aldehyde, 2820",
+   "pos": {
+    "center": 2820
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "aldehyde C-H near 2720 and 2820 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-ch-aldehyde-nu-c-h-aldehyde-2720",
+   "species": "grp-ch-aldehyde",
+   "name": "General range: C-H aldehyde",
+   "formula": "",
+   "elements": [
+    "C",
+    "H"
+   ],
+   "bond": "C-H",
+   "vibration": "stretch",
+   "mode": "ν(C-H) aldehyde, 2720",
+   "pos": {
+    "center": 2720
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "aldehyde C-H near 2720 and 2820 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-cc-alkene-nu-c-c-alkene",
+   "species": "grp-cc-alkene",
+   "name": "General range: C=C alkene",
+   "formula": "",
+   "elements": [
+    "C"
+   ],
+   "bond": "C=C",
+   "vibration": "stretch",
+   "mode": "ν(C=C) alkene",
+   "pos": {
+    "min": 1640,
+    "max": 1680
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "isolated alkenes around 1640-1680 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-cc-arom-nu-c-c-aromatic-ring",
+   "species": "grp-cc-arom",
+   "name": "General range: aromatic ring C=C",
+   "formula": "",
+   "elements": [
+    "C"
+   ],
+   "bond": "C=C",
+   "vibration": "stretch",
+   "mode": "ν(C=C) aromatic ring",
+   "pos": {
+    "min": 1450,
+    "max": 1600
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "aromatic ring bands roughly 1450-1600 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-cc-alkyne-nu-c-c",
+   "species": "grp-cc-alkyne",
+   "name": "General range: C≡C terminal alkyne",
+   "formula": "",
+   "elements": [
+    "C"
+   ],
+   "bond": "C≡C",
+   "vibration": "stretch",
+   "mode": "ν(C≡C)",
+   "pos": {
+    "min": 2100,
+    "max": 2140
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "terminal alkynes near 2100-2140 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-co-carbonyl-nu-c-o-general",
+   "species": "grp-co-carbonyl",
+   "name": "General range: C=O carbonyl",
+   "formula": "",
+   "elements": [
+    "C",
+    "O"
+   ],
+   "bond": "C=O",
+   "vibration": "stretch",
+   "mode": "ν(C=O) general",
+   "pos": {
+    "min": 1650,
+    "max": 1820
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "most carbonyls about 1650-1820 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-co-ketone-nu-c-o-ketone-aldehyde",
+   "species": "grp-co-ketone",
+   "name": "General range: C=O ketone or aldehyde",
+   "formula": "",
+   "elements": [
+    "C",
+    "O"
+   ],
+   "bond": "C=O",
+   "vibration": "stretch",
+   "mode": "ν(C=O) ketone/aldehyde",
+   "pos": {
+    "min": 1685,
+    "max": 1775
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "ketones and aldehydes typically near 1685-1775 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-co-ester-nu-c-o-ester",
+   "species": "grp-co-ester",
+   "name": "General range: C=O ester",
+   "formula": "",
+   "elements": [
+    "C",
+    "O"
+   ],
+   "bond": "C=O",
+   "vibration": "stretch",
+   "mode": "ν(C=O) ester",
+   "pos": {
+    "center": 1735
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "esters near 1735 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-oh-free-nu-o-h-free",
+   "species": "grp-oh-free",
+   "name": "General range: O-H free (alcohol or phenol)",
+   "formula": "",
+   "elements": [
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(O-H) free",
+   "pos": {
+    "min": 3610,
+    "max": 3670
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "free alcohols and phenols near 3610-3670 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-oh-hbond-nu-o-h-h-bonded",
+   "species": "grp-oh-hbond",
+   "name": "General range: O-H hydrogen-bonded",
+   "formula": "",
+   "elements": [
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(O-H) H-bonded",
+   "pos": {
+    "min": 3200,
+    "max": 3400
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "hydrogen-bonded alcohols and phenols 3200-3400 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-oh-acid-nu-o-h-carboxylic-acid",
+   "species": "grp-oh-acid",
+   "name": "General range: O-H carboxylic acid",
+   "formula": "",
+   "elements": [
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(O-H) carboxylic acid",
+   "pos": {
+    "center": 3000
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "carboxylic acids broad near 3000 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-nh-amine-nu-n-h-primary-amine",
+   "species": "grp-nh-amine",
+   "name": "General range: N-H primary amine stretch",
+   "formula": "",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "stretch",
+   "mode": "ν(N-H) primary amine",
+   "pos": {
+    "min": 3400,
+    "max": 3500
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "primary amines two bands 3400-3500 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-nh-amine-d-n-h-primary-amine",
+   "species": "grp-nh-amine",
+   "name": "General range: N-H primary amine bend",
+   "formula": "",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "bend",
+   "mode": "δ(N-H) primary amine",
+   "pos": {
+    "min": 1560,
+    "max": 1640
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "primary amines 1560-1640 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-nh-ammonium-nu-n-h-ammonium",
+   "species": "grp-nh-ammonium",
+   "name": "General range: N-H ammonium",
+   "formula": "",
+   "elements": [
+    "N",
+    "H"
+   ],
+   "bond": "N-H",
+   "vibration": "stretch",
+   "mode": "ν(N-H) ammonium",
+   "pos": {
+    "min": 2400,
+    "max": 3200
+   },
+   "width": {
+    "fwhm": null,
+    "cls": "broad",
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "ammonium ions broad 2400-3200 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-co-single-nu-c-o",
+   "species": "grp-co-single",
+   "name": "General range: C-O single bond (alcohols, ethers, esters, acids)",
+   "formula": "",
+   "elements": [
+    "C",
+    "O"
+   ],
+   "bond": "C-O",
+   "vibration": "stretch",
+   "mode": "ν(C-O)",
+   "pos": {
+    "min": 1000,
+    "max": 1300
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "C-O generally about 1000-1300 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-cn-nitrile-nu-c-n",
+   "species": "grp-cn-nitrile",
+   "name": "General range: C≡N nitrile",
+   "formula": "",
+   "elements": [
+    "C",
+    "N"
+   ],
+   "bond": "C≡N",
+   "vibration": "stretch",
+   "mode": "ν(C≡N)",
+   "pos": {
+    "min": 2230,
+    "max": 2250
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-ir-corr",
+    "location": "nitriles near 2230-2250 (as summarised)"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance."
+  },
+  {
+   "id": "grp-mh-terminal-nu-m-h-terminal",
+   "species": "grp-mh-terminal",
+   "name": "General range: M-H terminal metal hydride",
+   "formula": "",
+   "elements": [
+    "H",
+    "M"
+   ],
+   "bond": "M-H",
+   "vibration": "stretch",
+   "mode": "ν(M-H) terminal",
+   "pos": {
+    "min": 1500,
+    "max": 2200
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": false,
+   "phase": "unknown",
+   "coordination": null,
+   "conditions": "",
+   "source": {
+    "key": "wiki-mh",
+    "location": "terminal metal hydrides 2200 to 1500, intensity variable"
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "notes": "Empirical correlation range for the group in many compounds, not a measurement of one substance. Position depends on the metal's electronegativity."
   }
  ]
 }
