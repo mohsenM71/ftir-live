@@ -210,6 +210,13 @@
    "doi": "10.48550/arXiv.2502.15327",
    "license": "arXiv preprint; band positions only, with citation",
    "kind": "primary (preprint)"
+  },
+  "bousquet-in2o3": {
+   "ref": "Bousquet et al., Computational study of indium oxide photoelectrodes, arXiv:2503.07795 (preprint; year not shown on the page). Sec. 3.1.1: measured O-H stretch bands of (001) In2O3 nanocubes quoted in the text (spectrum itself is in the SI); the authors call agreement with their calculation only qualitative",
+   "url": "https://arxiv.org/abs/2503.07795",
+   "doi": "",
+   "license": "arXiv preprint; licence line not seen; band positions only, with citation",
+   "kind": "primary (preprint)"
   }
  }
 }

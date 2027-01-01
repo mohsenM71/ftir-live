@@ -7020,6 +7020,123 @@
    "label": "measured",
    "confidence": "low",
    "notes": "Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air)."
+  },
+  {
+   "id": "in2o3-surfoh-nu-oh-3228",
+   "species": "in2o3-surfoh",
+   "name": "Surface hydroxyls on In2O3 (001) nanocubes",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH) 3228",
+   "pos": {
+    "center": 3228
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydroxylated In2O3 (001) surface",
+   "conditions": "nanocubes; spectrum in the paper's SI, only the positions quoted in the text are used",
+   "source": {
+    "key": "bousquet-in2o3",
+    "location": "Sec. 3.1.1 text: 3228 (broad), twin peaks 3650 and 3675"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint. Authors' calculated (SCAN, AIMD) O-H peaks near 3300, 3600 and 3700 are not entered."
+  },
+  {
+   "id": "in2o3-surfoh-nu-oh-3650",
+   "species": "in2o3-surfoh",
+   "name": "Surface hydroxyls on In2O3 (001) nanocubes",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH) 3650",
+   "pos": {
+    "center": 3650
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydroxylated In2O3 (001) surface",
+   "conditions": "nanocubes; spectrum in the paper's SI, only the positions quoted in the text are used",
+   "source": {
+    "key": "bousquet-in2o3",
+    "location": "Sec. 3.1.1 text: 3228 (broad), twin peaks 3650 and 3675"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint. Authors' calculated (SCAN, AIMD) O-H peaks near 3300, 3600 and 3700 are not entered."
+  },
+  {
+   "id": "in2o3-surfoh-nu-oh-3675",
+   "species": "in2o3-surfoh",
+   "name": "Surface hydroxyls on In2O3 (001) nanocubes",
+   "formula": "In2O3",
+   "elements": [
+    "In",
+    "O",
+    "H"
+   ],
+   "bond": "O-H",
+   "vibration": "stretch",
+   "mode": "ν(OH) 3675",
+   "pos": {
+    "center": 3675
+   },
+   "width": {
+    "fwhm": null,
+    "cls": null,
+    "note": ""
+   },
+   "strength": {
+    "rel": null,
+    "cls": "unknown",
+    "quantitative": false
+   },
+   "ir_active": "yes",
+   "plot": true,
+   "phase": "solid",
+   "coordination": "hydroxylated In2O3 (001) surface",
+   "conditions": "nanocubes; spectrum in the paper's SI, only the positions quoted in the text are used",
+   "source": {
+    "key": "bousquet-in2o3",
+    "location": "Sec. 3.1.1 text: 3228 (broad), twin peaks 3650 and 3675"
+   },
+   "label": "measured",
+   "confidence": "low",
+   "notes": "Preprint. Authors' calculated (SCAN, AIMD) O-H peaks near 3300, 3600 and 3700 are not entered."
   }
  ]
 }
