@@ -37,6 +37,7 @@ SOURCES = {
  "lane-2007": dict(ref="M. D. Lane, Mid-infrared emission spectroscopy of sulfate and sulfate-bearing minerals, Am. Mineral. 92, 1-18 (2007). EMISSION spectra of mineral powders: band positions can differ a little from absorption spectra. Aqueous-ion values are the paper's quotation of Nakamoto (1986)", url="https://doi.org/10.2138/am.2007.2170", doi="10.2138/am.2007.2170", license="journal article (licence not seen); band positions only, with citation", kind="primary (emission) / secondary (aqueous ion)"),
  "riaz-2025": dict(ref="A. A. Riaz, C. Kalha, M. Basso, M. Furedi, A. Regoutz, The influence of stabiliser concentration on the formation of In2O3 thin films, J. Mater. Chem. C 13, 177-184 (2025); ATR-FTIR of 0.1 M In(NO3)3 in 2-methoxyethanol with MEA stabiliser; assignments in ESI Table S1", url="https://doi.org/10.1039/d4tc03116d", doi="10.1039/d4tc03116d", license="CC BY 3.0; only numbers and assignments quoted, with citation", kind="primary"),
  "sharma-sno2": dict(ref="K. K. Sharma, Rohit, S. Machinao, R. Karuppannan, (111) Facet-engineered SnO2 as Electron Transport Layer for Efficient and Stable Triple-Cation Perovskite Solar Cells, arXiv:2502.15327 (preprint; year and licence not shown on the page). Fig. 1c: FTIR of the powder from a SnCl4.5H2O precursor; assignments as stated by the authors", url="https://arxiv.org/abs/2502.15327", doi="10.48550/arXiv.2502.15327", license="arXiv preprint; band positions only, with citation", kind="primary (preprint)"),
+ "bousquet-in2o3": dict(ref="Bousquet et al., Computational study of indium oxide photoelectrodes, arXiv:2503.07795 (preprint; year not shown on the page). Sec. 3.1.1: measured O-H stretch bands of (001) In2O3 nanocubes quoted in the text (spectrum itself is in the SI); the authors call agreement with their calculation only qualitative", url="https://arxiv.org/abs/2503.07795", doi="", license="arXiv preprint; licence line not seen; band positions only, with citation", kind="primary (preprint)"),
 }
 
 
@@ -286,6 +287,13 @@ for md, vb, bd, cc, loc_ in [("ν(Sn-O) 490", "stretch", "Sn-O", 490, "Fig. 1c: 
                              ("δ(H-O-H) 1612", "bend", "H-O-H", 1612, "Fig. 1c: 1612 H-O-H bending"), ("ν(O-H) 3358", "stretch", "O-H", 3358, "Fig. 1c: 3358 O-H stretching (water)")]:
     add("snox-precursor", n_, f_, e_, bd, vb, md, "solid", SN, loc_, "measured", "low", c=cc, coord="hydrous tin(IV) oxide precursor, not crystalline SnO2",
         cond="powder dried from the precursor sol; assignments as stated by the authors, who cite earlier papers", notes="Preprint; 924 and 1102 are less common assignments, so treat them with care. A 2448 band assigned to C-H by the authors was not entered (it is close to CO2 from air).")
+
+# Surface hydroxyls on In2O3 nanocubes (Bousquet et al., arXiv:2503.07795, Sec. 3.1.1, measured values quoted in the text)
+BQ = "bousquet-in2o3"
+for md, cc, wd in [("ν(OH) 3228", 3228, True), ("ν(OH) 3650", 3650, False), ("ν(OH) 3675", 3675, False)]:
+    add("in2o3-surfoh", "Surface hydroxyls on In2O3 (001) nanocubes", "In2O3", ["In", "O", "H"], "O-H", "stretch", md, "solid", BQ, "Sec. 3.1.1 text: 3228 (broad), twin peaks 3650 and 3675", "measured", "low",
+        c=cc, coord="hydroxylated In2O3 (001) surface", cond="nanocubes; spectrum in the paper's SI, only the positions quoted in the text are used",
+        notes="Preprint. Authors' calculated (SCAN, AIMD) O-H peaks near 3300, 3600 and 3700 are not entered.")
 
 json.dump(dict(version=1, generated_by="tools/make_core.py", peaks=E), open(os.path.join(OUT, "core.json"), "w"), indent=1, ensure_ascii=False)
 json.dump(dict(version=1, sources=SOURCES), open(os.path.join(OUT, "sources.json"), "w"), indent=1, ensure_ascii=False)
